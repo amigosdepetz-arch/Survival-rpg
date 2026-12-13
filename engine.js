@@ -1,6 +1,6 @@
 
 const bg=new Image(),sp=new Image(),idle=new Image();bg.src='assets/cenario.webp';sp.src='assets/walk_v007.webp';idle.src='assets/idle_v007.webp';const c=document.querySelector('canvas'),g=c.getContext('2d'),j=document.querySelector('#joy'),k=document.querySelector('#knob'),msg=document.querySelector('#msg');let x=830,y=500,dx=0,dy=0,t=0,face=0,keys={},notice='';// Walkable ground traced against the background; coordinates in original world space.
-const walk=[[640,180],[800,165],[850,235],[900,320],[980,365],[1100,380],[1170,380],[1260,390],[1340,405],[1430,415],[1500,425],[1560,445],[1600,465],[1600,490],[1510,480],[1430,470],[1380,460],[1350,490],[1300,525],[1290,585],[1260,620],[1210,642],[1150,645],[1090,650],[1060,660],[1030,675],[980,740],[950,800],[900,900],[620,900],[590,850],[555,810],[525,775],[550,750],[600,725],[620,695],[635,665],[645,635],[630,605],[610,570],[600,530],[585,490],[600,450],[620,390],[610,300]];
+const walk=[[640,180],[800,165],[850,235],[900,320],[980,365],[1100,380],[1170,380],[1260,390],[1340,405],[1430,415],[1500,425],[1560,445],[1600,465],[1600,550],[1510,545],[1430,532],[1380,520],[1350,515],[1300,525],[1290,585],[1260,620],[1210,642],[1150,645],[1090,650],[1060,660],[1030,675],[980,740],[950,800],[900,900],[620,900],[590,850],[555,810],[525,775],[550,750],[600,725],[620,695],[635,665],[645,635],[630,605],[610,570],[600,530],[585,490],[600,450],[620,390],[610,300]];
 const obstacles=[[[1165,404],[1210,400],[1240,418],[1240,450],[1215,466],[1160,459],[1148,440]],[[1340,365],[1435,365],[1460,392],[1415,405],[1340,397]]];
 function inside(x,y,poly){let v=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let a=poly[i],b=poly[j];if((a[1]>y)!=(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])v=!v;}return v;}
 function valid(x,y){return [[0,0],[-5,0],[5,0],[0,-3],[0,3]].every(([dx,dy])=>inside(x+dx,y+dy,walk)&&!obstacles.some(p=>inside(x+dx,y+dy,p)));}
@@ -21,7 +21,7 @@ if(bg.complete&&bg.naturalWidth&&y<675&&x>1000&&x<1340){
 g.save();g.beginPath();const rock=[[1080,649],[1082,622],[1090,609],[1102,604],[1110,590],[1120,568],[1125,552],[1137,548],[1150,546],[1163,548],[1175,543],[1190,545],[1204,543],[1218,542],[1231,548],[1244,548],[1253,559],[1266,568],[1274,586],[1283,604],[1293,623],[1298,649],[1298,675],[1270,696],[1210,710],[1150,705],[1100,686]];
 rock.forEach(([rx,ry],n)=>n?g.lineTo(rx-cx,ry-cy):g.moveTo(rx-cx,ry-cy));g.closePath();g.clip();g.drawImage(bg,cx,cy,800,450,0,0,800,450);g.restore();}
 // Fence: separate opaque wooden members, leaving the gaps transparent.
-if(bg.complete&&bg.naturalWidth&&y<550&&x>1300){
+if(bg.complete&&bg.naturalWidth&&y<570&&x>1300){
 const fence=[[[1355,431],[1371,431],[1371,535],[1354,535]],[[1488,465],[1507,465],[1507,574],[1488,574]],[[1609,480],[1627,480],[1627,566],[1609,566]],[[1367,470],[1495,493],[1495,508],[1367,486]],[[1500,493],[1618,505],[1618,520],[1500,508]],[[1367,514],[1495,541],[1495,554],[1367,528]],[[1500,541],[1618,550],[1618,563],[1500,554]]];
 g.save();g.beginPath();for(const p of fence){p.forEach(([rx,ry],n)=>n?g.lineTo(rx-cx,ry-cy):g.moveTo(rx-cx,ry-cy));g.closePath();}g.clip();g.drawImage(bg,cx,cy,800,450,0,0,800,450);g.restore();}
-msg.textContent=notice||'V0.0.13 • Explore';requestAnimationFrame(frame)}requestAnimationFrame(frame);
+msg.textContent=notice||'V0.0.14 • Explore';requestAnimationFrame(frame)}requestAnimationFrame(frame);
