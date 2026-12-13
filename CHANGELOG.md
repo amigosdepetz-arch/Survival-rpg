@@ -75,3 +75,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.70 — Controles multitouch
 - Analógico rastreia exclusivamente seu pointerId; disparo A ocorre no pointerdown independente, sem aguardar click. Pivô e mira preservados.
+
+## V0.0.71 — Rig experimental de braços
+- Recortes poligonais do atlas V64 usados como segmentos de braços, antebraços e empunhadura/arma. Segmentos orientados pelo alvo e pivô V69; acabamento e oclusão ainda experimentais.
