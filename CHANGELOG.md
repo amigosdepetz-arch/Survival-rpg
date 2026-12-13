@@ -16,5 +16,11 @@
 - Pendente: reformular a perspectiva como corredor entre casa e cerca, afunilando ao fundo. Manter a imagem atual por enquanto.
 - Combate, personagens e interface de batalha ainda não implementados.
 
+## V0.0.57 — Uniformização de luminosidade
+- Referência: sprite da diagonal inferior (SE).
+- Correção de luminosidade por folha de sprites, limitada a fatores de 0,78–1,22, preservando transparência, geometria e cadência.
+- Arquivos originais preservados; ajuste em memória, sem regeneração.
+- Pendente: validação visual no jogo e eventual ajuste seletivo de tonalidades.
+
 ## Diretriz de registro
 Registrar cada versão posterior à V0.0.54, suas alterações, validações e pendências. Preservar o marco estável.
