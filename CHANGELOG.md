@@ -22,5 +22,10 @@
 - Arquivos originais preservados; ajuste em memória, sem regeneração.
 - Validação visual aprovada pelo usuário: diferença de luminosidade resolvida.
 
+## V0.0.58 — Cenário de confronto revisado
+- Novo fundo em perspectiva de corredor entre cabana e cerca, fechado por cerca ao fundo, sem machado ou personagem.
+- Arte aprovada pelo usuário; integração pendente de teste no jogo.
+- Fundo anterior preservado; nenhuma alteração de mecânica.
+
 ## Diretriz de registro
 Registrar cada versão posterior à V0.0.54, suas alterações, validações e pendências. Preservar o marco estável.
