@@ -27,5 +27,10 @@
 - Arte aprovada pelo usuário; integração pendente de teste no jogo.
 - Fundo anterior preservado; nenhuma alteração de mecânica.
 
+## V0.0.59 — Leon em terceira pessoa
+- Sprite 2D aprovado, isolado com transparência, em primeiro plano no canto inferior direito, altura de 350 px na tela lógica de 800 × 450.
+- Cenário e transição preservados. Mira e combate ainda não implementados.
+- Pendente: validar enquadramento no jogo.
+
 ## Diretriz de registro
 Registrar cada versão posterior à V0.0.54, suas alterações, validações e pendências. Preservar o marco estável.
