@@ -46,5 +46,9 @@
 - Removidos do estado atual: . Histórico preservado.
 - Mantidas as correções da V0.0.61; nova publicação após timeout do Pages.
 
+## V0.0.63 — Enquadramento de combate
+- Leon centralizado horizontalmente, com altura de 55% da tela e base na borda inferior.
+- Mantidas as três posturas atuais; matriz de 35 poses ainda não integrada.
+
 ## Diretriz de registro
 Registrar cada versão posterior à V0.0.54, suas alterações, validações e pendências. Preservar o marco estável.
