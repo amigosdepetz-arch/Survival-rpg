@@ -20,7 +20,7 @@
 - Referência: sprite da diagonal inferior (SE).
 - Correção de luminosidade por folha de sprites, limitada a fatores de 0,78–1,22, preservando transparência, geometria e cadência.
 - Arquivos originais preservados; ajuste em memória, sem regeneração.
-- Pendente: validação visual no jogo e eventual ajuste seletivo de tonalidades.
+- Validação visual aprovada pelo usuário: diferença de luminosidade resolvida.
 
 ## Diretriz de registro
 Registrar cada versão posterior à V0.0.54, suas alterações, validações e pendências. Preservar o marco estável.
