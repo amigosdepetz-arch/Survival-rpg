@@ -69,3 +69,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.68 — Ajuste de altura do pivô
 - Pivô elevado de Y310 para Y280, próximo à base do pescoço. Demais parâmetros preservados.
+
+## V0.0.69 — Ajuste fino do pivô
+- Pivô deslocado 10 pixels para baixo (Y290). Demais parâmetros preservados.
