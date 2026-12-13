@@ -37,5 +37,10 @@
 - Analógico esquerda/direita seleciona postura; cima/baixo retorna ao centro. Última postura permanece ao soltar.
 - Sem disparos, laser, inimigos ou turnos. Pendente: validação visual.
 
+## V0.0.61 — Correção de recortes
+- Três arquivos independentes, extraídos da arte original, com âncora no quadril e altura de 350 px.
+- Botão Testar combate para acesso direto.
+- Sem mudanças na mecânica; validação visual pendente.
+
 ## Diretriz de registro
 Registrar cada versão posterior à V0.0.54, suas alterações, validações e pendências. Preservar o marco estável.
