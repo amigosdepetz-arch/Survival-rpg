@@ -42,5 +42,9 @@
 - Botão Testar combate para acesso direto.
 - Sem mudanças na mecânica; validação visual pendente.
 
+## V0.0.62 — Limpeza e nova publicação
+- Removidos do estado atual: . Histórico preservado.
+- Mantidas as correções da V0.0.61; nova publicação após timeout do Pages.
+
 ## Diretriz de registro
 Registrar cada versão posterior à V0.0.54, suas alterações, validações e pendências. Preservar o marco estável.
