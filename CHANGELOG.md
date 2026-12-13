@@ -66,3 +66,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.67 — Pivô da mira no peito
 - Eixo virtual (400,310), origem visível móvel a até 72 pixels do pivô, na direção do alvo. Guia tracejada de depuração para futura articulação. Braços ainda não implementados.
+
+## V0.0.68 — Ajuste de altura do pivô
+- Pivô elevado de Y310 para Y280, próximo à base do pescoço. Demais parâmetros preservados.
