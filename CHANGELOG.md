@@ -57,3 +57,6 @@
 
 ## Diretriz de registro
 Registrar cada versão posterior à V0.0.54, suas alterações, validações e pendências. Preservar o marco estável.
+
+## V0.0.65 — Protótipo de tronco
+- Rotação horizontal isolada; recorte experimental das poses existentes para ocultar braços e arma. Atlas V64 preservado. Acabamento anatômico pendente.
