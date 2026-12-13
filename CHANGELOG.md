@@ -50,5 +50,10 @@
 - Leon centralizado horizontalmente, com altura de 55% da tela e base na borda inferior.
 - Mantidas as três posturas atuais; matriz de 35 poses ainda não integrada.
 
+## V0.0.64 — Mira em dois eixos
+- 35 poses (7 × 5), atlas transparente com células de 192 × 187 e quadril centralizado.
+- Analógico movimenta a postura progressivamente em ambos os eixos; altura nominal de 55% preservada.
+- Sem laser ou disparos; validação visual pendente.
+
 ## Diretriz de registro
 Registrar cada versão posterior à V0.0.54, suas alterações, validações e pendências. Preservar o marco estável.
