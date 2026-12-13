@@ -32,5 +32,10 @@
 - Cenário e transição preservados. Mira e combate ainda não implementados.
 - Pendente: validar enquadramento no jogo.
 
+## V0.0.60 — Teste de posturas de mira
+- Três sprites horizontais com quadril alinhado, âncora x=520 (65% da tela).
+- Analógico esquerda/direita seleciona postura; cima/baixo retorna ao centro. Última postura permanece ao soltar.
+- Sem disparos, laser, inimigos ou turnos. Pendente: validação visual.
+
 ## Diretriz de registro
 Registrar cada versão posterior à V0.0.54, suas alterações, validações e pendências. Preservar o marco estável.
