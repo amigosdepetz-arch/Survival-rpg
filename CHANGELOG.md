@@ -87,3 +87,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.87 — Aim sensitivity
 - Reduce crosshair speed by 20% on both axes; all other mechanics unchanged.
+
+## V0.0.88 — Discrete enemy targeting
+- Analog selects nearest anatomical point in input direction, with 330 ms repeat. Crosshair snaps to selected point; existing pose mapping retained. Default torso.
