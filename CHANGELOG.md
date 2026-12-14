@@ -81,3 +81,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.72 — Esqueleto 3D projetado
 - Segmentos cilíndricos e juntas em XYZ, projeção perspectiva, arma geométrica orientada pela mira, composição atrás/frente do tronco 2D. Oclusão aproximada experimental.
+
+## V0.0.73 — Anatomia do rig
+- Referência visual atlas V64: ombros mais largos e volumosos, ancoragem dependente da pose do tronco, mangas afuniladas e segmentos de 65/59 pixels. Calibração visual experimental; mira preservada.
