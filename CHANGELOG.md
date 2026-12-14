@@ -72,3 +72,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.82 — Local pose calibration
 - Grid column 6, row 3 now uses the same sprite as column 6, row 1, based on screenshot feedback. Other cells unchanged.
+
+## V0.0.83 — Central pose band
+- Central three columns share forward-facing sprites; upper two rows of this band use the reference top-center pose. Prior right cell override retained.
