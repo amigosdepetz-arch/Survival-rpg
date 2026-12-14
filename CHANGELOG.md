@@ -66,3 +66,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.80 — Central aim tolerance
 - Widen central horizontal pose selection; nearby crosshair positions use the same forward-facing sprite. Vertical calibration unchanged.
+
+## V0.0.81 — Visible pose selection board
+- 7x5 grid at x220–580 y125–315, active cell highlighted. Crosshair outside board clamps to edge poses. Original atlas unchanged.
