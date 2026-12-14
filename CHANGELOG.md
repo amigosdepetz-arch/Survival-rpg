@@ -93,3 +93,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.76 — Combat recovery
 - Keep animation loop alive on combat exceptions, show diagnostic in HUD, render combat even if background unavailable, reset canvas state.
+
+## V0.0.77 — Fix enemy shadow ellipse
+- Supply missing startAngle to CanvasRenderingContext2D.ellipse, resolving Not enough arguments in combat.
