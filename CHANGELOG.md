@@ -75,3 +75,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.83 — Central pose band
 - Central three columns share forward-facing sprites; upper two rows of this band use the reference top-center pose. Prior right cell override retained.
+
+## V0.0.84 — Rightmost cell calibration
+- Row 3 column 7 shares the exact pose of row 3 column 6. Prior calibrations preserved.
