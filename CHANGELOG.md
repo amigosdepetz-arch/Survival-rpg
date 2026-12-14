@@ -81,3 +81,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.85 — Left cell calibration
 - Row 3 column 2 uses the pose of row 2 column 2. Other cells unchanged.
+
+## V0.0.86 — Static enemy target test
+- Static dark south sprite with eight fixed target markers and proximity selection label. Existing aim calibration unchanged; no damage or enemy movement.
