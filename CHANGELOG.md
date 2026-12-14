@@ -84,3 +84,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.73 — Anatomia do rig
 - Referência visual atlas V64: ombros mais largos e volumosos, ancoragem dependente da pose do tronco, mangas afuniladas e segmentos de 65/59 pixels. Calibração visual experimental; mira preservada.
+
+## V0.0.74 — Modular body prototype
+- Seven new procedural SVG armless torso assets; separate head layer sampled from V64; adjusted shoulder anchors and sleeve-colored geometry. Head rendered above rig for preliminary occlusion. Final painted sleeves and hands pending.
