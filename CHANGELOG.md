@@ -69,3 +69,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.81 — Visible pose selection board
 - 7x5 grid at x220–580 y125–315, active cell highlighted. Crosshair outside board clamps to edge poses. Original atlas unchanged.
+
+## V0.0.82 — Local pose calibration
+- Grid column 6, row 3 now uses the same sprite as column 6, row 1, based on screenshot feedback. Other cells unchanged.
