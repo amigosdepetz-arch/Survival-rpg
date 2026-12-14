@@ -57,3 +57,6 @@
 
 ## Diretriz de registro
 Registrar cada versão posterior à V0.0.54, suas alterações, validações e pendências. Preservar o marco estável.
+
+## V0.0.78 — Crosshair on restored V64
+- Visible crosshair shares continuous analog coordinates with original 35-pose atlas. No other combat mechanics added.
