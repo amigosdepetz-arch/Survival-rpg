@@ -87,3 +87,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.74 — Modular body prototype
 - Seven new procedural SVG armless torso assets; separate head layer sampled from V64; adjusted shoulder anchors and sleeve-colored geometry. Head rendered above rig for preliminary occlusion. Final painted sleeves and hands pending.
+
+## V0.0.75 — Dark Leon / targeting prototype
+- Restore full V64 aim atlas; retain multitouch controls. Darkened south walking enemy approaches in perspective. Pose-based body region selection, provisional distance-based hit chances, HP and shot rolls. Prior rig retained in Git history.
