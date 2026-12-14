@@ -63,3 +63,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.79 — Vertical aim calibration
 - Highest aiming pose reached at crosshair y=140 (canvas 450 high); pose remains clamped above that point while crosshair remains free. Horizontal mapping unchanged.
+
+## V0.0.80 — Central aim tolerance
+- Widen central horizontal pose selection; nearby crosshair positions use the same forward-facing sprite. Vertical calibration unchanged.
