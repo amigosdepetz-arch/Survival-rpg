@@ -84,3 +84,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.86 — Static enemy target test
 - Static dark south sprite with eight fixed target markers and proximity selection label. Existing aim calibration unchanged; no damage or enemy movement.
+
+## V0.0.87 — Aim sensitivity
+- Reduce crosshair speed by 20% on both axes; all other mechanics unchanged.
