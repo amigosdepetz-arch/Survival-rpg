@@ -78,3 +78,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.71 — Rig experimental de braços
 - Recortes poligonais do atlas V64 usados como segmentos de braços, antebraços e empunhadura/arma. Segmentos orientados pelo alvo e pivô V69; acabamento e oclusão ainda experimentais.
+
+## V0.0.72 — Esqueleto 3D projetado
+- Segmentos cilíndricos e juntas em XYZ, projeção perspectiva, arma geométrica orientada pela mira, composição atrás/frente do tronco 2D. Oclusão aproximada experimental.
