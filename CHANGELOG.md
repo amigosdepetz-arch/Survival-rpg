@@ -78,3 +78,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.84 — Rightmost cell calibration
 - Row 3 column 7 shares the exact pose of row 3 column 6. Prior calibrations preserved.
+
+## V0.0.85 — Left cell calibration
+- Row 3 column 2 uses the pose of row 2 column 2. Other cells unchanged.
