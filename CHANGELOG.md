@@ -90,3 +90,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.75 — Dark Leon / targeting prototype
 - Restore full V64 aim atlas; retain multitouch controls. Darkened south walking enemy approaches in perspective. Pose-based body region selection, provisional distance-based hit chances, HP and shot rolls. Prior rig retained in Git history.
+
+## V0.0.76 — Combat recovery
+- Keep animation loop alive on combat exceptions, show diagnostic in HUD, render combat even if background unavailable, reset canvas state.
