@@ -163,3 +163,8 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 ## V0.0.106 — Aproximação mais rápida
 - Velocidade de caminhada dobrada para os três inimigos: do início na distância 4 até o alcance de ataque, desarmado 14 s, machado 15 s e garfo 16 s, sem interrupções. Ordem de velocidade e distâncias preservadas.
 - Mantidos os ciclos de ataque da V0.0.105, recarga, dano, ameaça, mira anatômica, sprites e botão de teste. Cadência das passadas segue a distância percorrida. Valores provisórios para avaliação em jogo.
+
+## V0.0.107 — Calibre 12 experimental
+- Atlas traseiro com três direções de mira para as colunas do tabuleiro, três poses sincronizadas de disparo com clarão e recuo. Grade 288×200 (3×2); escala corporal equivalente à pistola.
+- Botão de troca durante o combate, inclusive durante a recuperação de ATB. Pistola inicia com 24 munições e calibre 12 com 3 cartuchos (quantidade provisória). A mesma barra de recarga de 2 s é compartilhada; munições independentes, sem recarga de inventário nesta etapa.
+- Calibre 12 abate o alvo selecionado com acerto garantido para este teste e zera a preparação dos demais inimigos que já estiverem carregando ou prestes a atingir o protagonista. Inimigos ainda caminhando permanecem inalterados. O clarão permanece na direção do alvo abatido mesmo após troca automática de alvo. Pistola e combate anterior preservados.
