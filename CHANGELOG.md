@@ -143,3 +143,10 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 - Leon, mira e oito pontos anatômicos, barras, disparo A, troca circular B e dano restaurados; três classes nas posições aprovadas e com seus atlas harmonizados. Pontos anatômicos com offsets iniciais por classe.
 - Perfis independentes de avanço, preparação de ataque, PV e dano, mantendo a calibração provisória anterior: 30 s para distância 4→0, 1,6 s de ataque, 60 PV e 15 de dano por classe. Leon mantém PV, munição e recarga anteriores.
 - Interrupções e reações entre posições imediatamente vizinhas preservadas e adaptadas às três colunas. Laboratório anterior permanece no código. Validação em jogo pendente.
+
+## V0.0.103 — Alcance, velocidade e ameaça por classe
+- Distância de ataque independente da distância inicial: desarmado chega a 0 (ameaça 1), machado corpo a corpo para em 1 (ameaça 2), garfo para em 2 (ameaça 3). A caminhada cessa no alcance correto; a pose de prontidão entra sem deslocamento adicional.
+- Velocidade decrescente: desarmado, machado, garfo. Calibração provisória, partindo todos de 4: 28 s, 30 s e 32 s de aproximação, respectivamente, sem interrupções. Fases de animação continuam ligadas à distância percorrida; reações anatômicas e entre vizinhos preservadas.
+- A preparação inimiga de 1,6 s começa ao entrar no alcance (comportamento provisório preservado); ATB de Leon de 2 s, PV e dano inalterados nesta etapa.
+- Ameaça inicial total 6 (difícil pela escala provisória de 6–7), indicada no HUD. A formação continua com três inimigos; limite planejado para a primeira fase: quatro.
+- Regras recuperadas para classes futuras (ainda não implementadas): machado arremessado e dinamite a distância 3, foice arremessada a 4; ameaça 3 para machado à distância e foice, 4 para dinamite, 6 para chefe (alcance do chefe a definir). Troca de armas, munição e inventário durante a recuperação ficam para uma etapa posterior.
