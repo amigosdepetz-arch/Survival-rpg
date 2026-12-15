@@ -93,3 +93,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.89
 - First continuous-time combat prototype: two unarmed enemies, independent timers, target switching, pistol, hit probabilities, HP, stun, adjacent reactions and victory/defeat. Provisional balance.
+
+## V0.0.90
+- Explicit contact threshold and shorter enemy attack preparation (1.6 s); red damage feedback. Increased enemy perspective scale from .78 to 2.43.
