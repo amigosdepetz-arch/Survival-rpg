@@ -96,3 +96,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.90
 - Explicit contact threshold and shorter enemy attack preparation (1.6 s); red damage feedback. Increased enemy perspective scale from .78 to 2.43.
+
+## V0.0.91
+- Enemy approach speed reduced by 30%; maximum perspective scale reduced from 2.43 to 1.93.
