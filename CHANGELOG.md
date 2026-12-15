@@ -159,3 +159,7 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 - Seis poses do garfo (816×152) e machado frontal revisado (672×152), com grade e paleta da caminhada. Preparação inicia próximo ao alcance, segue a recarga de 1,6 s; avanço, impacto e retorno usam a mesma projeção de profundidade.
 - Distância de ataque no tabuleiro permanece 2 (garfo) e 1 (machado); deslocamento visual temporário durante a execução, com dano único sincronizado ao impacto. Duração provisória 1,0 s / 1,05 s, respectivamente. Recarga reinicia após retorno; golpes interrompidos por reação anatômica não aplicam dano futuro e retornam suavemente.
 - Pontos de mira seguem as poses; navegação por direções anatômicas permanece estável mesmo com a mudança de postura. Desarmado, velocidades de aproximação, dano e regras de ameaça preservados. Botão de teste menor e translúcido. Validação em jogo pendente.
+
+## V0.0.106 — Aproximação mais rápida
+- Velocidade de caminhada dobrada para os três inimigos: do início na distância 4 até o alcance de ataque, desarmado 14 s, machado 15 s e garfo 16 s, sem interrupções. Ordem de velocidade e distâncias preservadas.
+- Mantidos os ciclos de ataque da V0.0.105, recarga, dano, ameaça, mira anatômica, sprites e botão de teste. Cadência das passadas segue a distância percorrida. Valores provisórios para avaliação em jogo.
