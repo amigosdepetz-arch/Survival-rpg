@@ -154,3 +154,8 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 ## V0.0.104 — Perspectiva reforçada no combate
 - Escala cresce progressivamente com a aproximação, mantendo a escala inicial e o ponto de contato dos pés coerente com a projeção do chão. Na posição de ataque, os três inimigos ficam aproximadamente 22–28% maiores que na V0.0.103.
 - Posições laterais preservadas. Barras e mira acompanham a geometria atualizada. Sprites, paleta, alcance, velocidade, ATB e dano permanecem inalterados.
+
+## V0.0.105 — Primeiro ciclo de ataque armado
+- Seis poses do garfo (816×152) e machado frontal revisado (672×152), com grade e paleta da caminhada. Preparação inicia próximo ao alcance, segue a recarga de 1,6 s; avanço, impacto e retorno usam a mesma projeção de profundidade.
+- Distância de ataque no tabuleiro permanece 2 (garfo) e 1 (machado); deslocamento visual temporário durante a execução, com dano único sincronizado ao impacto. Duração provisória 1,0 s / 1,05 s, respectivamente. Recarga reinicia após retorno; golpes interrompidos por reação anatômica não aplicam dano futuro e retornam suavemente.
+- Pontos de mira seguem as poses; navegação por direções anatômicas permanece estável mesmo com a mudança de postura. Desarmado, velocidades de aproximação, dano e regras de ameaça preservados. Botão de teste menor e translúcido. Validação em jogo pendente.
