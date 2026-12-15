@@ -99,3 +99,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.91
 - Enemy approach speed reduced by 30%; maximum perspective scale reduced from 2.43 to 1.93.
+
+## V0.0.92
+- First villager idle sprite, fallback to original enemy; 30-second approach. Modular animation pending.
