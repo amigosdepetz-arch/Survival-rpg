@@ -102,3 +102,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.92
 - First villager idle sprite, fallback to original enemy; 30-second approach. Modular animation pending.
+
+## V0.0.93
+- Provisional procedural walk cycle using the approved villager sprite: alternating lower-body movement, body sway and vertical bob. Full modular atlas pending.
