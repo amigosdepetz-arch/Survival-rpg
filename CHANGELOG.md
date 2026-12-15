@@ -150,3 +150,7 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 - A preparação inimiga de 1,6 s começa ao entrar no alcance (comportamento provisório preservado); ATB de Leon de 2 s, PV e dano inalterados nesta etapa.
 - Ameaça inicial total 6 (difícil pela escala provisória de 6–7), indicada no HUD. A formação continua com três inimigos; limite planejado para a primeira fase: quatro.
 - Regras recuperadas para classes futuras (ainda não implementadas): machado arremessado e dinamite a distância 3, foice arremessada a 4; ameaça 3 para machado à distância e foice, 4 para dinamite, 6 para chefe (alcance do chefe a definir). Troca de armas, munição e inventário durante a recuperação ficam para uma etapa posterior.
+
+## V0.0.104 — Perspectiva reforçada no combate
+- Escala cresce progressivamente com a aproximação, mantendo a escala inicial e o ponto de contato dos pés coerente com a projeção do chão. Na posição de ataque, os três inimigos ficam aproximadamente 22–28% maiores que na V0.0.103.
+- Posições laterais preservadas. Barras e mira acompanham a geometria atualizada. Sprites, paleta, alcance, velocidade, ATB e dano permanecem inalterados.
