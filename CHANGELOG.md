@@ -111,3 +111,11 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.95
 - Isolated centered Ganado movement preview, 30-second approach, no combat overlays or Leon rendering. Original combat retained behind a temporary flag.
+
+## V0.0.96
+- Teste isolado: animação de quatro poses proporcional ao deslocamento.
+
+## V0.0.97 — Nova animação frontal do aldeão
+- Nova folha WebP transparente de 768×144 px, oito células de 96×144 px; cinco poses completas da nova arte, com três transições espelhadas para alternar os pés. Pose neutra de 96×144 px para repouso.
+- Mesma escala de origem e alinhamento das solas em todos os quadros. Ciclo sincronizado ao deslocamento projetado, calibrado inicialmente para 20 ciclos durante 30 s de aproximação.
+- Laboratório isolado mantido; regras de combate preservadas. Assets antigos mantidos para reversão. Validação visual em jogo pendente.
