@@ -105,3 +105,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.93
 - Provisional procedural walk cycle using the approved villager sprite: alternating lower-body movement, body sway and vertical bob. Full modular atlas pending.
+
+## V0.0.94
+- Four cropped frontal walking frames, distance-driven animation, static idle fallback.
