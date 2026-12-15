@@ -133,3 +133,8 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 ## V0.0.100 — Harmonização do machadeiro
 - Correção de cor em todas as poses de caminhada e repouso, com saturação, contraste e tons quentes calibrados contra o aldeão desarmado. Resultado em cache, preservando o alpha, os atlas originais, dimensões e silhuetas.
 - Teste lado a lado, posições, escala e cadência inalterados. Proporções artísticas da cabeça mantidas nesta versão; validação visual pendente.
+
+## V0.0.101 — Terceiro aldeão com garfo
+- Novo aldeão com garfo de três pontas, oito células de 136×152 px no atlas 1088×152, pose de repouso na mesma grade, transparência e linha de contato preservadas.
+- Calibração própria de cor muito próxima do aldeão desarmado, mantendo a correção da V0.0.100 do machadeiro. Cache de cor compartilhado.
+- Garfo ocupa a posição central; desarmado à esquerda e machadeiro à direita. Todos partem da distância 4 e chegam a 0 em 30 s no laboratório, com fases de passada distintas; sem Leon ou ataques. Validação visual pendente.
