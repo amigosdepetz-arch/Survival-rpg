@@ -124,3 +124,8 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 - Novo inimigo com machado empunhado com duas mãos: 8 poses em atlas transparente de 896×152 px (112×152 cada) e pose carregada de repouso na mesma grade.
 - Laboratório isolado seleciona o machadeiro; mesma aproximação de 30 s e cadência da V0.0.97, com corpo proporcional e mesma linha de contato dos pés. Sem ataque durante o teste.
 - Sprites e renderizador aprovados do aldeão desarmado mantidos; exploração e regras de combate inalteradas. Validação visual pendente.
+
+## V0.0.99 — Dois inimigos no laboratório
+- Aldeão desarmado (esquerda) e machadeiro (direita) nas duas posições laterais do tabuleiro invisível, ambos iniciando na distância 4 e chegando à distância 0 em 30 s.
+- Renderização por profundidade e progresso individual; machadeiro com meia passada de defasagem para evitar sincronia artificial. Poses de repouso próprias ao chegar.
+- Teste isolado, sem Leon ou HUD de batalha; sistema de combate e sprites anteriores preservados. Validação visual pendente.
