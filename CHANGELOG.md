@@ -90,3 +90,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.88 — Discrete enemy targeting
 - Analog selects nearest anatomical point in input direction, with 330 ms repeat. Crosshair snaps to selected point; existing pose mapping retained. Default torso.
+
+## V0.0.89
+- First continuous-time combat prototype: two unarmed enemies, independent timers, target switching, pistol, hit probabilities, HP, stun, adjacent reactions and victory/defeat. Provisional balance.
