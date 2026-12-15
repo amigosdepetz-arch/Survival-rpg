@@ -129,3 +129,7 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 - Aldeão desarmado (esquerda) e machadeiro (direita) nas duas posições laterais do tabuleiro invisível, ambos iniciando na distância 4 e chegando à distância 0 em 30 s.
 - Renderização por profundidade e progresso individual; machadeiro com meia passada de defasagem para evitar sincronia artificial. Poses de repouso próprias ao chegar.
 - Teste isolado, sem Leon ou HUD de batalha; sistema de combate e sprites anteriores preservados. Validação visual pendente.
+
+## V0.0.100 — Harmonização do machadeiro
+- Correção de cor em todas as poses de caminhada e repouso, com saturação, contraste e tons quentes calibrados contra o aldeão desarmado. Resultado em cache, preservando o alpha, os atlas originais, dimensões e silhuetas.
+- Teste lado a lado, posições, escala e cadência inalterados. Proporções artísticas da cabeça mantidas nesta versão; validação visual pendente.
