@@ -138,3 +138,8 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 - Novo aldeão com garfo de três pontas, oito células de 136×152 px no atlas 1088×152, pose de repouso na mesma grade, transparência e linha de contato preservadas.
 - Calibração própria de cor muito próxima do aldeão desarmado, mantendo a correção da V0.0.100 do machadeiro. Cache de cor compartilhado.
 - Garfo ocupa a posição central; desarmado à esquerda e machadeiro à direita. Todos partem da distância 4 e chegam a 0 em 30 s no laboratório, com fases de passada distintas; sem Leon ou ataques. Validação visual pendente.
+
+## V0.0.102 — Combate com três aldeões
+- Leon, mira e oito pontos anatômicos, barras, disparo A, troca circular B e dano restaurados; três classes nas posições aprovadas e com seus atlas harmonizados. Pontos anatômicos com offsets iniciais por classe.
+- Perfis independentes de avanço, preparação de ataque, PV e dano, mantendo a calibração provisória anterior: 30 s para distância 4→0, 1,6 s de ataque, 60 PV e 15 de dano por classe. Leon mantém PV, munição e recarga anteriores.
+- Interrupções e reações entre posições imediatamente vizinhas preservadas e adaptadas às três colunas. Laboratório anterior permanece no código. Validação em jogo pendente.
