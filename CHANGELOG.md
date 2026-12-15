@@ -108,3 +108,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.94
 - Four cropped frontal walking frames, distance-driven animation, static idle fallback.
+
+## V0.0.95
+- Isolated centered Ganado movement preview, 30-second approach, no combat overlays or Leon rendering. Original combat retained behind a temporary flag.
