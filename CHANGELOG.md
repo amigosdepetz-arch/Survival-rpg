@@ -119,3 +119,8 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 - Nova folha WebP transparente de 768×144 px, oito células de 96×144 px; cinco poses completas da nova arte, com três transições espelhadas para alternar os pés. Pose neutra de 96×144 px para repouso.
 - Mesma escala de origem e alinhamento das solas em todos os quadros. Ciclo sincronizado ao deslocamento projetado, calibrado inicialmente para 20 ciclos durante 30 s de aproximação.
 - Laboratório isolado mantido; regras de combate preservadas. Assets antigos mantidos para reversão. Validação visual em jogo pendente.
+
+## V0.0.98 — Teste de caminhada do machadeiro
+- Novo inimigo com machado empunhado com duas mãos: 8 poses em atlas transparente de 896×152 px (112×152 cada) e pose carregada de repouso na mesma grade.
+- Laboratório isolado seleciona o machadeiro; mesma aproximação de 30 s e cadência da V0.0.97, com corpo proporcional e mesma linha de contato dos pés. Sem ataque durante o teste.
+- Sprites e renderizador aprovados do aldeão desarmado mantidos; exploração e regras de combate inalteradas. Validação visual pendente.
