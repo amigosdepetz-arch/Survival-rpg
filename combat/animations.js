@@ -133,6 +133,7 @@ function drawAttack(z, a, frame) {
 }
 
 function drawEnemy(z, a, q, moving) {
+  if (fallReady(z)) return drawFall(z, a);
   if (drawAttack(z, a, attackFrame(z))) return true;
   if (z.kind === 'fork') return drawForkVillager(a, q, moving, z.phaseOffset);
   if (z.kind === 'axe') return drawAxeVillager(a, q, moving, z.phaseOffset);
@@ -149,4 +150,19 @@ function drawShotgun(c, z) {
     s = 247.5 / 175;
   g.drawImage(shotgun, col * w, row * h, w, h, 400 - w * s / 2, 450 - h * s, w * s, h * s);
   return true;
+}
+
+const fallSheet = new Image();
+fallSheet.src = 'assets/enemies/villager_fall_v113.webp';
+
+function fallReady(z) {
+  return z.fall && fallSheet.complete && fallSheet.naturalWidth === 1440 && fallSheet.naturalHeight === 152;
+}
+
+function drawFall(z, a) {
+  g.save();
+  g.translate(a.x, a.y);
+  g.scale(z.fall.mirror ? -a.s : a.s, a.s);
+  g.drawImage(fallSheet, fallFrame(z.fall) * 160, 0, 160, 152, -80, -4, 160, 152);
+  g.restore();
 }

@@ -74,6 +74,7 @@ function hitLeon(c, p) {
 function updateEnemy(c, z, dt) {
   if (z.hp <= 0) return;
   z.hit = Math.max(0, z.hit - dt);
+  if (z.fall) return updateFall(z, dt);
   const p = enemyClasses[z.kind],
     stunned = z.stun > 0;
   z.stun = Math.max(0, z.stun - dt);
@@ -119,5 +120,42 @@ function updateEnemy(c, z, dt) {
         hitLeon(c, p);
       }
     }
+  }
+}
+
+// Frame 4 (zero-based) rests on the ground. Frames 5–8 recover.
+const fallTiming = { descent: .56, down: 3, rise: 1, stagger: .8 };
+
+function startFall(z, region) {
+  const down = region >= 6;
+  // A follow-up shot still deals damage. Never snap a prone body upright.
+  if (z.fall?.down || (z.fall && !down)) {
+    z.stun = 0;
+    return;
+  }
+  z.stun = 0;
+  z.fall = {
+    t: 0, down, mirror: region === 5 || region === 7,
+    from: z.d, to: Math.min(4, z.d + (down ? 2 : 1))
+  };
+}
+
+function fallFrame(f) {
+  if (!f.down) return f.t < .16 || f.t >= .58 ? 0 : 1;
+  const { descent, down, rise } = fallTiming;
+  if (f.t < descent) return Math.floor(4 * f.t / descent);
+  if (f.t < descent + down) return 4;
+  return Math.min(8, 5 + Math.floor(4 * (f.t - descent - down) / rise));
+}
+
+function updateFall(z, dt) {
+  const f = z.fall;
+  const { descent, down, rise, stagger } = fallTiming;
+  f.t += dt;
+  z.charge = 0;
+  z.d = f.from + (f.to - f.from) * ease(f.t / (f.down ? descent : stagger));
+  if (f.t + 1e-9 >= (f.down ? descent + down + rise : stagger)) {
+    z.fall = null;
+    z.stun = 0;
   }
 }

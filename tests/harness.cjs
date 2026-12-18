@@ -2,6 +2,7 @@ const vm = require('node:vm'),
   fs = require('node:fs'),
   assert = require('node:assert/strict');
 const sizes = {
+  'villager_fall_v113.webp': [1440, 152],
   'cenario.webp': [1672, 941],
   'leon_ready_v041.webp': [768, 144],
   'leon_south_v041.webp': [384, 144],

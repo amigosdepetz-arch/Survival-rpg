@@ -1,5 +1,7 @@
 function createBattle() {
+  const lineup = fallLab ? [{ ...formation[0], spawnDistance: 2 }] : formation;
   return {
+    fallLab,
     hp: 100,
     ammo: weapons.pistol.ammo,
     shotgunAmmo: weapons.shotgun.ammo,
@@ -9,18 +11,18 @@ function createBattle() {
     charge: 1,
     target: 0,
     last: 0,
-    log: 'A: disparar | B: trocar alvo',
+    log: fallLab ? "Pistola • Acerte um pé para derrubar" : 'A: disparar | B: trocar alvo',
     end: '',
     flash: 0,
-    threat: formation.reduce((sum, z) => sum + enemyClasses[z.kind].threat, 0),
-    enemies: formation.map((z, id) => {
+    threat: lineup.reduce((sum, z) => sum + enemyClasses[z.kind].threat, 0),
+    enemies: lineup.map((z, id) => {
       const stats = enemyClasses[z.kind];
       return {
         ...z,
         id,
         hp: stats.hp,
         maxHp: stats.hp,
-        d: z.startDistance,
+        d: z.spawnDistance ?? z.startDistance,
         charge: 0,
         stun: 0,
         slow: 1,
@@ -48,7 +50,7 @@ function movementPreview(now) {
       moving = elapsed > 0 && z.d > 0;
     drawEnemy(z, a, q, moving);
   }
-  msg.textContent = 'V0.0.112 • Teste de caminhada: três inimigos';
+  msg.textContent = 'V0.0.113 • Teste de caminhada: três inimigos';
 }
 
 const tacticalSpeed = 0.1;
@@ -60,7 +62,7 @@ function advanceCombat(c, dt) {
   const enemyDt = normal + (dt - normal) * tacticalSpeed;
   c.charge = remaining <= dt + 1e-9 ? 1 : c.charge + dt / recoverySeconds;
   for (const z of c.enemies) {
-    updateEnemy(c, z, enemyDt);
+    updateEnemy(c, z, c.fallLab && z.fall ? dt : enemyDt);
     if (c.end) break;
   }
 }

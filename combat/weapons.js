@@ -79,6 +79,10 @@ function fireWeapon() {
     z.stun = selectedRegion >= 4 ? 1.4 : .6;
     interruptAttack(z);
   }
+  if (c.fallLab && z.hp > 0 && selectedRegion >= 4) {
+    startFall(z, selectedRegion);
+    return;
+  }
   if (selectedRegion >= 4) {
     z.slow = .65;
     const lateral = selectedRegion === 4 || selectedRegion === 6 ? -1 : 1;

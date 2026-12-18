@@ -7,6 +7,7 @@ const {
   getCalls,
   getLabels
 } = require('./harness.cjs');
+run('fallLab=false');
 const snapshot = () => JSON.parse(run("JSON.stringify(battleState)"));
 
 function near(a, b) {

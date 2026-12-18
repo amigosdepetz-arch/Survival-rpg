@@ -78,7 +78,13 @@ function renderBattle(c, now) {
   g.fillStyle = '#10130ddd';
   g.fillRect(225, 405, 350, 35);
   g.fillStyle = '#fff';
-  g.fillText(c.log, 400, 427);
+  let status = c.log;
+  if (z.fall && z.hp > 0) {
+    const frame = fallFrame(z.fall);
+    const left = fallTiming.descent + fallTiming.down - z.fall.t;
+    status = !z.fall.down ? 'Desequilíbrio' : frame < 4 ? 'Caindo' : frame === 4 ? 'No chão • ' + left.toFixed(1) + ' s' : 'Levantando';
+  }
+  g.fillText(status, 400, 427);
   if (c.end) {
     g.fillStyle = '#000b';
     g.fillRect(0, 0, 800, 450);
@@ -88,5 +94,5 @@ function renderBattle(c, now) {
     g.font = '16px sans-serif';
     g.fillText('Reiniciar para testar novamente', 400, 240);
   }
-  msg.textContent = 'V0.0.112 • A disparar / B trocar inimigo';
+  msg.textContent = 'V0.0.113 • A disparar • Pé derruba • Perna desequilibra';
 }

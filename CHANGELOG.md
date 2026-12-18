@@ -192,3 +192,8 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 - Três direções e cinco alturas. A posição vertical segue a região anatômica projetada na tela. Removida a grade antiga de seleção de poses.
 - Verificadas 1.304 combinações de alvo, distância, ataque e região. Preservados sprites originais, calibre 12 e regras de combate.
+
+## V0.0.113 — Teste de queda
+
+- Desarmado sozinho e 100% de acerto. Pistola na perna desequilibra, no pé derruba. Nove quadros com mira por pose, recuo, repouso e recuperação.
+- Teste de ambos os lados, duração, dano e retorno à caminhada. A formação regular continua disponível no código.

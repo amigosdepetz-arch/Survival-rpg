@@ -1,6 +1,6 @@
 # Survival RPG
 
-RPG de terror em 2D para celular na horizontal. A V0.0.112 usa 15 poses de pistola conforme a coluna do alvo e a altura da mira. Veja as [decisões de design e próximas etapas](docs/planejamento.md).
+RPG de terror em 2D para celular na horizontal. A V0.0.113 testa queda e recuperação contra um único desarmado, com 100% de acerto. Use a pistola. Do tronco, desça até a perna e depois até o pé. A perna desequilibra e o pé derruba.
 
 **Para retomar em outra conversa, comece pelo [guia de continuidade](docs/RETOMADA.md).** Consulte também as [mecânicas](docs/mecanicas.md), o [balanceamento](docs/balanceamento.md) e o [histórico](CHANGELOG.md).
 
@@ -11,11 +11,12 @@ Com Python 3, execute `python -m http.server 8000` na raiz e abra http://localho
 Para verificar uma alteração, execute na raiz com Node.js 22 ou superior (testado no 24).
 
 ```sh
+node tests/fall.cjs
 node tests/check.cjs
 node tests/simulate.cjs
 ```
 
-O primeiro verifica exploração, recursos e combate. O segundo compara estratégias com sorteio reproduzível. Ambos usam um navegador simulado. Confira também enquadramento, toque e animações no celular.
+O primeiro verifica o teste de queda. Os outros dois usam a formação regular para verificar regressões e comparar estratégias. Todos usam um navegador simulado. Confira também enquadramento, toque e animações no celular.
 
 ## Onde alterar
 

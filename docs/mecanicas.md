@@ -49,3 +49,9 @@ Desde a V0.0.112, a coluna do inimigo define a direção da pistola. A altura us
 | Garfo | 136×152 | 8 passos, pose pronta e 6 quadros de ataque |
 
 Preservar transparência e alinhamento dos pés. A correção de cor dos aldeões armados fica em [animations.js](../combat/animations.js). Conferir também os pontos anatômicos por pose em targeting.js. Os números nos nomes dos arquivos identificam a origem da arte. Uma versão nova do jogo pode reutilizar imagens antigas.
+
+## Teste isolado da V0.0.113
+
+O modo fallLab substitui temporariamente o encontro pelos testes do desarmado à esquerda, a duas casas. A precisão é 100% em todas as regiões. A pistola causa desequilíbrio na perna (0,8 s e uma casa) e queda no pé (0,56 s e duas casas), com limite na casa 4. A direção acompanha o lado atingido. Um disparo em quem já está no chão causa dano sem reiniciar a queda.
+
+A folha villager_fall_v113.webp contém nove quadros de 160×152. O quinto permanece 3 s no chão e os quatro finais duram 1 s no total. Durante a reação, a carga do inimigo permanece zerada. O teste usa tempo normal na reação, mesmo com a barra do jogador cheia. Ao voltar a caminhar, o tempo tático volta a valer. Os testes de regressão e as simulações continuam usando o encontro regular.

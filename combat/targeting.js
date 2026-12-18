@@ -57,12 +57,17 @@ const attackOffsets = {
 };
 
 function enemyPoints(z) {
+  if (fallReady(z)) {
+    const points = fallPoints[fallFrame(z.fall)];
+    return bodyPoints.map(([name], i) => [name, 48 + (points[i][0] - 80) * (z.fall.mirror ? -1 : 1), points[i][1] - 4]);
+  }
   const frame = attackFrame(z);
   const offsets = frame >= 0 && attackAssetReady(z.kind) ? attackOffsets[z.kind][frame] : anatomicalOffsets[z.kind];
   return bodyPoints.map(([name], i) => [name, 48 + offsets[i][0], offsets[i][1]]);
 }
 
 function hitChance(z) {
+  if (battleState?.fallLab) return 100;
   if (battleState?.weapon === 'shotgun') return weapons.shotgun.accuracy;
   return Math.max(selectedRegion === 0 ? 15 : 35, Math.min(98, weapons.pistol.accuracy[selectedRegion] + (2 - visibleDistance(z)) * 5));
 }
@@ -81,3 +86,16 @@ function cycleTarget() {
     }
   }
 }
+
+// Anatomical points in each 160 × 152 source cell before mirroring.
+const fallPoints = [
+  [[82,32],[56,68],[106,68],[82,72],[68,110],[93,110],[62,136],[87,141]],
+  [[55,45],[36,87],[101,62],[70,79],[57,109],[91,108],[71,138],[97,138]],
+  [[39,73],[25,113],[87,80],[59,100],[63,129],[97,116],[75,138],[132,138]],
+  [[37,93],[35,137],[70,122],[59,117],[98,125],[105,136],[134,131],[128,140]],
+  [[32,124],[37,140],[68,118],[68,121],[96,135],[110,122],[128,140],[139,137]],
+  [[34,93],[31,137],[69,121],[58,117],[98,125],[105,136],[135,132],[129,140]],
+  [[73,86],[45,126],[95,127],[72,113],[78,137],[116,123],[100,141],[122,136]],
+  [[73,62],[48,112],[106,91],[78,92],[69,126],[106,106],[81,138],[105,140]],
+  [[82,34],[57,77],[106,77],[81,75],[72,111],[93,111],[71,141],[91,141]]
+];
