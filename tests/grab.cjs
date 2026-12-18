@@ -31,7 +31,9 @@ for(const [ticks,result] of [[11,'miss'],[19,'push'],[23,'kick'],[27,'push'],[53
   assert(getCalls().some(c=>c[0].endsWith(result+'.webp')));
   const during=state();
   for(const field of ['enemies','target','weapon','ammo','charge','hp'])assert.deepEqual(during[field],before[field]);
-  step(25);
+  step(11);
+  assert.equal(state().grab.result,result); // Still visible at 600 ms.
+  step(1); // Return at 650 ms.
   const after=state();
   assert(!after.grab);
   assert.equal(after.hp,result==='miss'?85:100);
@@ -41,7 +43,7 @@ for(const [ticks,result] of [[11,'miss'],[19,'push'],[23,'kick'],[27,'push'],[53
 }
 start();
 run('battleState.hp=15');
-step(94);
+step(81);
 assert.equal(state().end,'DERROTA');
 start();
 elements['#reset'].onclick();

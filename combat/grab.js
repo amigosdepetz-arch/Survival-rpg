@@ -1,5 +1,5 @@
 // The track and scoring zones use the same boundaries from the meter artwork.
-const grabTiming = { lead: .4, pass: 1.5, result: 1.3 };
+const grabTiming = { lead: .4, pass: 1.5, result: .65 };
 const grabTrack = [153, 748, 977, 1197, 1430, 2023];
 const grabArt = {};
 for (const [name, src] of Object.entries({

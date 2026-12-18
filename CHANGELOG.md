@@ -212,3 +212,7 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 - Quatro cenas de combate, barra vertical e botão A para resolver o agarrão. A batalha pausa durante a escolha e o resultado.
 - Atalho Testar agarrão. Testes de toque simulado nas duas passagens, interrupção, derrota, reinício e retorno ao combate.
+
+## V0.0.117 — Retorno mais rápido após o agarrão
+
+- A imagem de resultado permanece por 0,65 s em vez de 1,3 s. A barra, a janela de acerto e os efeitos de cada resultado permanecem iguais.

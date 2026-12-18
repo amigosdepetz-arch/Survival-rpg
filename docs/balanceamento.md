@@ -28,3 +28,5 @@ Na V111 os disparos imediatos reproduzem a coluna V110. Os tempos de aproximaç�
 Primeira fase com até quatro inimigos. Alcances previstos de 3 para machado arremessado e dinamite, 4 para foice arremessada. Ameaças previstas de 3 para machado arremessado e foice, 4 para dinamite e 6 para chefe, com alcance do chefe em aberto. Faixas sugeridas de dificuldade de 1–3, 4–5, 6–7 e 8–10 ainda são provisórias.
 
 Na V0.0.116, o simulador deixa o tempo do agarrão esgotar. Sem ação, a derrota ocorre em 202,1 s na formação regular. Os resultados de disparos imediatos permanecem iguais à V110, exceto testa na ordem 0 → 1 → 2, com 1.182 vitórias e 669 sem dano. O atalho de teste tem posicionamento próprio.
+
+Na V0.0.117, o desfecho mais curto reduz o tempo sem ação para 200,15 s na formação regular. Os totais de vitórias e combates sem dano permanecem iguais aos da V0.0.116.

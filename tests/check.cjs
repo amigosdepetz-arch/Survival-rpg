@@ -266,7 +266,7 @@ run('battleState=createBattle()');
 assert.deepEqual(snapshot().enemies.map(z => [z.hp, z.maxHp]), [[60,60],[80,80],[100,100]]);
 run('battleState.enemies[0].d=0; updateEnemy(battleState,battleState.enemies[0],1.6)');
 assert(snapshot().grab);
-run('pressGrab(battleState);advanceCombat(battleState,3.4);advanceCombat(battleState,1.3)');
+run('pressGrab(battleState);advanceCombat(battleState,3.4);advanceCombat(battleState,.65)');
 assert.equal(snapshot().hp, 85);
 for (const [region, damage] of [100,15,15,25,15,15,10,10].entries()) {
   math.random = () => 0;

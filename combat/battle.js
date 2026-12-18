@@ -50,7 +50,7 @@ function movementPreview(now) {
       moving = elapsed > 0 && z.d > 0;
     drawEnemy(z, a, q, moving);
   }
-  msg.textContent = 'V0.0.116 • Teste de caminhada: três inimigos';
+  msg.textContent = 'V0.0.117 • Teste de caminhada: três inimigos';
 }
 
 const tacticalSpeed = 0.1;

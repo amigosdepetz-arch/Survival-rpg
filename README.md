@@ -1,6 +1,6 @@
 # Survival RPG
 
-RPG de terror em 2D para celular na horizontal. Na V0.0.116, toque em **Testar agarrão** e pressione A quando a linha cruzar o verde. O combate continua com três inimigos e 100% de precisão para testar as reações.
+RPG de terror em 2D para celular na horizontal. Na V0.0.117, toque em **Testar agarrão** e pressione A quando a linha cruzar o verde. O combate continua com três inimigos e 100% de precisão para testar as reações.
 
 **Para retomar em outra conversa, comece pelo [guia de continuidade](docs/RETOMADA.md).** Consulte também as [mecânicas](docs/mecanicas.md), o [balanceamento](docs/balanceamento.md) e o [histórico](CHANGELOG.md).
 
