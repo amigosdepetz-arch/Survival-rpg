@@ -216,3 +216,8 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 ## V0.0.117 — Retorno mais rápido após o agarrão
 
 - A imagem de resultado permanece por 0,65 s em vez de 1,3 s. A barra, a janela de acerto e os efeitos de cada resultado permanecem iguais.
+
+## V0.0.118 — Reação de dano do protagonista
+
+- Quatro poses por arma durante o clarão vermelho, com retorno à mira. Preservados os tempos do agarrão e do combate.
+- Testes dos três agressores, das duas armas, dos controles e da exibição sem a folha carregada.

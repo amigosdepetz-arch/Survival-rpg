@@ -2,7 +2,7 @@
 
 ## Ponto de partida
 
-- V0.0.117 em main. A tela do agarrão foi aprovada. O desfecho passou de 1,3 s para 0,65 s e aguarda teste no celular. O atalho Testar agarrão inicia um novo encontro com os três inimigos ao alcance. O evento também ocorre naturalmente quando o desarmado completa a carga.
+- V0.0.118 em main. Reações de dano com pistola e calibre 12 sincronizadas ao clarão vermelho. O tempo do agarrão continua em 0,65 s. Para conferir no celular, use Testar agarrão e pressione A no vermelho.
 - Para recuperar o combate regular, desative fallLab em data/encounters.js. A formação original e o balanceamento foram preservados. A queda ainda é exclusiva do teste.
 - Consulte [mecânicas](mecanicas.md) e [planejamento](planejamento.md).
 

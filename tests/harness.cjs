@@ -2,6 +2,7 @@ const vm = require('node:vm'),
   fs = require('node:fs'),
   assert = require('node:assert/strict');
 const sizes = {
+  "leon_dano.webp": [832,374],
   'hold.webp':[800,450], 'miss.webp':[800,450], 'push.webp':[800,450],
   'kick.webp':[800,450], 'meter.webp':[100,680],
   "villager_axe_reaction_v115.webp": [1920,152],

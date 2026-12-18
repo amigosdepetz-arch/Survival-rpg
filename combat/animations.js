@@ -159,8 +159,8 @@ const armedReactions = { fork: new Image(), axe: new Image() };
 armedReactions.fork.src = 'assets/enemies/villager_fork_reaction_v115.webp';
 armedReactions.axe.src = 'assets/enemies/villager_axe_reaction_v115.webp';
 
-function reactionReady(img, width) {
-  return img.complete && img.naturalWidth === width && img.naturalHeight === 152;
+function reactionReady(img, width, height = 152) {
+  return img.complete && img.naturalWidth === width && img.naturalHeight === height;
 }
 
 function fallReady(z) {
@@ -200,4 +200,19 @@ function drawDeath(z, a) {
   const phase = deathStarts.findLastIndex(start => z.death.t >= start);
   const frame = sheet ? [7,7,8,9,10,11][phase] : phase;
   drawReaction(z, a, sheet || deathSheet, frame, z.death.mirror);
+}
+
+// Damage poses share the real-time red flash clock, independent of tactical speed.
+const playerHurtSeconds = .35;
+const playerHurtSheet = new Image();
+playerHurtSheet.src = 'assets/characters/leon_dano.webp';
+
+function drawPlayerHurt(c) {
+  if (c.hurt <= 0 || c.shotgunFlash > 0 || !reactionReady(playerHurtSheet, 832, 374)) return false;
+  const frame = Math.min(3, Math.floor((1 - c.hurt / playerHurtSeconds) * 4));
+  const row = c.weapon === 'shotgun' ? 1 : 0;
+  const s = 247.5 / 175;
+  g.drawImage(playerHurtSheet, frame * 208, row * 187, 208, 187,
+    400 - 104 * s, 450 - 187 * s, 208 * s, 187 * s);
+  return true;
 }

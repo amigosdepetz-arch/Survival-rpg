@@ -1,6 +1,6 @@
 # Survival RPG
 
-RPG de terror em 2D para celular na horizontal. Na V0.0.117, toque em **Testar agarrão** e pressione A quando a linha cruzar o verde. O combate continua com três inimigos e 100% de precisão para testar as reações.
+RPG de terror em 2D para celular na horizontal. Na V0.0.118, toque em **Testar agarrão** e pressione A na faixa vermelha para ver a reação de dano. O combate continua com três inimigos e 100% de precisão para testar as reações.
 
 **Para retomar em outra conversa, comece pelo [guia de continuidade](docs/RETOMADA.md).** Consulte também as [mecânicas](docs/mecanicas.md), o [balanceamento](docs/balanceamento.md) e o [histórico](CHANGELOG.md).
 
@@ -14,11 +14,12 @@ Para verificar uma alteração, execute na raiz com Node.js 22 ou superior (test
 node tests/fall.cjs
 node tests/armed.cjs
 node tests/grab.cjs
+node tests/hurt.cjs
 node tests/check.cjs
 node tests/simulate.cjs
 ```
 
-Os três primeiros verificam as reações dos inimigos e o agarrão. Os outros dois usam a formação regular para verificar regressões e comparar estratégias. Todos usam um navegador simulado. Confira também enquadramento, toque e animações no celular.
+Os quatro primeiros verificam as reações dos inimigos, o agarrão e o dano do protagonista. Os outros dois usam a formação regular para verificar regressões e comparar estratégias. Todos usam um navegador simulado. Confira também enquadramento, toque e animações no celular.
 
 ## Onde alterar
 

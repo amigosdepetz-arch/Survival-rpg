@@ -14,6 +14,7 @@ function createBattle() {
     log: fallLab ? "Pistola • Acerte um pé para derrubar" : 'A: disparar | B: trocar alvo',
     end: '',
     flash: 0,
+    hurt: 0,
     threat: lineup.reduce((sum, z) => sum + enemyClasses[z.kind].threat, 0),
     enemies: lineup.map((z, id) => {
       const stats = enemyClasses[z.kind];
@@ -50,7 +51,7 @@ function movementPreview(now) {
       moving = elapsed > 0 && z.d > 0;
     drawEnemy(z, a, q, moving);
   }
-  msg.textContent = 'V0.0.117 • Teste de caminhada: três inimigos';
+  msg.textContent = 'V0.0.118 • Teste de caminhada: três inimigos';
 }
 
 const tacticalSpeed = 0.1;
@@ -93,7 +94,7 @@ function tickBattle(now) {
   updateWeaponButton(c);
   c.flash = Math.max(0, c.flash - dt);
   c.shotgunFlash = Math.max(0, c.shotgunFlash - dt);
-  c.hurt = Math.max(0, (c.hurt || 0) - dt);
+  c.hurt = Math.max(0, c.hurt - dt);
   if (!c.end) {
     advanceCombat(c, dt);
     if (c.grab) return drawGrab(c.grab);

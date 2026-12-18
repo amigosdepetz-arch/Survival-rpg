@@ -69,7 +69,7 @@ function interruptAttack(z) {
 function hitLeon(c, p) {
   c.hp = Math.max(0, c.hp - p.damage);
   c.log = 'Leon sofreu ' + p.damage + ' de dano';
-  c.hurt = .35;
+  c.hurt = playerHurtSeconds;
   if (!c.hp) c.end = 'DERROTA';
 }
 

@@ -47,7 +47,7 @@ function renderBattle(c, now) {
       c.enemies.some(o => o.lane === 0 && (o.fall || o.death?.t < deathDuration)))) {
     g.globalAlpha = .32;
   }
-  if (!drawShotgun(c, z)) {
+  if (!drawPlayerHurt(c) && !drawShotgun(c, z)) {
     if (pistolSheet.complete && pistolSheet.naturalWidth === 1344 && pistolSheet.naturalHeight === 935) {
       const s = 247.5 / 175;
       const { col, row } = pistolPose(z, point);
@@ -115,5 +115,5 @@ function renderBattle(c, now) {
     g.font = '16px sans-serif';
     g.fillText('Reiniciar para testar novamente', 400, 240);
   }
-  msg.textContent = 'V0.0.117 • B troca alvo • Pé derruba • Joelho recua';
+  msg.textContent = 'V0.0.118 • B troca alvo • Pé derruba • Joelho recua';
 }

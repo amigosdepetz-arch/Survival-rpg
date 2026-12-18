@@ -69,3 +69,7 @@ Ao completar a preparação em contato, o desarmado inicia a cena. O botão Test
 - Verde derruba o agressor com recuo de uma casa e interrompe os demais em distância aparente de até duas casas. Eles perdem a carga e ficam parados por 1 s de combate.
 
 O resultado é aplicado uma única vez ao retornar à batalha. Reiniciar cancela a cena. As imagens ficam em assets/grab e os tempos e limites em combat/grab.js.
+
+## Reação de dano da V0.0.118
+
+O garfo, o machado e a falha no agarrão acionam o mesmo relógio de 0,35 s do clarão vermelho. A folha leon_dano.webp tem quatro colunas de 208×187, pistola na primeira linha e calibre 12 na segunda. A animação acompanha a arma equipada sem travar os controles. O disparo da calibre 12 tem prioridade visual enquanto o clarão da arma estiver ativo. Sem a folha carregada, permanece a pose de mira com o clarão vermelho.
