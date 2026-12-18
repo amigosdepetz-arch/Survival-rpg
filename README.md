@@ -1,6 +1,6 @@
 # Survival RPG
 
-RPG de terror em 2D para celular na horizontal. A V0.0.108 reorganiza o projeto e mantém as regras da V0.0.107.
+RPG de terror em 2D para celular na horizontal. A V0.0.109 corrige a navegação anatômica da mira. Veja as [decisões de design e próximas etapas](docs/planejamento.md).
 
 **Para retomar em outra conversa, comece pelo [guia de continuidade](docs/RETOMADA.md).** Consulte também as [mecânicas](docs/mecanicas.md), o [balanceamento](docs/balanceamento.md) e o [histórico](CHANGELOG.md).
 

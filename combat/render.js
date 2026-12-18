@@ -92,5 +92,5 @@ function renderBattle(c, now) {
     g.font = '16px sans-serif';
     g.fillText('Reiniciar para testar novamente', 400, 240);
   }
-  msg.textContent = 'V0.0.108 • A disparar / B trocar inimigo';
+  msg.textContent = 'V0.0.109 • A disparar / B trocar inimigo';
 }

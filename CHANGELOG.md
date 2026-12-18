@@ -172,3 +172,7 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 ## V0.0.108 — Organização do repositório
 - Separação de exploração, combate, dados e recursos. Protótipos anteriores e imagens fora de uso em archive/. Mantidos controles e parâmetros da V0.0.107.
 - Guia de retomada, regras, balanceamento, testes de regressão e simulação reproduzível. A proposta de alterar a mira continua pendente.
+
+## V0.0.109 — Pontaria e decisões de design
+- Conexões fixas entre as oito regiões, com retorno da testa ao tronco. Mantidos alcance, probabilidade, dano, repetição do analógico e botão B.
+- Testes de navegação e atualização do guia de retomada. [Planejamento](docs/planejamento.md) registra classes, quedas, agarrão, medidor de precisão, quadrinhos, drops e três levas. Essas mecânicas continuam planejadas.

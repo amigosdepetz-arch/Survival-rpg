@@ -15,30 +15,28 @@ function aimCell() {
 }
 const bodyPoints = [['Testa', 48, 23], ['Braço direito', 28, 53], ['Braço esquerdo', 66, 53], ['Tronco', 48, 72], ['Perna direita', 38, 99], ['Perna esquerda', 57, 99], ['Pé direito', 40, 128], ['Pé esquerdo', 57, 128]];
 
+// Linhas na ordem de bodyPoints. Direções na tela, em sentido horário.
+// O inimigo está de frente, então o braço direito dele aparece à esquerda.
+// A navegação é fixa. A posição desenhada continua seguindo a pose atual.
+const aimNeighbors = [
+  // ↑  ↗  →  ↘  ↓  ↙  ←  ↖
+  [0, 0, 2, 2, 3, 1, 1, 0], // testa
+  [0, 0, 3, 3, 4, 4, 1, 1], // braço direito
+  [0, 2, 2, 5, 5, 3, 3, 0], // braço esquerdo
+  [0, 2, 2, 5, 5, 4, 1, 1], // tronco
+  [3, 3, 5, 7, 6, 6, 4, 1], // perna direita
+  [3, 2, 5, 7, 7, 6, 4, 3], // perna esquerda
+  [4, 5, 7, 7, 6, 6, 6, 4], // pé direito
+  [5, 5, 7, 7, 7, 6, 6, 4]  // pé esquerdo
+];
+
 function selectTarget(u, v, now) {
   const points = targetGeometry.points || bodyPoints;
-  let mag = Math.hypot(u, v);
-  if (mag < .25) {
+  if (Math.hypot(u, v) < .25) {
     stickHeld = false;
   } else if (!stickHeld || now >= nextSelectionAt) {
-    let p = bodyPoints[selectedRegion],
-      best = Infinity,
-      next = selectedRegion;
-    for (let j = 0; j < bodyPoints.length; j++) {
-      if (j === selectedRegion) continue;
-      let q = bodyPoints[j],
-        x = q[1] - p[1],
-        y = q[2] - p[2],
-        d = Math.hypot(x, y),
-        dot = (x * u + y * v) / (d * mag);
-      if (dot < .45) continue;
-      let score = d / (dot * dot);
-      if (score < best) {
-        best = score;
-        next = j;
-      }
-    }
-    selectedRegion = next;
+    const direction = (Math.round(Math.atan2(u, -v) / (Math.PI / 4)) + 8) % 8;
+    selectedRegion = aimNeighbors[selectedRegion][direction];
     stickHeld = true;
     nextSelectionAt = now + 330;
   }

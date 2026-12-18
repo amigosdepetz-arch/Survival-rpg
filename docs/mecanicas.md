@@ -24,6 +24,16 @@ Perna ou pé reduz a velocidade para 65% até o fim do encontro. O vizinho vivo 
 
 A pistola tem 24 balas. A calibre 12 tem 3 cartuchos e elimina o alvo diretamente. O indicador de 100% corresponde ao comportamento atual. O disparo ignora o sorteio da pistola. Zera preparações em curso e cancela golpes ainda sem impacto. Quem só está andando continua. A direção do clarão fica presa à coluna original por 0,18 s. Veja [combat/weapons.js](../combat/weapons.js).
 
+## Navegação da mira desde a V0.0.109
+
+A tabela de conexões em targeting.js determina a região. A posição do marcador segue os pontos de cada pose. As direções são as da tela. O inimigo está de frente para o jogador.
+
+- Do tronco, subir seleciona a testa. Da testa, descer volta ao tronco.
+- Do tronco, mover para um lado seleciona o braço daquele lado. Inverter o sentido horizontal volta ao tronco.
+- As diagonais inferiores escolhem a perna do lado correspondente. Para baixo em linha reta mantém a preferência anterior pela perna à direita da tela.
+- Da perna, descer seleciona o pé correspondente. Subir faz o trajeto inverso até o tronco. Mover na horizontal alterna entre os dois lados.
+- Para dar um passo por vez, solte o analógico entre movimentos. Mantê-lo pressionado repete o comando a cada 330 ms. O botão B continua trocando de alvo e voltando ao tronco.
+
 ## Sprites ativos
 
 | Recurso | Célula | Organização |

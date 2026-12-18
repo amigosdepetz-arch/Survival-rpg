@@ -48,7 +48,7 @@ function movementPreview(now) {
       moving = elapsed > 0 && z.d > 0;
     drawEnemy(z, a, q, moving);
   }
-  msg.textContent = 'V0.0.108 • Teste de caminhada: três inimigos';
+  msg.textContent = 'V0.0.109 • Teste de caminhada: três inimigos';
 }
 
 function tickBattle(now) {

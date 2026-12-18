@@ -2,10 +2,10 @@
 
 ## Ponto de partida
 
-- Repositório `amigosdepetz-arch/Survival-rpg`, ramo `main`. Consulte o último commit e o título do index antes de editar. A versão registrada aqui é V0.0.108, reorganização estrutural. A base anterior é [V0.0.107](https://github.com/amigosdepetz-arch/Survival-rpg/commit/9135d55e3cb0b643be7737f979ac68cb99fefd2b).
+- Repositório `amigosdepetz-arch/Survival-rpg`, ramo `main`. Consulte o último commit e o título do index antes de editar. A V0.0.109 corrige a navegação da mira e registra o [planejamento](planejamento.md). A base anterior é a [V0.0.108](https://github.com/amigosdepetz-arch/Survival-rpg/commit/722a07733f17f063282b604ee764f06b52072c9f).
 - O projeto é um protótipo jogável para celular em paisagem, Canvas 800×450. Há um mapa explorável e um encontro de três inimigos. O botão de teste abre o mesmo combate. Vitória e derrota ainda encerram o teste. Reiniciar repõe os recursos.
 - O usuário testa no celular e avalia as versões por etapas. Registrar separadamente o que foi testado em código e o que foi aprovado visualmente. Ao produzir arte, preparar sprites funcionais transparentes com escala, paleta e linha de contato equivalentes aos usados no jogo.
-- A organização foi solicitada antes das mudanças de jogabilidade. A mira é uma candidata à próxima melhoria. Ainda não há autorização nesta tarefa para modificar o combate.
+- Próxima etapa sugerida: testar a mira no celular e discutir os valores de vida, dano e precisão por classe. As decisões de queda, agarrão, QTE, quadrinhos e três levas estão no planejamento e aguardam implementação.
 
 ## O que preservar
 
@@ -13,7 +13,7 @@ A exploração em oito direções tem como marco a V0.0.54. Os três aldeões us
 
 ## Pendências concretas
 
-1. Na pistola, da testa para baixo a mira pode ir ao braço esquerdo em vez de voltar ao tronco. Reproduzir com o analógico solto entre os movimentos. Em [targeting.js](../combat/targeting.js), `selectTarget` pontua os candidatos por distância e direção. Testar conexões anatômicas explícitas é uma proposta.
+1. A mira usa conexões fixas entre oito regiões. Os testes automatizados passaram, incluindo testa → tronco e poses de ataque. Falta validar o controle no celular.
 2. O desarmado causa dano assim que enche a barra. Falta uma animação própria. Ele hoje desfere mais golpes por segundo do que os armados.
 3. O machado usa a última revisão do fio da lâmina. A leitura do golpe ainda pode ser refinada. A calibre 12 possui três direções, sem variação vertical de pose. Seu estoque e o acerto garantido são experimentais.
 4. Ainda não existem retorno automático ao mapa, vida e munição persistentes, inventário, áudio ou animação de morte. O inimigo abatido sai da tela imediatamente.

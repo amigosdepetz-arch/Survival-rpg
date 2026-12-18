@@ -215,3 +215,40 @@ for (const [,file] of page.matchAll(/(?:src|href)="([^"?]+)/g)) {
 }
 assert(images.size>0);
 console.log('PASS: scripts, controls, '+images.size+' WebP assets');
+
+// Anatomical navigation in screen space, with a frontal, moving enemy.
+function aimStep(region, u, v) {
+  return run(`selectedRegion=${region};selectTarget(0,0,0);selectTarget(${u},${v},1);selectedRegion`);
+}
+for (const [start,u,v,expected] of [
+  [3,0,-1,0],[0,0,1,3],[0,.2,1,3],[0,-.2,1,3],
+  [3,-1,0,1],[1,1,0,3],[3,1,0,2],[2,-1,0,3],
+  [3,-1,1,4],[3,1,1,5],[3,0,1,5],
+  [4,0,1,6],[6,0,-1,4],[4,0,-1,3],
+  [5,0,1,7],[7,0,-1,5],[5,0,-1,3],
+  [6,1,0,7],[7,-1,0,6],[0,0,-1,0],[6,0,1,6],[7,0,1,7]
+]) assert.equal(aimStep(start,u,v),expected);
+for (let start=0;start<8;start++) {
+  const found=new Set([start]);
+  for (const region of found) {
+    for (const [u,v] of [[0,1],[0,-1],[1,0],[-1,0]]) {
+      const next=aimStep(region,u,v);
+      assert(Number.isInteger(next) && next>=0 && next<8);
+      found.add(next);
+    }
+  }
+  assert.equal(found.size,8);
+}
+assert.equal(aimStep(0,0,.2),0);
+assert.equal(aimStep(0,0,1),3);
+assert.equal(run('selectTarget(0,1,330);selectedRegion'),3);
+assert.equal(run('selectTarget(0,1,331);selectedRegion'),5);
+assert.equal(run('selectTarget(0,0,332);selectTarget(0,-1,333);selectedRegion'),3);
+run('battleState=createBattle(); selectedRegion=0; cycleTarget()');
+assert.equal(run('selectedRegion'),3);
+for(const kind of ['axe','fork']){
+  run(`const active_${kind}=battleState.enemies.find(z=>z.kind==='${kind}');active_${kind}.attack={t:.5,hit:true};targetGeometry.points=enemyPoints(active_${kind})`);
+  assert.equal(aimStep(0,0,1),3);
+  near(run('aimY'),run('(targetGeometry.y+targetGeometry.points[3][2]*targetGeometry.s-25)/300*4'));
+}
+console.log('PASS: eight connected regions, return to torso, dead zone, repeat and attack poses');
