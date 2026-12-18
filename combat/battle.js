@@ -50,7 +50,7 @@ function movementPreview(now) {
       moving = elapsed > 0 && z.d > 0;
     drawEnemy(z, a, q, moving);
   }
-  msg.textContent = 'V0.0.113 • Teste de caminhada: três inimigos';
+  msg.textContent = 'V0.0.114 • Teste de caminhada: três inimigos';
 }
 
 const tacticalSpeed = 0.1;
@@ -89,6 +89,10 @@ function tickBattle(now) {
   if (!c.end) {
     advanceCombat(c, dt);
     if (!ammo(c) && !c.end && c.charge >= 1) c.log = 'Sem munição para ' + weaponLabel(c) + '!';
+  }
+  // The victory state locks input immediately. Finish the pose in real time.
+  for (const z of c.enemies) {
+    if (z.death) z.death.t = Math.min(deathDuration, z.death.t + dt);
   }
   renderBattle(c, now);
 }

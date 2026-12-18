@@ -197,3 +197,8 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 - Desarmado sozinho e 100% de acerto. Pistola na perna desequilibra, no pé derruba. Nove quadros com mira por pose, recuo, repouso e recuperação.
 - Teste de ambos os lados, duração, dano e retorno à caminhada. A formação regular continua disponível no código.
+
+## V0.0.114 — Recuo menor e morte do desarmado
+
+- O tiro no pé recua uma casa e o tiro no joelho recua meia casa.
+- Seis poses de morte com entrada conforme a postura atual. O corpo permanece visível após a vitória.

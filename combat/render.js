@@ -22,7 +22,10 @@ function renderBattle(c, now) {
     g.fillRect(0, 0, 800, 450);
   }
   for (let z of [...c.enemies].sort((a, b) => visibleDistance(b) - visibleDistance(a))) {
-    if (z.hp <= 0) continue;
+    if (z.hp <= 0) {
+      if (z.death) drawDeath(z, enemyGeometry(z));
+      continue;
+    }
     let a = enemyGeometry(z);
     g.save();
     if ('filter' in g && z.hit > 0) g.filter = 'brightness(1.5)';
@@ -85,7 +88,17 @@ function renderBattle(c, now) {
     status = !z.fall.down ? 'Desequilíbrio' : frame < 4 ? 'Caindo' : frame === 4 ? 'No chão • ' + left.toFixed(1) + ' s' : 'Levantando';
   }
   g.fillText(status, 400, 427);
-  if (c.end) {
+  if (c.end && z.death) {
+    if (z.death.t >= deathDuration) {
+      g.fillStyle = '#10130ddd';
+      g.fillRect(270, 8, 260, 48);
+      g.fillStyle = '#fff1bd';
+      g.font = 'bold 18px sans-serif';
+      g.fillText(c.end, 400, 28);
+      g.font = '14px sans-serif';
+      g.fillText('Reiniciar para testar novamente', 400, 47);
+    }
+  } else if (c.end) {
     g.fillStyle = '#000b';
     g.fillRect(0, 0, 800, 450);
     g.fillStyle = '#fff';
@@ -94,5 +107,5 @@ function renderBattle(c, now) {
     g.font = '16px sans-serif';
     g.fillText('Reiniciar para testar novamente', 400, 240);
   }
-  msg.textContent = 'V0.0.113 • A disparar • Pé derruba • Perna desequilibra';
+  msg.textContent = 'V0.0.114 • A disparar • Pé derruba • Perna desequilibra';
 }

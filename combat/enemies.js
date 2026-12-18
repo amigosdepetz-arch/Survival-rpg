@@ -136,7 +136,7 @@ function startFall(z, region) {
   z.stun = 0;
   z.fall = {
     t: 0, down, mirror: region === 5 || region === 7,
-    from: z.d, to: Math.min(4, z.d + (down ? 2 : 1))
+    from: z.d, to: Math.min(4, z.d + (down ? 1 : .5))
   };
 }
 

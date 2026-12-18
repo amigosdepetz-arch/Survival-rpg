@@ -46,8 +46,7 @@ function fireShotgun(c, z) {
     }
   }
   c.log = 'Cal. 12: abatido | Interrompidos: ' + interrupted;
-  cycleTarget();
-  if (c.enemies.every(o => o.hp <= 0)) c.end = 'VITÓRIA';
+  finishKill(c, z);
 }
 
 function fireWeapon() {
@@ -94,7 +93,19 @@ function fireWeapon() {
     }
   }
   if (z.hp <= 0) {
-    cycleTarget();
-    if (c.enemies.every(o => o.hp <= 0)) c.end = 'VITÓRIA';
+    finishKill(c, z);
   }
+}
+
+function finishKill(c, z) {
+  if (c.fallLab && z.kind === 'unarmed') {
+    // Enter at the closest pose if a second shot lands during recovery.
+    const first = z.fall ? [0, 1, 3, 4, 5, 4, 3, 2, 1][fallFrame(z.fall)] : 0;
+    z.death = { t: deathStarts[first], mirror: z.fall?.mirror ?? false };
+    z.fall = null;
+    z.charge = 0;
+    z.stun = 0;
+  }
+  cycleTarget();
+  if (c.enemies.every(o => o.hp <= 0)) c.end = 'VITÓRIA';
 }

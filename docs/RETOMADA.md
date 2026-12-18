@@ -2,7 +2,7 @@
 
 ## Ponto de partida
 
-- V0.0.113 em main. Teste isolado de queda com um desarmado a duas casas. A V0.0.112 foi aprovada no celular. Esta versão aguarda teste visual.
+- V0.0.114 em main. A V0.0.113 foi aprovada com pedido de reduzir o recuo pela metade. A V0.0.114 inclui esse ajuste e a morte em seis quadros, ainda sem validação no celular.
 - Para recuperar o combate regular, desative fallLab em data/encounters.js. A formação original e o balanceamento foram preservados. A queda ainda é exclusiva do teste.
 - Consulte [mecânicas](mecanicas.md) e [planejamento](planejamento.md).
 
@@ -15,7 +15,7 @@ A exploração em oito direções tem como marco a V0.0.54. Os três aldeões us
 1. A mira usa conexões fixas entre oito regiões. Os testes automatizados passaram, incluindo testa → tronco e poses de ataque. Falta validar o controle no celular.
 2. O desarmado causa dano assim que enche a barra. Falta uma animação própria. Ele hoje desfere mais golpes por segundo do que os armados.
 3. O machado usa a última revisão do fio da lâmina. A leitura do golpe ainda pode ser refinada. A calibre 12 possui três direções, sem variação vertical de pose. Seu estoque e o acerto garantido são experimentais.
-4. Ainda não existem retorno automático ao mapa, vida e munição persistentes, inventário, áudio ou animação de morte. O inimigo abatido sai da tela imediatamente.
+4. Faltam retorno automático ao mapa, vida e munição persistentes, inventário e áudio. Somente o desarmado no teste isolado tem animação de morte.
 
 ## Propostas sem implementação
 

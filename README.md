@@ -1,6 +1,6 @@
 # Survival RPG
 
-RPG de terror em 2D para celular na horizontal. A V0.0.113 testa queda e recuperação contra um único desarmado, com 100% de acerto. Use a pistola. Do tronco, desça até a perna e depois até o pé. A perna desequilibra e o pé derruba.
+RPG de terror em 2D para celular na horizontal. A V0.0.114 testa queda, recuperação e morte contra um único desarmado, com 100% de acerto. Use a pistola. Do tronco, desça até a perna e depois até o pé. O joelho recua meia casa e o pé derruba com recuo de uma casa. Acerte a testa para testar a morte.
 
 **Para retomar em outra conversa, comece pelo [guia de continuidade](docs/RETOMADA.md).** Consulte também as [mecânicas](docs/mecanicas.md), o [balanceamento](docs/balanceamento.md) e o [histórico](CHANGELOG.md).
 

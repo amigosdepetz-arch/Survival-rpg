@@ -166,3 +166,18 @@ function drawFall(z, a) {
   g.drawImage(fallSheet, fallFrame(z.fall) * 160, 0, 160, 152, -80, -4, 160, 152);
   g.restore();
 }
+
+const deathSheet = new Image();
+deathSheet.src = 'assets/enemies/villager_death_v114.webp';
+const deathStarts = [0, .15, .32, .54, .70, .85];
+const deathDuration = 1.25;
+
+function drawDeath(z, a) {
+  if (!deathSheet.complete || deathSheet.naturalWidth !== 960 || deathSheet.naturalHeight !== 152) return;
+  const frame = deathStarts.findLastIndex(start => z.death.t >= start);
+  g.save();
+  g.translate(a.x, a.y);
+  g.scale(z.death.mirror ? -a.s : a.s, a.s);
+  g.drawImage(deathSheet, frame * 160, 0, 160, 152, -80, -4, 160, 152);
+  g.restore();
+}
