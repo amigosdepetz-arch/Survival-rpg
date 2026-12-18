@@ -2,6 +2,8 @@ const vm = require('node:vm'),
   fs = require('node:fs'),
   assert = require('node:assert/strict');
 const sizes = {
+  "villager_axe_reaction_v115.webp": [1920,152],
+  "villager_fork_reaction_v115.webp": [1920,152],
   'villager_death_v114.webp': [960, 152],
   'villager_fall_v113.webp': [1440, 152],
   'cenario.webp': [1672, 941],

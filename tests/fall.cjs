@@ -1,4 +1,5 @@
 const {run, math, assert, getCalls, resetDraw} = require('./harness.cjs');
+run("formation.splice(1)"); // Isolate the original unarmed fixture.
 math.random = () => .999999;
 const state = () => JSON.parse(run('JSON.stringify(battleState)'));
 for (const region of [6,7,4,5]) {

@@ -9,6 +9,8 @@ function ease(t) {
 }
 
 function lunge(z) {
+  if (z.death) return z.death.reach;
+  if (z.fall) return z.fall.reach * (1 - ease(z.fall.t / fallTiming.descent));
   const a = z.attack,
     p = enemyClasses[z.kind];
   if (!a || !p.swingSeconds) return 0;
@@ -127,6 +129,8 @@ function updateEnemy(c, z, dt) {
 const fallTiming = { descent: .56, down: 3, rise: 1, stagger: .8 };
 
 function startFall(z, region) {
+  const reach = lunge(z);
+  z.attack = null;
   const down = region >= 6;
   // A follow-up shot still deals damage. Never snap a prone body upright.
   if (z.fall?.down || (z.fall && !down)) {
@@ -135,7 +139,7 @@ function startFall(z, region) {
   }
   z.stun = 0;
   z.fall = {
-    t: 0, down, mirror: region === 5 || region === 7,
+    t: 0, reach, down, mirror: region === 5 || region === 7,
     from: z.d, to: Math.min(4, z.d + (down ? 1 : .5))
   };
 }

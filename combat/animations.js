@@ -155,16 +155,38 @@ function drawShotgun(c, z) {
 const fallSheet = new Image();
 fallSheet.src = 'assets/enemies/villager_fall_v113.webp';
 
+const armedReactions = { fork: new Image(), axe: new Image() };
+armedReactions.fork.src = 'assets/enemies/villager_fork_reaction_v115.webp';
+armedReactions.axe.src = 'assets/enemies/villager_axe_reaction_v115.webp';
+
+function reactionReady(img, width) {
+  return img.complete && img.naturalWidth === width && img.naturalHeight === 152;
+}
+
 function fallReady(z) {
-  return z.fall && fallSheet.complete && fallSheet.naturalWidth === 1440 && fallSheet.naturalHeight === 152;
+  if (!z.fall) return false;
+  const sheet = armedReactions[z.kind];
+  return sheet ? reactionReady(sheet, 1920) : reactionReady(fallSheet, 1440);
+}
+
+function reactionFrame(z) {
+  const phase = fallFrame(z.fall);
+  return armedReactions[z.kind] ? [0,1,1,2,3,2,4,5,6][phase] : phase;
+}
+
+function drawReaction(z, a, sheet, frame, mirror) {
+  if (armedReactions[z.kind]) {
+    sheet = harmonizeEnemy(sheet, z.kind === 'fork' ? gradeForkColor : gradeAxeColor);
+  }
+  g.save();
+  g.translate(a.x, a.y);
+  g.scale(mirror ? -a.s : a.s, a.s);
+  g.drawImage(sheet, frame * 160, 0, 160, 152, -80, -4, 160, 152);
+  g.restore();
 }
 
 function drawFall(z, a) {
-  g.save();
-  g.translate(a.x, a.y);
-  g.scale(z.fall.mirror ? -a.s : a.s, a.s);
-  g.drawImage(fallSheet, fallFrame(z.fall) * 160, 0, 160, 152, -80, -4, 160, 152);
-  g.restore();
+  drawReaction(z, a, armedReactions[z.kind] || fallSheet, reactionFrame(z), z.fall.mirror);
 }
 
 const deathSheet = new Image();
@@ -173,11 +195,9 @@ const deathStarts = [0, .15, .32, .54, .70, .85];
 const deathDuration = 1.25;
 
 function drawDeath(z, a) {
-  if (!deathSheet.complete || deathSheet.naturalWidth !== 960 || deathSheet.naturalHeight !== 152) return;
-  const frame = deathStarts.findLastIndex(start => z.death.t >= start);
-  g.save();
-  g.translate(a.x, a.y);
-  g.scale(z.death.mirror ? -a.s : a.s, a.s);
-  g.drawImage(deathSheet, frame * 160, 0, 160, 152, -80, -4, 160, 152);
-  g.restore();
+  const sheet = armedReactions[z.kind];
+  if (!reactionReady(sheet || deathSheet, sheet ? 1920 : 960)) return;
+  const phase = deathStarts.findLastIndex(start => z.death.t >= start);
+  const frame = sheet ? [7,7,8,9,10,11][phase] : phase;
+  drawReaction(z, a, sheet || deathSheet, frame, z.death.mirror);
 }

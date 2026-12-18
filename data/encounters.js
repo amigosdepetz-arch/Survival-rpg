@@ -20,5 +20,5 @@ const formation = [{
   phaseOffset: 4
 }];
 
-// Temporary single-enemy test. Keep the regular formation for regression tests.
+// Temporary three-enemy test. Keep the regular formation for regression tests.
 let fallLab = true;

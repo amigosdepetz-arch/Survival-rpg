@@ -41,6 +41,12 @@ function renderBattle(c, now) {
   const z = c.enemies[c.target];
   if (!c.end) selectTarget(dx + (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), dy + (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0), now);
   const point = aimPoint(z);
+  g.save();
+  // Keep the middle lane visible when aiming low or watching a reaction.
+  if (c.fallLab && ((z.lane === 0 && point.y > 195) ||
+      c.enemies.some(o => o.lane === 0 && (o.fall || o.death?.t < deathDuration)))) {
+    g.globalAlpha = .32;
+  }
   if (!drawShotgun(c, z)) {
     if (pistolSheet.complete && pistolSheet.naturalWidth === 1344 && pistolSheet.naturalHeight === 935) {
       const s = 247.5 / 175;
@@ -50,6 +56,7 @@ function renderBattle(c, now) {
       g.drawImage(pistolFallback, 272.7142857, 202.5, 254.5714286, 247.5);
     }
   }
+  g.restore();
   if (z.hp > 0 && !c.end) {
     const { x: mx, y: my } = point;
     g.strokeStyle = '#ffda68';
@@ -60,7 +67,8 @@ function renderBattle(c, now) {
     g.font = 'bold 14px sans-serif';
     g.fillStyle = '#fff1bd';
     g.textAlign = 'center';
-    g.fillText((c.weapon === 'shotgun' ? 'Alvo' : point.name) + ' ' + hitChance(z) + '%', mx, my - 13);
+    const anchor = enemyGeometry(z);
+    g.fillText((c.weapon === 'shotgun' ? 'Alvo' : point.name) + ' ' + hitChance(z) + '%', mx, z.fall && fallFrame(z.fall) === 4 ? anchor.y + 84 * anchor.s : my - 13);
   }
   if (c.hurt > 0) {
     g.fillStyle = 'rgba(180,20,15,.28)';
@@ -107,5 +115,5 @@ function renderBattle(c, now) {
     g.font = '16px sans-serif';
     g.fillText('Reiniciar para testar novamente', 400, 240);
   }
-  msg.textContent = 'V0.0.114 • A disparar • Pé derruba • Perna desequilibra';
+  msg.textContent = 'V0.0.115 • B troca alvo • Pé derruba • Joelho recua';
 }

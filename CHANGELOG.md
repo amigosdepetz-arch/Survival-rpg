@@ -202,3 +202,8 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 - O tiro no pé recua uma casa e o tiro no joelho recua meia casa.
 - Seis poses de morte com entrada conforme a postura atual. O corpo permanece visível após a vitória.
+
+## V0.0.115 — Queda, recuperação e morte dos inimigos armados
+
+- Três alvos no teste com 100% de precisão. Reações próprias do garfo e do machado com mira por pose, interrupção da investida e queda para os dois lados.
+- Transparência temporária do protagonista no centro. Testes de recuo, retorno, acerto fatal, troca de alvo e vitória.

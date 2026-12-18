@@ -98,10 +98,11 @@ function fireWeapon() {
 }
 
 function finishKill(c, z) {
-  if (c.fallLab && z.kind === 'unarmed') {
+  if (c.fallLab) {
     // Enter at the closest pose if a second shot lands during recovery.
     const first = z.fall ? [0, 1, 3, 4, 5, 4, 3, 2, 1][fallFrame(z.fall)] : 0;
-    z.death = { t: deathStarts[first], mirror: z.fall?.mirror ?? false };
+    z.death = { reach: lunge(z), t: deathStarts[first], mirror: z.fall?.mirror ?? false };
+    z.attack = null;
     z.fall = null;
     z.charge = 0;
     z.stun = 0;

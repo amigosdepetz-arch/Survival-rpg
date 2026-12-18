@@ -1,5 +1,5 @@
 function createBattle() {
-  const lineup = fallLab ? [{ ...formation[0], spawnDistance: 2 }] : formation;
+  const lineup = fallLab ? formation.map(z => ({ ...z, spawnDistance: z.kind === "fork" ? 2.75 : 2 })) : formation;
   return {
     fallLab,
     hp: 100,
@@ -50,7 +50,7 @@ function movementPreview(now) {
       moving = elapsed > 0 && z.d > 0;
     drawEnemy(z, a, q, moving);
   }
-  msg.textContent = 'V0.0.114 • Teste de caminhada: três inimigos';
+  msg.textContent = 'V0.0.115 • Teste de caminhada: três inimigos';
 }
 
 const tacticalSpeed = 0.1;
