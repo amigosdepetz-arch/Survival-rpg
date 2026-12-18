@@ -17,7 +17,7 @@ function sim(mode, order) {
     if (t) {
       advanceCombat(c, .05);
     }
-    if (!c.end && c.charge >= 1 && mode !== 'idle') {
+    if (!c.grab && !c.end && c.charge >= 1 && mode !== 'idle') {
       c.target = order.find(i => c.enemies[i].hp > 0);
       selectedRegion = mode === 'head' ? 0 : 3;
       c.weapon = mode === '12' ? 'shotgun' : 'pistol';

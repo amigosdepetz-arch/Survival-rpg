@@ -207,3 +207,8 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 - Três alvos no teste com 100% de precisão. Reações próprias do garfo e do machado com mira por pose, interrupção da investida e queda para os dois lados.
 - Transparência temporária do protagonista no centro. Testes de recuo, retorno, acerto fatal, troca de alvo e vitória.
+
+## V0.0.116 — Agarrão e contra-ataque
+
+- Quatro cenas de combate, barra vertical e botão A para resolver o agarrão. A batalha pausa durante a escolha e o resultado.
+- Atalho Testar agarrão. Testes de toque simulado nas duas passagens, interrupção, derrota, reinício e retorno ao combate.

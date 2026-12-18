@@ -125,3 +125,21 @@ button {
   font-size:11px;
   font-weight:500
 }
+#testGrab {
+  position:absolute;
+  top:12%;
+  right:3%;
+  background:#20190bc9;
+  border-color:#d4bf8f;
+  border-radius:6px;
+  padding:5px 9px;
+  font-size:12px
+}
+#game[data-scene] :is(#joy,#msg,#testGrab,#testCombat,#weaponSwitch,#b),
+#game[data-scene="result"] #a {display:none}
+#game[data-scene="hold"] #a {
+  background:#231609e6;
+  border:3px solid #ffdb85;
+  color:#fff4cd;
+  box-shadow:0 0 0 3px #21150e
+}

@@ -4,7 +4,7 @@ A V0.0.110 implementa os atributos das três classes e a nova precisão da pisto
 
 ## Classes e pontaria
 
-O acerto na testa é fatal para as três classes atuais. Avaliar o custo dos erros no celular. Definir a resistência de novas classes antes de adicioná-las. O agarrão do desarmado ainda é uma proposta.
+O acerto na testa é fatal para as três classes atuais. Avaliar o custo dos erros no celular. Definir a resistência de novas classes antes de adicioná-las. O agarrão está em teste na V0.0.116.
 
 | Parâmetro | Valores para teste |
 |---|---|
@@ -21,20 +21,7 @@ Testar 2 a 4 segundos no chão, mantendo o inimigo como alvo. Definir duração 
 
 ## Agarrão, escape e recompensa
 
-O desarmado chega ao contato e inicia um agarrão. Para escapar, o jogador pressiona A uma vez quando o marcador móvel atravessa a faixa desejada, como em um medidor de golfe. O botão A deve consumir o comando de escape sem disparar a arma. A falha causa dano. O acerto deve criar um breve alívio de tensão e permitir recuperar o controle.
-
-Proposta de graduação ainda sujeita a teste:
-
-| Zona | Resultado |
-|---|---|
-| Vermelha | Sofrer dano |
-| Amarela | Escapar |
-| Verde | Escapar e derrubar o agressor |
-| Azul | Contra-ataque perfeito com efeito nos inimigos próximos |
-
-Testar o agressor recuando duas casas e caindo. No acerto perfeito, testar os demais nas distâncias 0 e 1 recuando uma casa e perdendo a carga, os da distância 2 perdendo a carga e os das distâncias 3 e 4 mantendo a ação. Definir como tratar distâncias fracionárias, limites do tabuleiro, colisões e ataques já iniciados. Avaliar desacelerar os demais durante o medidor.
-
-A ideia visual é mostrar a própria ação do protagonista em um quadro de HQ sobre a batalha. Usar recorte diagonal, pausa breve e retorno ao tabuleiro com os efeitos aplicados uma única vez. Exemplos propostos incluem desvencilhar-se, cotovelada ou chute giratório. Testar cerca de um segundo de duração. O quadro deve comunicar a ação e dar fôlego ao jogador. O parry por tiro durante um golpe é uma mecânica separada.
+A V0.0.116 testa a barra vertical com três zonas, quatro ilustrações e pausa completa. Consulte as [regras de resultado](mecanicas.md). Avaliar a velocidade de passagem no celular e o tempo de alívio do chute perfeito. O parry por tiro continua separado.
 
 ## Portão, recompensas e três levas
 

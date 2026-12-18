@@ -74,7 +74,7 @@ function hitChance(z) {
 
 function cycleTarget() {
   let c = battleState;
-  if (!c || c.end) return;
+  if (!c || c.grab || c.end) return;
   for (let i = 1; i < c.enemies.length; i++) {
     const id = (c.target + i) % c.enemies.length;
     if (c.enemies[id].hp > 0) {

@@ -119,7 +119,7 @@ function updateEnemy(c, z, dt) {
         hit: false
       };else {
         z.charge = 0;
-        hitLeon(c, p);
+        if (z.kind === 'unarmed') beginGrab(c, z); else hitLeon(c, p);
       }
     }
   }

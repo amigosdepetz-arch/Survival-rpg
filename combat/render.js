@@ -115,5 +115,5 @@ function renderBattle(c, now) {
     g.font = '16px sans-serif';
     g.fillText('Reiniciar para testar novamente', 400, 240);
   }
-  msg.textContent = 'V0.0.115 • B troca alvo • Pé derruba • Joelho recua';
+  msg.textContent = 'V0.0.116 • B troca alvo • Pé derruba • Joelho recua';
 }

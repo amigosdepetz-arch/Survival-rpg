@@ -1,6 +1,6 @@
 # Survival RPG
 
-RPG de terror em 2D para celular na horizontal. A V0.0.115 testa queda, recuperação e morte dos três inimigos, com 100% de acerto. Use a pistola. Do tronco, desça até a perna e depois até o pé. O joelho recua meia casa e o pé derruba com recuo de uma casa. Acerte a testa para testar a morte.
+RPG de terror em 2D para celular na horizontal. Na V0.0.116, toque em **Testar agarrão** e pressione A quando a linha cruzar o verde. O combate continua com três inimigos e 100% de precisão para testar as reações.
 
 **Para retomar em outra conversa, comece pelo [guia de continuidade](docs/RETOMADA.md).** Consulte também as [mecânicas](docs/mecanicas.md), o [balanceamento](docs/balanceamento.md) e o [histórico](CHANGELOG.md).
 
@@ -13,11 +13,12 @@ Para verificar uma alteração, execute na raiz com Node.js 22 ou superior (test
 ```sh
 node tests/fall.cjs
 node tests/armed.cjs
+node tests/grab.cjs
 node tests/check.cjs
 node tests/simulate.cjs
 ```
 
-Os dois primeiros verificam as reações dos três inimigos. Os outros dois usam a formação regular para verificar regressões e comparar estratégias. Todos usam um navegador simulado. Confira também enquadramento, toque e animações no celular.
+Os três primeiros verificam as reações dos inimigos e o agarrão. Os outros dois usam a formação regular para verificar regressões e comparar estratégias. Todos usam um navegador simulado. Confira também enquadramento, toque e animações no celular.
 
 ## Onde alterar
 

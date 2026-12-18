@@ -21,7 +21,7 @@ function updateWeaponButton(c) {
 
 function switchWeapon() {
   const c = battleState;
-  if (!c || c.end) return;
+  if (!c || c.grab || c.end) return;
   c.weapon = c.weapon === 'pistol' ? 'shotgun' : 'pistol';
   updateWeaponButton(c);
   c.log = weaponLabel(c) + ' equipada | ' + ammo(c) + ' mun.';
@@ -51,7 +51,7 @@ function fireShotgun(c, z) {
 
 function fireWeapon() {
   let c = battleState;
-  if (!c || c.end || c.charge < 1) return;
+  if (!c || c.grab || c.end || c.charge < 1) return;
   if (!ammo(c)) {
     c.log = 'Sem munição para ' + weaponLabel(c) + '!';
     return;

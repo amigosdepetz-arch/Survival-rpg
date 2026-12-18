@@ -52,6 +52,7 @@ assert(c.enemies.every(e => e.charge === 0));
 advanceReady(1);
 c = snapshot();
 near(c.enemies[0].d, 0);
+run("battleState.enemies[0].stun=3"); // Keep this arrival check independent of the grab pause.
 assert(c.enemies[1].d > 2);
 assert(c.enemies[2].d > 1);
 advanceReady(.75);
@@ -264,6 +265,8 @@ console.log('PASS: eight connected regions, return to torso, dead zone, repeat a
 run('battleState=createBattle()');
 assert.deepEqual(snapshot().enemies.map(z => [z.hp, z.maxHp]), [[60,60],[80,80],[100,100]]);
 run('battleState.enemies[0].d=0; updateEnemy(battleState,battleState.enemies[0],1.6)');
+assert(snapshot().grab);
+run('pressGrab(battleState);advanceCombat(battleState,3.4);advanceCombat(battleState,1.3)');
 assert.equal(snapshot().hp, 85);
 for (const [region, damage] of [100,15,15,25,15,15,10,10].entries()) {
   math.random = () => 0;

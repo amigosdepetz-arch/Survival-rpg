@@ -1,3 +1,4 @@
+const gamePanel = document.querySelector("#game");
 function move(e) {
   let r = j.getBoundingClientRect(),
     u = e.clientX - r.left - r.width / 2,
@@ -25,6 +26,7 @@ window.onkeyup = e => {
   keys[e.key] = false;
 };
 function resetEncounter() {
+  delete gamePanel.dataset.scene;
   weaponButton.hidden = true;
   battleState = null;
   selectedRegion = 3;
@@ -58,7 +60,8 @@ targetButton.onclick = () => {
 actionButton.onpointerdown = e => {
   if (encounterAt !== null) {
     e.preventDefault();
-    fireWeapon();
+    if (battleState?.grab) pressGrab(battleState);
+    else fireWeapon();
   }
 };
 targetButton.onpointerdown = e => {
@@ -66,4 +69,16 @@ targetButton.onpointerdown = e => {
     e.preventDefault();
     cycleTarget();
   }
+};
+
+// Jump straight to the last moment of the unarmed attack for touch testing.
+document.querySelector('#testGrab').onclick = () => {
+  resetEncounter();
+  encounterAt = performance.now() - 850;
+  const c = battleState = createBattle();
+  for (const z of c.enemies) {
+    z.d = enemyClasses[z.kind].attackReach;
+    z.charge = .65;
+  }
+  beginGrab(c, c.enemies.find(z => z.kind === 'unarmed'));
 };

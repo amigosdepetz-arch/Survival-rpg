@@ -50,12 +50,13 @@ function movementPreview(now) {
       moving = elapsed > 0 && z.d > 0;
     drawEnemy(z, a, q, moving);
   }
-  msg.textContent = 'V0.0.115 • Teste de caminhada: três inimigos';
+  msg.textContent = 'V0.0.116 • Teste de caminhada: três inimigos';
 }
 
 const tacticalSpeed = 0.1;
 
 function advanceCombat(c, dt) {
+  if (c.grab) return advanceGrab(c, dt);
   // Split a frame crossing full charge. Controls always use real time.
   const remaining = (1 - c.charge) * recoverySeconds;
   const normal = remaining + 1e-9 >= dt ? dt : remaining;
@@ -63,7 +64,7 @@ function advanceCombat(c, dt) {
   c.charge = remaining <= dt + 1e-9 ? 1 : c.charge + dt / recoverySeconds;
   for (const z of c.enemies) {
     updateEnemy(c, z, c.fallLab && z.fall ? dt : enemyDt);
-    if (c.end) break;
+    if (c.end || c.grab) break;
   }
 }
 
@@ -82,12 +83,20 @@ function tickBattle(now) {
   let c = battleState,
     dt = Math.min(.05, Math.max(0, (now - (c.last || now)) / 1000));
   c.last = now;
+  if (c.grab) {
+    advanceGrab(c, dt);
+    if (c.grab) return drawGrab(c.grab);
+    delete gamePanel.dataset.scene;
+    updateWeaponButton(c);
+    return renderBattle(c, now);
+  }
   updateWeaponButton(c);
   c.flash = Math.max(0, c.flash - dt);
   c.shotgunFlash = Math.max(0, c.shotgunFlash - dt);
   c.hurt = Math.max(0, (c.hurt || 0) - dt);
   if (!c.end) {
     advanceCombat(c, dt);
+    if (c.grab) return drawGrab(c.grab);
     if (!ammo(c) && !c.end && c.charge >= 1) c.log = 'Sem munição para ' + weaponLabel(c) + '!';
   }
   // The victory state locks input immediately. Finish the pose in real time.

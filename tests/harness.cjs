@@ -2,6 +2,8 @@ const vm = require('node:vm'),
   fs = require('node:fs'),
   assert = require('node:assert/strict');
 const sizes = {
+  'hold.webp':[800,450], 'miss.webp':[800,450], 'push.webp':[800,450],
+  'kick.webp':[800,450], 'meter.webp':[100,680],
   "villager_axe_reaction_v115.webp": [1920,152],
   "villager_fork_reaction_v115.webp": [1920,152],
   'villager_death_v114.webp': [960, 152],
@@ -55,6 +57,7 @@ const doc = {
       getContext: () => g
     } : {
       style: {},
+    dataset: {},
       onclick() {}
     };
   },

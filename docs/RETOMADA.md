@@ -2,7 +2,7 @@
 
 ## Ponto de partida
 
-- V0.0.115 em main. O usuário aprovou a V0.0.114. O teste agora inclui desarmado, garfo e machado com 100% de acerto. Aguardando validação no celular.
+- V0.0.116 em main. V0.0.115 aprovada. Testar o agarrão e o tempo da barra no celular. O atalho Testar agarrão inicia um novo encontro com os três inimigos ao alcance. O evento também ocorre naturalmente quando o desarmado completa a carga.
 - Para recuperar o combate regular, desative fallLab em data/encounters.js. A formação original e o balanceamento foram preservados. A queda ainda é exclusiva do teste.
 - Consulte [mecânicas](mecanicas.md) e [planejamento](planejamento.md).
 
@@ -12,8 +12,7 @@ A exploração em oito direções tem como marco a V0.0.54. Os três aldeões us
 
 ## Pendências concretas
 1. A mira da V0.0.109 recebeu aprovação do usuário. O usuário gostou da dificuldade da V0.0.110 e quis mais tempo para decidir. O tempo tático da V0.0.111 foi aprovado. O protagonista ainda encobre parte das pernas do alvo central.
-1. A mira usa conexões fixas entre oito regiões. Os testes automatizados passaram, incluindo testa → tronco e poses de ataque. Falta validar o controle no celular.
-2. O desarmado causa dano assim que enche a barra. Falta uma animação própria. Ele hoje desfere mais golpes por segundo do que os armados.
+2. O agarrão pausa o combate. A faixa verde dá cerca de 176 ms por passagem. Ajustar a duração em combat/grab.js conforme o teste de toque.
 3. O machado usa a última revisão do fio da lâmina. A leitura do golpe ainda pode ser refinada. A calibre 12 possui três direções, sem variação vertical de pose. Seu estoque e o acerto garantido são experimentais.
 4. Faltam retorno automático ao mapa, vida e munição persistentes, inventário e áudio. As três classes têm animação de morte no teste.
 

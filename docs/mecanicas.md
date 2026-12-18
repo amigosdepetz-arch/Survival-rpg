@@ -59,3 +59,13 @@ A folha villager_fall_v113.webp contém nove quadros de 160×152. O quinto perma
 Ao zerar a vida, o desarmado usa villager_death_v114.webp com seis quadros de 160×152. Se já estiver no chão ou levantando, a sequência começa na pose equivalente. A vitória bloqueia ações imediatamente. O aviso aparece no alto após a animação, deixando o último quadro visível.
 
 Garfo e machado usam cada um uma folha de 12 poses de 160×152, sete para desequilíbrio, queda e recuperação e cinco para morte. As duas classes seguem os mesmos tempos e recuos do desarmado. O tiro interrompe a investida a partir da posição aparente do inimigo. O protagonista fica translúcido durante a reação central ou ao mirar baixo no centro. B troca o alvo vivo.
+
+## Agarrão da V0.0.116
+
+Ao completar a preparação em contato, o desarmado inicia a cena. O botão Testar agarrão reinicia o encontro diretamente nesse evento com os outros dois inimigos a 65% da carga. A simulação pausa. Após 0,4 s de preparação, o marcador desce e sobe em 1,5 s por sentido. A primeira pressão de A durante o movimento escolhe o resultado pela posição exibida, sem consumir munição. O quadro de resultado dura 1,3 s.
+
+- Vermelho ou tempo esgotado causa 15 de dano.
+- Amarelo empurra o agressor meia casa.
+- Verde derruba o agressor com recuo de uma casa e interrompe os demais em distância aparente de até duas casas. Eles perdem a carga e ficam parados por 1 s de combate.
+
+O resultado é aplicado uma única vez ao retornar à batalha. Reiniciar cancela a cena. As imagens ficam em assets/grab e os tempos e limites em combat/grab.js.
