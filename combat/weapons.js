@@ -1,0 +1,95 @@
+// V: the two weapons share the player's ATB but maintain independent ammunition.
+
+function ammo(c) {
+  return c.weapon === 'shotgun' ? c.shotgunAmmo : c.ammo;
+}
+
+function weaponLabel(c) {
+  return c.weapon === 'shotgun' ? 'Cal. 12' : 'Pistola';
+}
+
+function shotgunColumn(z) {
+  return z.lane < 0 ? 0 : z.lane > 0 ? 2 : 1;
+}
+
+function updateWeaponButton(c) {
+  weaponButton.hidden = false;
+  const next = c.weapon === 'shotgun' ? 'Pistola' : '12';
+  const label = 'Usar ' + next;
+  if (weaponButton.textContent !== label) weaponButton.textContent = label;
+}
+
+function switchWeapon() {
+  const c = battleState;
+  if (!c || c.end) return;
+  c.weapon = c.weapon === 'pistol' ? 'shotgun' : 'pistol';
+  updateWeaponButton(c);
+  c.log = weaponLabel(c) + ' equipada | ' + ammo(c) + ' mun.';
+}
+
+function fireShotgun(c, z) {
+  c.shotgunAmmo--;
+  c.charge = 0;
+  c.flash = .12;
+  c.shotgunFlash = .18;
+  c.shotgunDir = shotgunColumn(z);
+  z.hp = 0;
+  z.hit = .22;
+  let interrupted = 0;
+  for (const o of c.enemies) {
+    if (o === z || o.hp <= 0) continue;
+    // Reset preparations already underway, including committed but not yet landed strikes.
+    // An approaching enemy (ATB still zero) is unaffected.
+    if (o.charge > 0 || o.attack && !o.attack.cancelled && !o.attack.hit) {
+      interruptAttack(o);
+      interrupted++;
+    }
+  }
+  c.log = 'Cal. 12: abatido | Interrompidos: ' + interrupted;
+  cycleTarget();
+  if (c.enemies.every(o => o.hp <= 0)) c.end = 'VITÓRIA';
+}
+
+function fireWeapon() {
+  let c = battleState;
+  if (!c || c.end || c.charge < 1) return;
+  if (!ammo(c)) {
+    c.log = 'Sem munição para ' + weaponLabel(c) + '!';
+    return;
+  }
+  let z = c.enemies[c.target];
+  if (z.hp <= 0) return;
+  if (c.weapon === 'shotgun') {
+    fireShotgun(c, z);
+    return;
+  }
+  c.ammo--;
+  c.charge = 0;
+  c.flash = .12;
+  if (Math.random() * 100 >= hitChance(z)) {
+    c.log = 'Errou!';
+    return;
+  }
+  let damage = weapons.pistol.damage[selectedRegion];
+  z.hp = Math.max(0, z.hp - damage);
+  z.hit = .22;
+  c.log = bodyPoints[selectedRegion][0] + ' - ' + damage + ' PV';
+  if (selectedRegion !== 3) {
+    z.stun = selectedRegion >= 4 ? 1.4 : .6;
+    interruptAttack(z);
+  }
+  if (selectedRegion >= 4) {
+    z.slow = .65;
+    const lateral = selectedRegion === 4 || selectedRegion === 6 ? -1 : 1;
+    let other = c.enemies.find(o => o.hp > 0 && o.lane === z.lane + lateral && Math.abs(o.d - z.d) < 1);
+    if (other) {
+      other.stun = 1;
+      interruptAttack(other);
+      c.log += ' | vizinho atrasado';
+    }
+  }
+  if (z.hp <= 0) {
+    cycleTarget();
+    if (c.enemies.every(o => o.hp <= 0)) c.end = 'VITÓRIA';
+  }
+}

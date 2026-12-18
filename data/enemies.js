@@ -1,0 +1,37 @@
+// V103: attackReach is the stopping distance, independent of the starting distance.
+// Provisional movement tuning in board-distance units per second.
+const enemyClasses = {
+  unarmed: {
+    moveSpeed: 4 / 14,
+    attackReach: 0,
+    threat: 1,
+    attackSeconds: 1.6,
+    hp: 60,
+    damage: 15,
+    label: 'Desarmado'
+  },
+  fork: {
+    moveSpeed: 2 / 16,
+    attackReach: 2,
+    threat: 3,
+    attackSeconds: 1.6,
+    hp: 60,
+    damage: 15,
+    label: 'Garfo',
+    prepDistance: .12,
+    swingSeconds: 1.0,
+    strikeDistance: .60
+  },
+  axe: {
+    moveSpeed: 3 / 15,
+    attackReach: 1,
+    threat: 2,
+    attackSeconds: 1.6,
+    hp: 60,
+    damage: 15,
+    label: 'Machado',
+    prepDistance: .10,
+    swingSeconds: 1.05,
+    strikeDistance: .35
+  }
+};

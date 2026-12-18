@@ -1,0 +1,107 @@
+const vm = require('node:vm'),
+  fs = require('node:fs'),
+  assert = require('node:assert/strict');
+const sizes = {
+  'cenario.webp': [1672, 941],
+  'leon_ready_v041.webp': [768, 144],
+  'leon_south_v041.webp': [384, 144],
+  'leon_north_v042.webp': [384, 144],
+  'leon_east_v043.webp': [384, 144],
+  'leon_se_v044.webp': [384, 144],
+  'leon_ne_v052.webp': [384, 144],
+  'villager_walk_v097.webp': [768, 144],
+  'villager_idle_v097.webp': [96, 144],
+  'villager_axe_walk_v098.webp': [896, 152],
+  'villager_axe_ready_v098.webp': [112, 152],
+  'villager_fork_walk_v101.webp': [1088, 152],
+  'villager_fork_ready_v101.webp': [136, 152],
+  'villager_fork_attack_v105.webp': [816, 152],
+  'villager_axe_attack_v105.webp': [672, 152],
+  'shotgun_combat_forward_v107.webp': [864, 400],
+  'aim64.webp': [1344, 935],
+  'battle_v058.webp': [1672, 941]
+};
+let calls = [],
+  labels = [];
+
+function mockCtx(canvas) {
+  return new Proxy({
+    drawImage(img, ...args) {
+      if (canvas) canvas.source = img.src;else calls.push([img.src || img.source, ...args]);
+    },
+    getImageData() {
+      return {
+        data: new Uint8ClampedArray([130, 90, 70, 255])
+      };
+    },
+    fillText(s) {
+      if (!canvas) labels.push(s);
+    }
+  }, {
+    get(o, k) {
+      return k in o ? o[k] : () => {};
+    }
+  });
+}
+const g = mockCtx(),
+  elements = {};
+const doc = {
+  querySelector(id) {
+    return elements[id] ??= id === 'canvas' ? {
+      getContext: () => g
+    } : {
+      style: {},
+      onclick() {}
+    };
+  },
+  createElement() {
+    const c = {};
+    c.getContext = () => mockCtx(c);
+    return c;
+  }
+};
+class Image {
+  set src(value) {
+    this._src = value;
+    let size = sizes[value.split('/').pop()];
+    this.complete = !!size;
+    [this.naturalWidth, this.naturalHeight] = size || [0, 0];
+  }
+  get src() {
+    return this._src;
+  }
+}
+const math = Object.create(Math);
+math.random = () => 0;
+const ctx = vm.createContext({
+  document: doc,
+  Image,
+  Math: math,
+  requestAnimationFrame() {},
+  performance: {
+    now: () => 0
+  },
+  console
+});
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+ctx.window = ctx;
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const scripts = Array.from(html.matchAll(/<script defer src="([^"?]+)/g), m => m[1]);
+assert(scripts.length > 0);
+for (const file of scripts) vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), ctx, {
+  filename: file
+});
+const run = x => vm.runInContext(x, ctx);
+module.exports = {
+  run,
+  math,
+  elements,
+  assert,
+  resetDraw() {
+    calls = [];
+    labels = [];
+  },
+  getCalls: () => calls,
+  getLabels: () => labels
+};

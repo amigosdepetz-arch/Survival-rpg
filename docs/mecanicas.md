@@ -1,0 +1,38 @@
+# Mecânicas e referências de arte
+
+## Exploração
+
+O mapa mede 1672×941 e o personagem inicia em (830, 500). A câmera segue os pés e respeita as bordas. A região válida e os obstáculos ficam em [collisions.js](../engine/collisions.js). As sobreposições de rocha, cerca e tronco ficam em [camera.js](../engine/camera.js). O gatilho do encontro está em (1430, 510), raio 48. A transição dura 850 ms.
+
+## Combate
+
+[encounters.js](../data/encounters.js) define o gatilho e a formação. [battle.js](../combat/battle.js) cria o estado e atualiza a batalha. [enemies.js](../combat/enemies.js) trata avanço, perspectiva, preparação, golpe e retorno. A distância lógica permanece no alcance durante a investida. A distância aparente muda a escala, a posição de mira e a probabilidade de acerto da pistola.
+
+O jogador começa com 100 PV e barra cheia. Cada disparo consome uma unidade de munição e a barra de ação. A recuperação de 2 s é compartilhada entre armas. B passa ao próximo inimigo vivo na ordem da formação e volta a mirar no tronco. A seleção anatômica é mantida durante as mudanças de pose. O analógico repete a seleção a cada 330 ms enquanto está inclinado.
+
+| Região | Chance base da pistola | Dano | Efeito de um acerto |
+|---|---:|---:|---|
+| Testa | 65% | 36 | Interrompe e atordoa por 0,6 s |
+| Braço | 80% | 18 | Interrompe e atordoa por 0,6 s |
+| Tronco | 95% | 24 | Dano direto |
+| Perna | 85% | 16 | Interrompe e atordoa por 1,4 s, reduz avanço |
+| Pé | 70% | 12 | Mesmo efeito da perna |
+
+Os dois braços, pernas e pés são independentes. A ordem dos oito pontos em [targeting.js](../combat/targeting.js) deve coincidir com os vetores em [weapons.js](../data/weapons.js). A chance base corresponde à distância 2. Cada unidade mais perto soma 5 pontos percentuais e cada unidade mais longe subtrai 5, com limites de 35% e 98%.
+
+Perna ou pé reduz a velocidade para 65% até o fim do encontro. O vizinho vivo no lado correspondente, a menos de uma unidade de diferença em profundidade lógica, também pode perder a preparação e ficar parado por 1 s. Um ataque armado interrompido antes do impacto retorna em 0,3 s sem aplicar o dano pendente.
+
+A pistola tem 24 balas. A calibre 12 tem 3 cartuchos e elimina o alvo diretamente. O indicador de 100% corresponde ao comportamento atual. O disparo ignora o sorteio da pistola. Zera preparações em curso e cancela golpes ainda sem impacto. Quem só está andando continua. A direção do clarão fica presa à coluna original por 0,18 s. Veja [combat/weapons.js](../combat/weapons.js).
+
+## Sprites ativos
+
+| Recurso | Célula | Organização |
+|---|---|---|
+| Exploração | 96×144 | 8 direções, 4 quadros de passo, espelhamento lateral |
+| Pistola | 192×187 | 7 colunas × 5 linhas, poses escolhidas pela mira |
+| Calibre 12 | 288×200 | 3 colunas por direção, linhas de mira e disparo |
+| Desarmado | 96×144 | 8 passos e pose parada |
+| Machado | 112×152 | 8 passos, pose pronta e 6 quadros de ataque |
+| Garfo | 136×152 | 8 passos, pose pronta e 6 quadros de ataque |
+
+Preservar transparência e alinhamento dos pés. A correção de cor dos aldeões armados fica em [animations.js](../combat/animations.js). Conferir também os pontos anatômicos por pose em targeting.js. Os números nos nomes dos arquivos identificam a origem da arte. Uma versão nova do jogo pode reutilizar imagens antigas.

@@ -1,0 +1,217 @@
+const {
+  run,
+  math,
+  elements,
+  assert,
+  resetDraw,
+  getCalls,
+  getLabels
+} = require('./harness.cjs');
+const snapshot = () => JSON.parse(run("JSON.stringify(battleState)"));
+
+function near(a, b) {
+  assert(Math.abs(a - b) < 1e-7, a + " != " + b);
+}
+run("battleState=createBattle();encounterAt=0");
+let c = snapshot();
+assert.equal(c.threat, 6);
+assert.equal(c.enemies.length, 3);
+assert(run("enemyClasses.unarmed.moveSpeed>enemyClasses.axe.moveSpeed && enemyClasses.axe.moveSpeed>enemyClasses.fork.moveSpeed"));
+run("cycleTarget()");
+assert.equal(snapshot().target, 1);
+run("cycleTarget()");
+assert.equal(snapshot().target, 2);
+run("cycleTarget()");
+assert.equal(snapshot().target, 0);
+run("selectedRegion=4;fireWeapon()");
+c = snapshot();
+assert.equal(c.ammo, 23);
+assert.equal(c.charge, 0);
+assert.equal(c.enemies[0].hp, 44);
+assert.equal(c.enemies[0].slow, .65);
+assert.equal(c.enemies[0].stun, 1.4);
+run("battleState=null; tickBattle(850)");
+let now = 850;
+
+function advance(seconds) {
+  for (let i = 0; i < Math.round(seconds * 20); i++) {
+    now += 50;
+    resetDraw();
+    run("tickBattle(" + now + ")");
+  }
+}
+advance(13);
+c = snapshot();
+assert(c.enemies.every(e => e.charge === 0));
+advance(1);
+c = snapshot();
+near(c.enemies[0].d, 0);
+assert(c.enemies[1].d > 2);
+assert(c.enemies[2].d > 1);
+advance(.75);
+assert(getCalls().some(c => c[0]?.endsWith('villager_axe_attack_v105.webp')));
+advance(.25);
+c = snapshot();
+near(c.enemies[2].d, 1);
+assert(c.enemies[1].d > 2);
+advance(.75);
+assert(getCalls().some(c => c[0]?.endsWith('villager_fork_attack_v105.webp')));
+advance(.25);
+c = snapshot();
+near(c.enemies[1].d, 2);
+near(c.enemies[2].charge, 1 / 1.6);
+assert.equal(c.enemies[2].attack, null);
+assert(getLabels().some(l => l.includes('Ameaça 6')));
+console.log('PASS: 14/15/16s and preserved charge/attack preparation');
+// Isolate each enemy and exercise exact cycle timings, no damage before impact, repeated hit once per cycle.
+for (const kind of ['fork', 'axe']) {
+  run("battleState=createBattle(); battleState.enemies.forEach(z=>{z.hp=z.kind==='" + kind + "'?60:0;z.d=enemyClasses[z.kind].attackReach;}); encounterAt=0; battleState.target=battleState.enemies.findIndex(z=>z.kind==='" + kind + "');battleState.last=850;");
+  now = 850;
+  let i = kind === 'fork' ? 1 : 2,
+    reach = kind === 'fork' ? 2 : 1,
+    contact = kind === 'fork' ? .6 : .35;
+  advance(1.45);
+  c = snapshot();
+  assert(c.enemies[i].charge > 0 && c.enemies[i].charge < 1);
+  assert.equal(c.hp, 100);
+  advance(.2);
+  c = snapshot();
+  assert(c.enemies[i].attack);
+  assert.equal(c.hp, 100);
+  advance(.25);
+  c = snapshot();
+  assert.equal(c.hp, 100);
+  assert(run("visibleDistance(battleState.enemies[" + i + "])") < reach);
+  advance(.2);
+  c = snapshot();
+  assert.equal(c.hp, 85);
+  assert.equal(c.enemies[i].charge, 0);
+  near(c.enemies[i].d, reach);
+  near(run("visibleDistance(battleState.enemies[" + i + "])"), contact);
+  assert.equal(run("attackFrame(battleState.enemies[" + i + "])"), 4);
+  assert(getCalls().some(a => a[0]?.endsWith('villager_' + kind + '_attack_v105.webp') && a[1] === (kind === 'fork' ? 136 : 112) * 4));
+  advance(.25);
+  c = snapshot();
+  assert.equal(c.hp, 85);
+  assert(run("visibleDistance(battleState.enemies[" + i + "])") > contact);
+  advance(.4);
+  c = snapshot();
+  near(run("visibleDistance(battleState.enemies[" + i + "])"), reach);
+  assert.equal(c.enemies[i].attack, null);
+  advance(2.2);
+  assert.equal(snapshot().hp, 70);
+  console.log('PASS:', kind, 'lunge, one timed impact, recovery, repeated cycle');
+}
+// An anatomical interrupt during the forward motion must cancel the pending hit and return smoothly.
+run("battleState=createBattle();battleState.enemies.forEach(z=>{z.hp=z.kind==='fork'?60:0;z.d=enemyClasses[z.kind].attackReach;}); battleState.target=1;battleState.last=850;");
+now = 850;
+advance(1.8);
+let before = run("visibleDistance(battleState.enemies[1])");
+assert(before < 2);
+assert.equal(snapshot().hp, 100);
+run("selectedRegion=4;fireWeapon()");
+assert(snapshot().enemies[1].attack.cancelled);
+near(run("visibleDistance(battleState.enemies[1])"), before);
+advance(.35);
+near(run("visibleDistance(battleState.enemies[1])"), 2);
+assert.equal(snapshot().hp, 100);
+assert.equal(snapshot().enemies[1].attack, null);
+assert.equal(snapshot().enemies[1].charge, 0);
+assert(snapshot().enemies[1].stun > 0);
+assert(run("enemyPoints(battleState.enemies[1]).length===8"));
+console.log('PASS: interruption, no damage, smooth return, target landmarks');
+// V shotgun: switching does not alter ATB, pistol ammo or target.
+run("battleState=createBattle();encounterAt=0;battleState.last=850;battleState.target=1;battleState.charge=.4;switchWeapon()");
+c = snapshot();
+assert.equal(c.weapon, 'shotgun');
+assert.equal(c.charge, .4);
+assert.equal(c.target, 1);
+assert.equal(c.ammo, 24);
+assert.equal(c.shotgunAmmo, 3);
+assert.equal(elements['#weaponSwitch'].textContent, 'Usar Pistola');
+assert.equal(elements['#weaponSwitch'].hidden, false);
+run("fireWeapon()");
+assert.equal(snapshot().shotgunAmmo, 3);
+run("battleState.charge=1;battleState.enemies[0].d=0;battleState.enemies[0].charge=.65;battleState.enemies[2].d=2.3;fireWeapon()");
+c = snapshot();
+assert.equal(c.enemies[1].hp, 0);
+assert.equal(c.enemies[0].charge, 0);
+assert.equal(c.enemies[0].hp, 60);
+assert.equal(c.enemies[2].d, 2.3);
+assert.equal(c.enemies[2].charge, 0);
+assert.equal(c.enemies[2].hp, 60);
+assert.equal(c.target, 2);
+assert.equal(c.ammo, 24);
+assert.equal(c.shotgunAmmo, 2);
+assert.equal(c.charge, 0);
+assert.equal(c.shotgunDir, 1);
+now = 850;
+advance(.05);
+assert(getCalls().some(a => a[0]?.endsWith('shotgun_combat_forward_v107.webp') && a[1] === 288 && a[2] === 200), 'shotgun flash stays at previous target');
+advance(.25);
+assert(getCalls().some(a => a[0]?.endsWith('shotgun_combat_forward_v107.webp') && a[1] === 576 && a[2] === 0), 'right-side ready after flash');
+run("switchWeapon()");
+assert.equal(snapshot().weapon, 'pistol');
+assert(snapshot().charge > 0 && snapshot().charge < 1);
+run("battleState.charge=1;selectedRegion=3;fireWeapon()");
+c = snapshot();
+assert.equal(c.ammo, 23);
+assert.equal(c.shotgunAmmo, 2);
+assert.equal(c.enemies[2].hp, 36);
+console.log('PASS: weapon switch during recovery, magazine separation, shotgun elimination, charge reset, aiming flash direction');
+// Unlanded committed fork swing is interrupted by shotgun aimed at another enemy.
+run("battleState=createBattle();battleState.weapon='shotgun';battleState.target=0;battleState.enemies[1].d=2;battleState.enemies[1].charge=1;battleState.enemies[1].attack={t:.2,hit:false};battleState.enemies[2].d=3;battleState.last=850;");
+run("fireWeapon()");
+c = snapshot();
+assert.equal(c.enemies[0].hp, 0);
+assert(c.enemies[1].attack.cancelled);
+assert.equal(c.enemies[1].charge, 0);
+assert.equal(c.enemies[2].d, 3);
+now = 850;
+advance(.5);
+assert.equal(snapshot().hp, 100);
+near(run("visibleDistance(battleState.enemies[1])"), 2);
+run("battleState.shotgunAmmo=0;battleState.charge=1;fireWeapon()");
+c = snapshot();
+assert.equal(c.shotgunAmmo, 0);
+assert.equal(c.enemies[1].hp, 60);
+run("switchWeapon()");
+assert.equal(snapshot().weapon, 'pistol');
+run("resetEncounter()");
+assert.equal(elements['#weaponSwitch'].hidden, true);
+assert.equal(run("battleState"), null);
+console.log('PASS: shotgun cancel before hit, empty weapon, reset and hide button');
+run('frame(1000); keys.ArrowRight=true; frame(1016)');
+assert(run('x>830 && valid(x,y)'));
+elements['#testCombat'].onclick();
+run('frame(2000)');
+assert(run('battleState.enemies.length===3'));
+elements['#reset'].onclick();
+assert(run('x===830 && y===500 && encounterAt===null'));
+console.log('PASS: exploration, test button, encounter and reset');
+
+// Check paths against the working tree, independently of the mocked images.
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const page = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const names = new Set();
+const images = new Set();
+for (const [,file] of page.matchAll(/(?:src|href)="([^"?]+)/g)) {
+  const source = fs.readFileSync(path.join(root,file),'utf8');
+  if (!file.endsWith('.js')) continue;
+  for (const [,name] of source.matchAll(/^function (\w+)\(/gm)) {
+    assert(!names.has(name), 'Duplicate global function '+name);
+    names.add(name);
+  }
+  for (const [,id] of source.matchAll(/querySelector\(['"]#([\w-]+)['"]\)/g)) {
+    assert(page.includes('id="'+id+'"'), 'Missing DOM id '+id);
+  }
+  for (const [,asset] of source.matchAll(/['"](assets\/[^'"]+\.webp)['"]/g)) {
+    const bytes = fs.readFileSync(path.join(root,asset));
+    assert.equal(bytes.toString('ascii',8,12),'WEBP',asset);
+    images.add(asset);
+  }
+}
+assert(images.size>0);
+console.log('PASS: scripts, controls, '+images.size+' WebP assets');

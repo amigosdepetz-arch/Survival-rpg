@@ -1,0 +1,51 @@
+function frame(now) {
+  let dt = Math.min(32, now - last || 16) / 16;
+  last = now;
+  if (encounterAt !== null) {
+    tickBattle(now);
+    requestAnimationFrame(frame);
+    return;
+  }
+  let u = dx + (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0),
+    v = dy + (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0),
+    n = Math.max(1, Math.hypot(u, v));
+  u = u / n * 2.4 * dt;
+  v = v / n * 2.4 * dt;
+  velX += (u - velX) * Math.min(1, .22 * dt);
+  velY += (v - velY) * Math.min(1, .22 * dt);
+  u = velX;
+  v = velY;
+  let ox = x,
+    oy = y;
+  let turn = 0;
+  if (valid(x + u, y + v)) {
+    x += u;
+    y += v;
+  } else {
+    if (valid(x + u, y)) x += u;
+    if (valid(x, y + v)) y += v;
+  }
+  let moving = Math.hypot(x - ox, y - oy) > .03;
+  if (Math.hypot(u, v) > .15) {
+    const target = Math.atan2(v, u);
+    const delta = Math.atan2(Math.sin(target - heading), Math.cos(target - heading));
+    turn = Math.sign(delta) * Math.min(Math.abs(delta), .13 * dt);
+    heading = Math.atan2(Math.sin(heading + turn), Math.cos(heading + turn));
+    let next = Math.abs(u) > Math.abs(v) ? u > 0 ? 1 : 3 : v > 0 ? 0 : 2;
+    if (next !== face) t = 0;
+    face = next;
+  }
+  const travel = Math.hypot(x - ox, y - oy);
+  actorPhase = (actorPhase + (travel + Math.abs(turn) * 12) / 60) % 1;
+  actorBlend += ((moving || Math.abs(turn) > .005 ? 1 : 0) - actorBlend) * Math.min(1, .22 * dt);
+  drawWorld(travel, moving);
+  if (Math.hypot(x - encounter.x, y - encounter.y) < encounter.r) {
+    encounterAt = now;
+    dx = dy = velX = velY = 0;
+    keys = {};
+    k.style.transform = 'none';
+  }
+  msg.textContent = notice || 'V0.0.108 • Explore';
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);

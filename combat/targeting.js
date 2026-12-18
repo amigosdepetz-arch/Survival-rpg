@@ -1,0 +1,87 @@
+const aimBoard = {
+  x: 220,
+  y: 125,
+  w: 360,
+  h: 190
+};
+
+function aimCell() {
+  const x = 80 + aimX / 6 * 640,
+    y = 25 + aimY / 4 * 300;
+  return {
+    col: Math.max(0, Math.min(6, Math.floor((x - aimBoard.x) / aimBoard.w * 7))),
+    row: Math.max(0, Math.min(4, Math.floor((y - aimBoard.y) / aimBoard.h * 5)))
+  };
+}
+const bodyPoints = [['Testa', 48, 23], ['Braço direito', 28, 53], ['Braço esquerdo', 66, 53], ['Tronco', 48, 72], ['Perna direita', 38, 99], ['Perna esquerda', 57, 99], ['Pé direito', 40, 128], ['Pé esquerdo', 57, 128]];
+
+function selectTarget(u, v, now) {
+  const points = targetGeometry.points || bodyPoints;
+  let mag = Math.hypot(u, v);
+  if (mag < .25) {
+    stickHeld = false;
+  } else if (!stickHeld || now >= nextSelectionAt) {
+    let p = bodyPoints[selectedRegion],
+      best = Infinity,
+      next = selectedRegion;
+    for (let j = 0; j < bodyPoints.length; j++) {
+      if (j === selectedRegion) continue;
+      let q = bodyPoints[j],
+        x = q[1] - p[1],
+        y = q[2] - p[2],
+        d = Math.hypot(x, y),
+        dot = (x * u + y * v) / (d * mag);
+      if (dot < .45) continue;
+      let score = d / (dot * dot);
+      if (score < best) {
+        best = score;
+        next = j;
+      }
+    }
+    selectedRegion = next;
+    stickHeld = true;
+    nextSelectionAt = now + 330;
+  }
+  let p = points[selectedRegion],
+    x = targetGeometry.x + (p[1] - 48) * targetGeometry.s,
+    y = targetGeometry.y + p[2] * targetGeometry.s;
+  aimX = (x - 80) / 640 * 6;
+  aimY = (y - 25) / 300 * 4;
+}
+const anatomicalOffsets = {
+  unarmed: [[0, 23], [-23, 59], [23, 59], [0, 64], [-8, 99], [8, 99], [-9, 130], [8, 130]],
+  fork: [[0, 27], [-19, 59], [24, 49], [0, 60], [-9, 100], [9, 100], [-9, 131], [8, 130]],
+  axe: [[0, 18], [-23, 50], [25, 46], [0, 61], [-9, 96], [10, 96], [-10, 131], [9, 131]]
+};
+// V: anatomical landmarks in the six attack cells, relative to the body anchor.
+// Offsets include the renderer's -4px top adjustment; target selection itself keeps a stable directional grid.
+const attackOffsets = {
+  fork: [[[0, 26], [-21, 51], [20, 50], [0, 62], [-9, 98], [12, 101], [-13, 134], [17, 135]], [[0, 32], [-22, 56], [20, 58], [0, 66], [-9, 99], [14, 102], [-14, 134], [17, 135]], [[0, 34], [-18, 52], [19, 53], [0, 64], [-9, 99], [16, 102], [-12, 129], [18, 135]], [[0, 35], [-18, 53], [15, 50], [0, 68], [-12, 98], [13, 103], [-17, 120], [12, 135]], [[0, 35], [-16, 53], [14, 53], [0, 66], [-15, 96], [9, 103], [-23, 120], [8, 135]], [[0, 23], [-19, 51], [20, 47], [0, 60], [-11, 98], [10, 107], [-15, 128], [11, 135]]],
+  axe: [[[0, 23], [-23, 54], [23, 51], [0, 65], [-16, 99], [17, 99], [-30, 135], [30, 135]], [[-3, 25], [-17, 50], [20, 46], [0, 60], [-16, 99], [15, 99], [-29, 135], [31, 135]], [[0, 36], [-18, 29], [18, 29], [0, 60], [-12, 97], [15, 102], [-20, 132], [18, 135]], [[0, 20], [-13, 52], [13, 52], [0, 60], [-16, 100], [17, 105], [-22, 125], [17, 135]], [[0, 24], [-13, 53], [13, 53], [0, 63], [-15, 103], [18, 107], [-23, 125], [20, 136]], [[-4, 22], [-20, 49], [23, 45], [0, 61], [-14, 98], [17, 103], [-26, 133], [28, 135]]]
+};
+
+function enemyPoints(z) {
+  const frame = attackFrame(z);
+  const offsets = frame >= 0 && attackAssetReady(z.kind) ? attackOffsets[z.kind][frame] : anatomicalOffsets[z.kind];
+  return bodyPoints.map(([name], i) => [name, 48 + offsets[i][0], offsets[i][1]]);
+}
+
+function hitChance(z) {
+  if (battleState?.weapon === 'shotgun') return weapons.shotgun.accuracy;
+  return Math.max(35, Math.min(98, weapons.pistol.accuracy[selectedRegion] + (2 - visibleDistance(z)) * 5));
+}
+
+function cycleTarget() {
+  let c = battleState;
+  if (!c || c.end) return;
+  for (let i = 1; i < c.enemies.length; i++) {
+    const id = (c.target + i) % c.enemies.length;
+    if (c.enemies[id].hp > 0) {
+      c.target = id;
+      selectedRegion = 3;
+      stickHeld = false;
+      nextSelectionAt = 0;
+      return;
+    }
+  }
+}

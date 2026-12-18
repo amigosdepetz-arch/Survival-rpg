@@ -168,3 +168,7 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 - Atlas traseiro com três direções de mira para as colunas do tabuleiro, três poses sincronizadas de disparo com clarão e recuo. Grade 288×200 (3×2); escala corporal equivalente à pistola.
 - Botão de troca durante o combate, inclusive durante a recuperação de ATB. Pistola inicia com 24 munições e calibre 12 com 3 cartuchos (quantidade provisória). A mesma barra de recarga de 2 s é compartilhada; munições independentes, sem recarga de inventário nesta etapa.
 - Calibre 12 abate o alvo selecionado com acerto garantido para este teste e zera a preparação dos demais inimigos que já estiverem carregando ou prestes a atingir o protagonista. Inimigos ainda caminhando permanecem inalterados. O clarão permanece na direção do alvo abatido mesmo após troca automática de alvo. Pistola e combate anterior preservados.
+
+## V0.0.108 — Organização do repositório
+- Separação de exploração, combate, dados e recursos. Protótipos anteriores e imagens fora de uso em archive/. Mantidos controles e parâmetros da V0.0.107.
+- Guia de retomada, regras, balanceamento, testes de regressão e simulação reproduzível. A proposta de alterar a mira continua pendente.
