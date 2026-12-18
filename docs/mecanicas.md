@@ -12,13 +12,13 @@ O jogador começa com 100 PV e barra cheia. Cada disparo consome uma unidade de 
 
 | Região | Chance base da pistola | Dano | Efeito de um acerto |
 |---|---:|---:|---|
-| Testa | 65% | 36 | Interrompe e atordoa por 0,6 s |
-| Braço | 80% | 18 | Interrompe e atordoa por 0,6 s |
-| Tronco | 95% | 24 | Dano direto |
-| Perna | 85% | 16 | Interrompe e atordoa por 1,4 s, reduz avanço |
-| Pé | 70% | 12 | Mesmo efeito da perna |
+| Testa | 25% | Fatal | Elimina qualquer uma das três classes atuais |
+| Braço | 65% | 15 | Interrompe e atordoa por 0,6 s |
+| Tronco | 95% | 25 | Dano direto |
+| Perna | 75% | 15 | Interrompe e atordoa por 1,4 s, reduz avanço |
+| Pé | 50% | 10 | Mesmo efeito da perna |
 
-Os dois braços, pernas e pés são independentes. A ordem dos oito pontos em [targeting.js](../combat/targeting.js) deve coincidir com os vetores em [weapons.js](../data/weapons.js). A chance base corresponde à distância 2. Cada unidade mais perto soma 5 pontos percentuais e cada unidade mais longe subtrai 5, com limites de 35% e 98%.
+Os dois braços, pernas e pés são independentes. A ordem dos oito pontos em [targeting.js](../combat/targeting.js) deve coincidir com os vetores em [weapons.js](../data/weapons.js). A chance base corresponde à distância 2. Cada unidade mais perto soma 5 pontos percentuais e cada unidade mais longe subtrai 5, com teto de 98% e piso de 15% na testa ou 35% nas demais regiões.
 
 Perna ou pé reduz a velocidade para 65% até o fim do encontro. O vizinho vivo no lado correspondente, a menos de uma unidade de diferença em profundidade lógica, também pode perder a preparação e ficar parado por 1 s. Um ataque armado interrompido antes do impacto retorna em 0,3 s sem aplicar o dano pendente.
 

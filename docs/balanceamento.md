@@ -1,12 +1,12 @@
-# Balanceamento de referência — V0.0.108
+# Balanceamento de referência — V0.0.110
 
-A formação inicial soma 6 pontos de ameaça e começa na distância 4. Cada inimigo tem 60 PV e causa 15 de dano. A barra começa a carregar ao alcançar a distância de ataque e leva 1,6 s. Todos esses valores podem ser recalibrados em [data/enemies.js](../data/enemies.js).
+A formação inicial soma 6 pontos de ameaça e começa na distância 4. A barra começa a carregar ao alcançar a distância de ataque e leva 1,6 s. Todos esses valores podem ser recalibrados em [data/enemies.js](../data/enemies.js).
 
-| Classe | Coluna | Alcance | Aproximação | Execução incluindo retorno | Ameaça |
-|---|---|---:|---:|---:|---:|
-| Desarmado | Esquerda | 0 | 14 s | Imediata | 1 |
-| Garfo | Centro | 2 | 16 s | 1 s | 3 |
-| Machado | Direita | 1 | 15 s | 1,05 s | 2 |
+| Classe | PV | Dano | Coluna | Alcance | Aproximação | Execução incluindo retorno | Ameaça |
+|---|---:|---:|---|---:|---:|---:|---:|
+| Desarmado | 60 | 15 | Esquerda | 0 | 14 s | Imediata | 1 |
+| Garfo | 80 | 25 | Centro | 2 | 16 s | 1 s | 3 |
+| Machado | 100 | 35 | Direita | 1 | 15 s | 1,05 s | 2 |
 
 Nos armados o impacto ocorre a 43% da execução e o retorno começa a 62%. Alterar o tempo da animação altera também a frequência do dano. A distância inicial está em [data/encounters.js](../data/encounters.js). O tempo de chegada depende da diferença entre distância inicial e alcance, dividida pela velocidade.
 
@@ -14,14 +14,14 @@ Nos armados o impacto ocorre a 43% da execução e o retorno começa a 62%. Alte
 
 Execute `node tests/simulate.cjs`. A simulação usa passos de 50 ms, semente 123 reiniciada por cenário, reação instantânea e troca de alvo sem atraso. Cada linha abaixo considera 2.000 combates. Os índices 0, 1 e 2 representam desarmado, garfo e machado. Os totais são referências técnicas para comparar versões, sem estimar a dificuldade para jogadores reais.
 
-| Pistola | Ordem | Vitórias | Sem dano |
-|---|---|---:|---:|
-| Tronco | 0 → 1 → 2 | 2000 | 952 |
-| Tronco | 0 → 2 → 1 | 2000 | 1668 |
-| Testa | 0 → 1 → 2 | 1977 | 1284 |
-| Testa | 0 → 2 → 1 | 1978 | 1524 |
+| Pistola | Ordem | Vitórias V109 | Sem dano V109 | Vitórias V110 | Sem dano V110 |
+|---|---|---:|---:|---:|---:|
+| Tronco | 0 → 1 → 2 | 2000 | 952 | 1588 | 0 |
+| Tronco | 0 → 2 → 1 | 2000 | 1668 | 1919 | 0 |
+| Testa | 0 → 1 → 2 | 1977 | 1284 | 1181 | 668 |
+| Testa | 0 → 2 → 1 | 1978 | 1524 | 1189 | 894 |
 
-Sem agir, a derrota ocorre aos 20,4 s. Com três disparos imediatos da 12, a vitória ocorre em 4 s. O tempo exclui a transição inicial. Os pontos de ameaça descrevem a formação e não alteram o dano automaticamente.
+Sem agir, a derrota ocorre aos 18,8 s na V110, contra 20,4 s na V109. Com três disparos imediatos da 12, a vitória ocorre em 4 s. O tempo exclui a transição inicial. Os pontos de ameaça descrevem a formação e não alteram o dano automaticamente.
 
 ## Planejamento ainda sem implementação
 

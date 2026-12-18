@@ -1,17 +1,17 @@
 # Decisões de design e próximos testes
 
-Registro da V0.0.109. A correção da navegação anatômica está no jogo. As seções abaixo descrevem trabalho futuro. Os valores sugeridos são hipóteses de teste. Para conferir o que roda hoje, consulte [mecânicas](mecanicas.md) e [balanceamento](balanceamento.md).
+A V0.0.110 implementa os atributos das três classes e a nova precisão da pistola. Confira [mecânicas](mecanicas.md) e [balanceamento](balanceamento.md).
 
 ## Classes e pontaria
 
-Dar a cada classe uma função e vida própria. O desarmado tenta imobilizar o jogador, o machadeiro desfere um golpe pesado e o garfo exerce pressão à distância. O objetivo é que a formação mude a escolha do primeiro alvo. O tiro de pistola na cabeça deverá ser fatal em inimigos comuns e bem mais difícil de acertar. Definir exceções e testar o custo de errar antes de aprovar os números.
+O acerto na testa é fatal para as três classes atuais. Avaliar o custo dos erros no celular. Definir a resistência de novas classes antes de adicioná-las. O agarrão do desarmado ainda é uma proposta.
 
-| Parâmetro futuro | Valores sugeridos para teste |
+| Parâmetro | Valores para teste |
 |---|---|
-| PV dos atuais | Desarmado 60, machado 100, garfo 80 |
+| PV / dano atuais | Desarmado 60 / 15, machado 100 / 35, garfo 80 / 25 |
 | PV de classes propostas | Arremessador 65, dinamite 50, brutamontes 180 |
 | Precisão base de pistola | Cabeça 25%, braço 65%, tronco 95%, perna 75%, pé 50% |
-| Outros efeitos a avaliar | Desarme pelo braço, 25 de dano no tronco, queda ao atingir o pé |
+| Outros efeitos a avaliar | Desarme pelo braço, queda ao atingir o pé |
 
 ## Queda e interação entre vizinhos
 

@@ -27,7 +27,7 @@ run("selectedRegion=4;fireWeapon()");
 c = snapshot();
 assert.equal(c.ammo, 23);
 assert.equal(c.charge, 0);
-assert.equal(c.enemies[0].hp, 44);
+assert.equal(c.enemies[0].hp, 45);
 assert.equal(c.enemies[0].slow, .65);
 assert.equal(c.enemies[0].stun, 1.4);
 run("battleState=null; tickBattle(850)");
@@ -65,7 +65,8 @@ assert(getLabels().some(l => l.includes('Ameaça 6')));
 console.log('PASS: 14/15/16s and preserved charge/attack preparation');
 // Isolate each enemy and exercise exact cycle timings, no damage before impact, repeated hit once per cycle.
 for (const kind of ['fork', 'axe']) {
-  run("battleState=createBattle(); battleState.enemies.forEach(z=>{z.hp=z.kind==='" + kind + "'?60:0;z.d=enemyClasses[z.kind].attackReach;}); encounterAt=0; battleState.target=battleState.enemies.findIndex(z=>z.kind==='" + kind + "');battleState.last=850;");
+  const strikeDamage = kind === 'fork' ? 25 : 35;
+  run("battleState=createBattle(); battleState.enemies.forEach(z=>{z.hp=z.kind==='" + kind + "'?z.maxHp:0;z.d=enemyClasses[z.kind].attackReach;}); encounterAt=0; battleState.target=battleState.enemies.findIndex(z=>z.kind==='" + kind + "');battleState.last=850;");
   now = 850;
   let i = kind === 'fork' ? 1 : 2,
     reach = kind === 'fork' ? 2 : 1,
@@ -84,7 +85,7 @@ for (const kind of ['fork', 'axe']) {
   assert(run("visibleDistance(battleState.enemies[" + i + "])") < reach);
   advance(.2);
   c = snapshot();
-  assert.equal(c.hp, 85);
+  assert.equal(c.hp, 100 - strikeDamage);
   assert.equal(c.enemies[i].charge, 0);
   near(c.enemies[i].d, reach);
   near(run("visibleDistance(battleState.enemies[" + i + "])"), contact);
@@ -92,18 +93,18 @@ for (const kind of ['fork', 'axe']) {
   assert(getCalls().some(a => a[0]?.endsWith('villager_' + kind + '_attack_v105.webp') && a[1] === (kind === 'fork' ? 136 : 112) * 4));
   advance(.25);
   c = snapshot();
-  assert.equal(c.hp, 85);
+  assert.equal(c.hp, 100 - strikeDamage);
   assert(run("visibleDistance(battleState.enemies[" + i + "])") > contact);
   advance(.4);
   c = snapshot();
   near(run("visibleDistance(battleState.enemies[" + i + "])"), reach);
   assert.equal(c.enemies[i].attack, null);
   advance(2.2);
-  assert.equal(snapshot().hp, 70);
+  assert.equal(snapshot().hp, 100 - 2 * strikeDamage);
   console.log('PASS:', kind, 'lunge, one timed impact, recovery, repeated cycle');
 }
 // An anatomical interrupt during the forward motion must cancel the pending hit and return smoothly.
-run("battleState=createBattle();battleState.enemies.forEach(z=>{z.hp=z.kind==='fork'?60:0;z.d=enemyClasses[z.kind].attackReach;}); battleState.target=1;battleState.last=850;");
+run("battleState=createBattle();battleState.enemies.forEach(z=>{z.hp=z.kind==='fork'?z.maxHp:0;z.d=enemyClasses[z.kind].attackReach;}); battleState.target=1;battleState.last=850;");
 now = 850;
 advance(1.8);
 let before = run("visibleDistance(battleState.enemies[1])");
@@ -139,7 +140,7 @@ assert.equal(c.enemies[0].charge, 0);
 assert.equal(c.enemies[0].hp, 60);
 assert.equal(c.enemies[2].d, 2.3);
 assert.equal(c.enemies[2].charge, 0);
-assert.equal(c.enemies[2].hp, 60);
+assert.equal(c.enemies[2].hp, 100);
 assert.equal(c.target, 2);
 assert.equal(c.ammo, 24);
 assert.equal(c.shotgunAmmo, 2);
@@ -157,7 +158,7 @@ run("battleState.charge=1;selectedRegion=3;fireWeapon()");
 c = snapshot();
 assert.equal(c.ammo, 23);
 assert.equal(c.shotgunAmmo, 2);
-assert.equal(c.enemies[2].hp, 36);
+assert.equal(c.enemies[2].hp, 75);
 console.log('PASS: weapon switch during recovery, magazine separation, shotgun elimination, charge reset, aiming flash direction');
 // Unlanded committed fork swing is interrupted by shotgun aimed at another enemy.
 run("battleState=createBattle();battleState.weapon='shotgun';battleState.target=0;battleState.enemies[1].d=2;battleState.enemies[1].charge=1;battleState.enemies[1].attack={t:.2,hit:false};battleState.enemies[2].d=3;battleState.last=850;");
@@ -174,7 +175,7 @@ near(run("visibleDistance(battleState.enemies[1])"), 2);
 run("battleState.shotgunAmmo=0;battleState.charge=1;fireWeapon()");
 c = snapshot();
 assert.equal(c.shotgunAmmo, 0);
-assert.equal(c.enemies[1].hp, 60);
+assert.equal(c.enemies[1].hp, 80);
 run("switchWeapon()");
 assert.equal(snapshot().weapon, 'pistol');
 run("resetEncounter()");
@@ -252,3 +253,34 @@ for(const kind of ['axe','fork']){
   near(run('aimY'),run('(targetGeometry.y+targetGeometry.points[3][2]*targetGeometry.s-25)/300*4'));
 }
 console.log('PASS: eight connected regions, return to torso, dead zone, repeat and attack poses');
+
+// Class stats, regional damage and the exact hit/miss boundary.
+run('battleState=createBattle()');
+assert.deepEqual(snapshot().enemies.map(z => [z.hp, z.maxHp]), [[60,60],[80,80],[100,100]]);
+run('battleState.enemies[0].d=0; updateEnemy(battleState,battleState.enemies[0],1.6)');
+assert.equal(snapshot().hp, 85);
+for (const [region, damage] of [100,15,15,25,15,15,10,10].entries()) {
+  math.random = () => 0;
+  run('battleState=createBattle(); battleState.target=2; selectedRegion='+region+'; battleState.enemies[2].d=2');
+  assert.equal(run('hitChance(battleState.enemies[2])'), [25,65,65,95,75,75,50,50][region]);
+  run('fireWeapon()');
+  assert.equal(snapshot().enemies[2].hp, 100 - damage);
+}
+for (const [distance, chance] of [[4,15],[2,25],[0,35]]) {
+  run('battleState=createBattle(); selectedRegion=0; battleState.enemies[0].d='+distance);
+  assert.equal(run('hitChance(battleState.enemies[0])'), chance);
+  math.random = () => chance / 100;
+  run('fireWeapon()');
+  assert.equal(snapshot().enemies[0].hp, 60);
+  assert.equal(snapshot().ammo, 23);
+  assert.equal(snapshot().charge, 0);
+  math.random = () => (chance - .01) / 100;
+  run('battleState.charge=1;fireWeapon()');
+  assert.equal(snapshot().target, 1);
+}
+math.random = () => .1499;
+run('battleState=createBattle()');
+for (let i=0; i<3; i++) run('battleState.charge=1;selectedRegion=0;fireWeapon()');
+assert.equal(snapshot().end, 'VITÓRIA');
+assert.equal(snapshot().ammo, 21);
+console.log('PASS: class stats, pistol damage, headshot thresholds and victory');

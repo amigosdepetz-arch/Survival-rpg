@@ -70,10 +70,11 @@ function fireWeapon() {
     c.log = 'Errou!';
     return;
   }
-  let damage = weapons.pistol.damage[selectedRegion];
-  z.hp = Math.max(0, z.hp - damage);
+  const damage = weapons.pistol.damage[selectedRegion];
+  const fatal = damage === 'fatal';
+  z.hp = fatal ? 0 : Math.max(0, z.hp - damage);
   z.hit = .22;
-  c.log = bodyPoints[selectedRegion][0] + ' - ' + damage + ' PV';
+  c.log = fatal ? 'Testa • Acerto fatal' : bodyPoints[selectedRegion][0] + ' - ' + damage + ' PV';
   if (selectedRegion !== 3) {
     z.stun = selectedRegion >= 4 ? 1.4 : .6;
     interruptAttack(z);

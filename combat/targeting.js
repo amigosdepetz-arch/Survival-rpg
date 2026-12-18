@@ -66,7 +66,7 @@ function enemyPoints(z) {
 
 function hitChance(z) {
   if (battleState?.weapon === 'shotgun') return weapons.shotgun.accuracy;
-  return Math.max(35, Math.min(98, weapons.pistol.accuracy[selectedRegion] + (2 - visibleDistance(z)) * 5));
+  return Math.max(selectedRegion === 0 ? 15 : 35, Math.min(98, weapons.pistol.accuracy[selectedRegion] + (2 - visibleDistance(z)) * 5));
 }
 
 function cycleTarget() {

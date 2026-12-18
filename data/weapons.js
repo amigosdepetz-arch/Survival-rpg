@@ -2,8 +2,8 @@
 const weapons = {
   pistol: {
     ammo: 24,
-    accuracy: [65, 80, 80, 95, 85, 85, 70, 70],
-    damage: [36, 18, 18, 24, 16, 16, 12, 12]
+    accuracy: [25, 65, 65, 95, 75, 75, 50, 50],
+    damage: ['fatal', 15, 15, 25, 15, 15, 10, 10]
   },
   shotgun: {
     ammo: 3,

@@ -176,3 +176,9 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 ## V0.0.109 — Pontaria e decisões de design
 - Conexões fixas entre as oito regiões, com retorno da testa ao tronco. Mantidos alcance, probabilidade, dano, repetição do analógico e botão B.
 - Testes de navegação e atualização do guia de retomada. [Planejamento](docs/planejamento.md) registra classes, quedas, agarrão, medidor de precisão, quadrinhos, drops e três levas. Essas mecânicas continuam planejadas.
+
+## V0.0.110 — Vida por classe e precisão da pistola
+
+- Desarmado com 60 PV e 15 de dano, garfo com 80 e 25, machado com 100 e 35.
+- Acerto fatal na testa das três classes, com chance de 15% a 35% conforme a distância. Dano e precisão revisados nas oito regiões.
+- Testes dos limites de acerto, dano e vitória. Comparação de 8.000 combates por versão no [balanceamento](docs/balanceamento.md).
