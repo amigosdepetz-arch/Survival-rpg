@@ -187,3 +187,8 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 - Barra cheia reduz o ritmo dos inimigos a 10%. Mira, troca de arma e seleção de alvo seguem em tempo real.
 - O disparo restaura a velocidade normal durante a recarga. Testes cobrem a transição durante um golpe e o retorno após um erro.
+
+## V0.0.112 — Poses de mira da pistola
+
+- Três direções e cinco alturas. A posição vertical segue a região anatômica projetada na tela. Removida a grade antiga de seleção de poses.
+- Verificadas 1.304 combinações de alvo, distância, ataque e região. Preservados sprites originais, calibre 12 e regras de combate.

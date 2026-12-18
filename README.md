@@ -1,6 +1,6 @@
 # Survival RPG
 
-RPG de terror em 2D para celular na horizontal. A V0.0.111 reduz a velocidade dos inimigos para 10% quando a barra do jogador enche. Veja as [decisões de design e próximas etapas](docs/planejamento.md).
+RPG de terror em 2D para celular na horizontal. A V0.0.112 usa 15 poses de pistola conforme a coluna do alvo e a altura da mira. Veja as [decisões de design e próximas etapas](docs/planejamento.md).
 
 **Para retomar em outra conversa, comece pelo [guia de continuidade](docs/RETOMADA.md).** Consulte também as [mecânicas](docs/mecanicas.md), o [balanceamento](docs/balanceamento.md) e o [histórico](CHANGELOG.md).
 

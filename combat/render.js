@@ -35,24 +35,20 @@ function renderBattle(c, now) {
     g.textAlign = 'center';
     g.fillText(z.id + 1 + ' ' + enemyClasses[z.kind].label + ' | D ' + visibleDistance(z).toFixed(1), a.x, a.y - 17);
   }
-  let z = c.enemies[c.target],
-    a = enemyGeometry(z);
-  Object.assign(targetGeometry, a, {
-    points: enemyPoints(z)
-  });
+  const z = c.enemies[c.target];
   if (!c.end) selectTarget(dx + (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), dy + (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0), now);
+  const point = aimPoint(z);
   if (!drawShotgun(c, z)) {
     if (pistolSheet.complete && pistolSheet.naturalWidth === 1344 && pistolSheet.naturalHeight === 935) {
       const s = 247.5 / 175;
-      g.drawImage(pistolSheet, (aimCell().col >= 2 && aimCell().col <= 4 ? 3 : aimCell().col === 6 && aimCell().row === 2 ? 5 : aimCell().col) * 192, (aimCell().col >= 2 && aimCell().col <= 4 && aimCell().row <= 1 || aimCell().col >= 5 && aimCell().row === 2 ? 0 : aimCell().col === 1 && aimCell().row === 2 ? 1 : aimCell().row) * 187, 192, 187, 400 - 96 * s, 450 - 187 * s, 192 * s, 187 * s);
+      const { col, row } = pistolPose(z, point);
+      g.drawImage(pistolSheet, col * 192, row * 187, 192, 187, 400 - 96 * s, 450 - 187 * s, 192 * s, 187 * s);
     } else if (pistolFallback.complete && pistolFallback.naturalWidth) {
       g.drawImage(pistolFallback, 272.7142857, 202.5, 254.5714286, 247.5);
     }
   }
   if (z.hp > 0 && !c.end) {
-    let p = targetGeometry.points[selectedRegion],
-      mx = a.x + (p[1] - 48) * a.s,
-      my = a.y + p[2] * a.s;
+    const { x: mx, y: my } = point;
     g.strokeStyle = '#ffda68';
     g.lineWidth = 2;
     g.beginPath();
@@ -61,7 +57,7 @@ function renderBattle(c, now) {
     g.font = 'bold 14px sans-serif';
     g.fillStyle = '#fff1bd';
     g.textAlign = 'center';
-    g.fillText((c.weapon === 'shotgun' ? 'Alvo' : p[0]) + ' ' + hitChance(z) + '%', mx, my - 13);
+    g.fillText((c.weapon === 'shotgun' ? 'Alvo' : point.name) + ' ' + hitChance(z) + '%', mx, my - 13);
   }
   if (c.hurt > 0) {
     g.fillStyle = 'rgba(180,20,15,.28)';
@@ -92,5 +88,5 @@ function renderBattle(c, now) {
     g.font = '16px sans-serif';
     g.fillText('Reiniciar para testar novamente', 400, 240);
   }
-  msg.textContent = 'V0.0.111 • A disparar / B trocar inimigo';
+  msg.textContent = 'V0.0.112 • A disparar / B trocar inimigo';
 }

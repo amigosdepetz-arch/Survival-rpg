@@ -21,14 +21,7 @@ let last = 0,
   velY = 0;
 let encounterAt = null,
   battleState = null;
-let aimX = 3,
-  aimY = 2,
-  selectedRegion = 3,
+let selectedRegion = 3,
   nextSelectionAt = 0,
   stickHeld = false;
-const targetGeometry = {
-  x: 400,
-  y: 80,
-  s: .78
-};
 const movementLab = false;

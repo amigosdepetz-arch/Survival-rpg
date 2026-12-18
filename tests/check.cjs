@@ -253,9 +253,9 @@ assert.equal(run('selectTarget(0,0,332);selectTarget(0,-1,333);selectedRegion'),
 run('battleState=createBattle(); selectedRegion=0; cycleTarget()');
 assert.equal(run('selectedRegion'),3);
 for(const kind of ['axe','fork']){
-  run(`const active_${kind}=battleState.enemies.find(z=>z.kind==='${kind}');active_${kind}.attack={t:.5,hit:true};targetGeometry.points=enemyPoints(active_${kind})`);
+  run(`const active_${kind}=battleState.enemies.find(z=>z.kind==='${kind}');active_${kind}.attack={t:.5,hit:true}`);
   assert.equal(aimStep(0,0,1),3);
-  near(run('aimY'),run('(targetGeometry.y+targetGeometry.points[3][2]*targetGeometry.s-25)/300*4'));
+  near(run(`aimPoint(active_${kind}).y`),run(`enemyGeometry(active_${kind}).y + enemyPoints(active_${kind})[3][2] * enemyGeometry(active_${kind}).s`));
 }
 console.log('PASS: eight connected regions, return to torso, dead zone, repeat and attack poses');
 
@@ -323,3 +323,34 @@ assert.equal(snapshot().charge, 0);
 advance(.05);
 near(snapshot().enemies[2].attack.t, .173);
 console.log('PASS: tactical time, controls, full-speed recovery, split frame and missed shot');
+
+// Inspect the actual sprite crop, at every region and across both lunges.
+run('resetEncounter(); battleState=createBattle()');
+const poses = new Set();
+for (let i=0;i<3;i++) {
+  for (let step=0;step<=(i===0?40:60);step++) {
+    run(`{
+      const b=battleState, z=b.enemies[${i}], stats=enemyClasses[z.kind];
+      b.target=z.id;
+      z.d=4-(4-stats.attackReach)*Math.min(1,${step}/40);
+      z.attack=${step}>40?{t:(${step}-40)*stats.swingSeconds/20}:null;
+    }`);
+    const samples=[];
+    for (let region=0;region<8;region++) {
+      resetDraw();
+      const y=run(`selectedRegion=${region};renderBattle(battleState,1000);aimPoint(battleState.enemies[${i}]).y`);
+      const [,x0,y0,w,h]=getCalls().find(a=>a[0]?.endsWith('aim64.webp'));
+      assert.equal(w,192);
+      assert.equal(h,187);
+      assert.equal(x0,[1,3,5][i]*192);
+      assert.equal(y0%187,0);
+      assert(y0>=0 && y0<=4*187);
+      samples.push({y,y0});
+      poses.add(1+x0/192+7*y0/187);
+    }
+    samples.sort((a,b)=>a.y-b.y);
+    assert(samples.every((s,k)=>!k || s.y0>=samples[k-1].y0));
+  }
+}
+assert.deepEqual([...poses].sort((a,b)=>a-b),[2,4,6,9,11,13,16,18,20,23,25,27,30,32,34]);
+console.log('PASS: 15 pistol poses across 1,304 aim samples');

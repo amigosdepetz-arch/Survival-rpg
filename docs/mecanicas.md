@@ -29,6 +29,8 @@ A pistola tem 24 balas. A calibre 12 tem 3 cartuchos e elimina o alvo diretament
 
 A tabela de conexões em targeting.js determina a região. A posição do marcador segue os pontos de cada pose. As direções são as da tela. O inimigo está de frente para o jogador.
 
+Desde a V0.0.112, a coluna do inimigo define a direção da pistola. A altura usa o mesmo ponto projetado do marcador, inclusive durante investidas. As cinco linhas mudam em 175, 245, 282 e 334 pixels no eixo vertical da tela de 800×450. A folha original foi preservada.
+
 - Do tronco, subir seleciona a testa. Da testa, descer volta ao tronco.
 - Do tronco, mover para um lado seleciona o braço daquele lado. Inverter o sentido horizontal volta ao tronco.
 - As diagonais inferiores escolhem a perna do lado correspondente. Para baixo em linha reta mantém a preferência anterior pela perna à direita da tela.
@@ -40,7 +42,7 @@ A tabela de conexões em targeting.js determina a região. A posição do marcad
 | Recurso | Célula | Organização |
 |---|---|---|
 | Exploração | 96×144 | 8 direções, 4 quadros de passo, espelhamento lateral |
-| Pistola | 192×187 | 7 colunas × 5 linhas, poses escolhidas pela mira |
+| Pistola | 192×187 | 7 colunas × 5 linhas, apenas colunas 2, 4 e 6 em uso |
 | Calibre 12 | 288×200 | 3 colunas por direção, linhas de mira e disparo |
 | Desarmado | 96×144 | 8 passos e pose parada |
 | Machado | 112×152 | 8 passos, pose pronta e 6 quadros de ataque |

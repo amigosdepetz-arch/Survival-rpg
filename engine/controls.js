@@ -30,8 +30,6 @@ function resetEncounter() {
   selectedRegion = 3;
   stickHeld = false;
   nextSelectionAt = 0;
-  aimX = 3;
-  aimY = 2;
   encounterAt = null;
   dx = dy = velX = velY = 0;
   keys = {};

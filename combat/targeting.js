@@ -1,18 +1,3 @@
-const aimBoard = {
-  x: 220,
-  y: 125,
-  w: 360,
-  h: 190
-};
-
-function aimCell() {
-  const x = 80 + aimX / 6 * 640,
-    y = 25 + aimY / 4 * 300;
-  return {
-    col: Math.max(0, Math.min(6, Math.floor((x - aimBoard.x) / aimBoard.w * 7))),
-    row: Math.max(0, Math.min(4, Math.floor((y - aimBoard.y) / aimBoard.h * 5)))
-  };
-}
 const bodyPoints = [['Testa', 48, 23], ['Braço direito', 28, 53], ['Braço esquerdo', 66, 53], ['Tronco', 48, 72], ['Perna direita', 38, 99], ['Perna esquerda', 57, 99], ['Pé direito', 40, 128], ['Pé esquerdo', 57, 128]];
 
 // Linhas na ordem de bodyPoints. Direções na tela, em sentido horário.
@@ -31,7 +16,6 @@ const aimNeighbors = [
 ];
 
 function selectTarget(u, v, now) {
-  const points = targetGeometry.points || bodyPoints;
   if (Math.hypot(u, v) < .25) {
     stickHeld = false;
   } else if (!stickHeld || now >= nextSelectionAt) {
@@ -40,12 +24,26 @@ function selectTarget(u, v, now) {
     stickHeld = true;
     nextSelectionAt = now + 330;
   }
-  let p = points[selectedRegion],
-    x = targetGeometry.x + (p[1] - 48) * targetGeometry.s,
-    y = targetGeometry.y + p[2] * targetGeometry.s;
-  aimX = (x - 80) / 640 * 6;
-  aimY = (y - 25) / 300 * 4;
 }
+
+// The crosshair and pistol use the same projected landmark, including lunges.
+function aimPoint(z) {
+  const a = enemyGeometry(z);
+  const [name, x, y] = enemyPoints(z)[selectedRegion];
+  return { name, x: a.x + (x - 48) * a.s, y: a.y + y * a.s };
+}
+
+// Pixel heights on the 800 × 450 combat canvas, from raised to lowered.
+const pistolRowLimits = [175, 245, 282, 334];
+
+function pistolPose(z, point) {
+  // A limb can cross into a neighboring lane. Face the enemy's body.
+  const col = 3 + 2 * Math.sign(z.lane);
+  let row = 0;
+  while (row < pistolRowLimits.length && point.y >= pistolRowLimits[row]) row++;
+  return { col, row };
+}
+
 const anatomicalOffsets = {
   unarmed: [[0, 23], [-23, 59], [23, 59], [0, 64], [-8, 99], [8, 99], [-9, 130], [8, 130]],
   fork: [[0, 27], [-19, 59], [24, 49], [0, 60], [-9, 100], [9, 100], [-9, 131], [8, 130]],
