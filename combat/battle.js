@@ -48,7 +48,21 @@ function movementPreview(now) {
       moving = elapsed > 0 && z.d > 0;
     drawEnemy(z, a, q, moving);
   }
-  msg.textContent = 'V0.0.110 • Teste de caminhada: três inimigos';
+  msg.textContent = 'V0.0.111 • Teste de caminhada: três inimigos';
+}
+
+const tacticalSpeed = 0.1;
+
+function advanceCombat(c, dt) {
+  // Split a frame crossing full charge. Controls always use real time.
+  const remaining = (1 - c.charge) * recoverySeconds;
+  const normal = remaining + 1e-9 >= dt ? dt : remaining;
+  const enemyDt = normal + (dt - normal) * tacticalSpeed;
+  c.charge = remaining <= dt + 1e-9 ? 1 : c.charge + dt / recoverySeconds;
+  for (const z of c.enemies) {
+    updateEnemy(c, z, enemyDt);
+    if (c.end) break;
+  }
 }
 
 function tickBattle(now) {
@@ -71,11 +85,7 @@ function tickBattle(now) {
   c.shotgunFlash = Math.max(0, c.shotgunFlash - dt);
   c.hurt = Math.max(0, (c.hurt || 0) - dt);
   if (!c.end) {
-    c.charge = Math.min(1, c.charge + dt / recoverySeconds);
-    for (let z of c.enemies) {
-      updateEnemy(c, z, dt);
-      if (c.end) break;
-    }
+    advanceCombat(c, dt);
     if (!ammo(c) && !c.end && c.charge >= 1) c.log = 'Sem munição para ' + weaponLabel(c) + '!';
   }
   renderBattle(c, now);

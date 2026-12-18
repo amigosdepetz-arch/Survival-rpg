@@ -182,3 +182,8 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 - Desarmado com 60 PV e 15 de dano, garfo com 80 e 25, machado com 100 e 35.
 - Acerto fatal na testa das três classes, com chance de 15% a 35% conforme a distância. Dano e precisão revisados nas oito regiões.
 - Testes dos limites de acerto, dano e vitória. Comparação de 8.000 combates por versão no [balanceamento](docs/balanceamento.md).
+
+## V0.0.111 — Tempo tático
+
+- Barra cheia reduz o ritmo dos inimigos a 10%. Mira, troca de arma e seleção de alvo seguem em tempo real.
+- O disparo restaura a velocidade normal durante a recarga. Testes cobrem a transição durante um golpe e o retorno após um erro.

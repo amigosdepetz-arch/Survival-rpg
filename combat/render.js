@@ -78,7 +78,7 @@ function renderBattle(c, now) {
   g.fillStyle = '#fff';
   g.fillText('LEON ' + c.hp + ' PV | ' + weaponLabel(c) + ' ' + ammo(c), 400, 24);
   drawBar(285, 30, 230, c.charge, c.charge >= 1 ? '#77bc83' : '#c5aa69');
-  g.fillText((c.charge >= 1 ? 'PRONTO' : 'Recuperando') + ' | Ameaça ' + c.threat, 400, 51);
+  g.fillText((c.charge >= 1 ? 'TÁTICO ×0,1' : 'Recuperando') + ' | Ameaça ' + c.threat, 400, 51);
   g.fillStyle = '#10130ddd';
   g.fillRect(225, 405, 350, 35);
   g.fillStyle = '#fff';
@@ -92,5 +92,5 @@ function renderBattle(c, now) {
     g.font = '16px sans-serif';
     g.fillText('Reiniciar para testar novamente', 400, 240);
   }
-  msg.textContent = 'V0.0.110 • A disparar / B trocar inimigo';
+  msg.textContent = 'V0.0.111 • A disparar / B trocar inimigo';
 }

@@ -40,23 +40,28 @@ function advance(seconds) {
     run("tickBattle(" + now + ")");
   }
 }
-advance(13);
+// Existing cycle checks express durations in enemy time while ready.
+function advanceReady(seconds) {
+  assert.equal(snapshot().charge, 1);
+  advance(seconds * 10);
+}
+advanceReady(13);
 c = snapshot();
 assert(c.enemies.every(e => e.charge === 0));
-advance(1);
+advanceReady(1);
 c = snapshot();
 near(c.enemies[0].d, 0);
 assert(c.enemies[1].d > 2);
 assert(c.enemies[2].d > 1);
-advance(.75);
+advanceReady(.75);
 assert(getCalls().some(c => c[0]?.endsWith('villager_axe_attack_v105.webp')));
-advance(.25);
+advanceReady(.25);
 c = snapshot();
 near(c.enemies[2].d, 1);
 assert(c.enemies[1].d > 2);
-advance(.75);
+advanceReady(.75);
 assert(getCalls().some(c => c[0]?.endsWith('villager_fork_attack_v105.webp')));
-advance(.25);
+advanceReady(.25);
 c = snapshot();
 near(c.enemies[1].d, 2);
 near(c.enemies[2].charge, 1 / 1.6);
@@ -71,19 +76,19 @@ for (const kind of ['fork', 'axe']) {
   let i = kind === 'fork' ? 1 : 2,
     reach = kind === 'fork' ? 2 : 1,
     contact = kind === 'fork' ? .6 : .35;
-  advance(1.45);
+  advanceReady(1.45);
   c = snapshot();
   assert(c.enemies[i].charge > 0 && c.enemies[i].charge < 1);
   assert.equal(c.hp, 100);
-  advance(.2);
+  advanceReady(.2);
   c = snapshot();
   assert(c.enemies[i].attack);
   assert.equal(c.hp, 100);
-  advance(.25);
+  advanceReady(.25);
   c = snapshot();
   assert.equal(c.hp, 100);
   assert(run("visibleDistance(battleState.enemies[" + i + "])") < reach);
-  advance(.2);
+  advanceReady(.2);
   c = snapshot();
   assert.equal(c.hp, 100 - strikeDamage);
   assert.equal(c.enemies[i].charge, 0);
@@ -91,22 +96,22 @@ for (const kind of ['fork', 'axe']) {
   near(run("visibleDistance(battleState.enemies[" + i + "])"), contact);
   assert.equal(run("attackFrame(battleState.enemies[" + i + "])"), 4);
   assert(getCalls().some(a => a[0]?.endsWith('villager_' + kind + '_attack_v105.webp') && a[1] === (kind === 'fork' ? 136 : 112) * 4));
-  advance(.25);
+  advanceReady(.25);
   c = snapshot();
   assert.equal(c.hp, 100 - strikeDamage);
   assert(run("visibleDistance(battleState.enemies[" + i + "])") > contact);
-  advance(.4);
+  advanceReady(.4);
   c = snapshot();
   near(run("visibleDistance(battleState.enemies[" + i + "])"), reach);
   assert.equal(c.enemies[i].attack, null);
-  advance(2.2);
+  advanceReady(2.2);
   assert.equal(snapshot().hp, 100 - 2 * strikeDamage);
   console.log('PASS:', kind, 'lunge, one timed impact, recovery, repeated cycle');
 }
 // An anatomical interrupt during the forward motion must cancel the pending hit and return smoothly.
 run("battleState=createBattle();battleState.enemies.forEach(z=>{z.hp=z.kind==='fork'?z.maxHp:0;z.d=enemyClasses[z.kind].attackReach;}); battleState.target=1;battleState.last=850;");
 now = 850;
-advance(1.8);
+advanceReady(1.8);
 let before = run("visibleDistance(battleState.enemies[1])");
 assert(before < 2);
 assert.equal(snapshot().hp, 100);
@@ -284,3 +289,37 @@ for (let i=0; i<3; i++) run('battleState.charge=1;selectedRegion=0;fireWeapon()'
 assert.equal(snapshot().end, 'VITÓRIA');
 assert.equal(snapshot().ammo, 21);
 console.log('PASS: class stats, pistol damage, headshot thresholds and victory');
+
+// Timing through the same frame and input handlers as the mobile game.
+run("resetEncounter(); encounterAt=0; tickBattle(850); keys.ArrowDown=true");
+now = 850;
+advance(.05);
+assert.equal(run('selectedRegion'), 5);
+advance(.35);
+assert.equal(run('selectedRegion'), 7);
+run('keys.ArrowDown=false');
+advance(.6);
+near(snapshot().enemies[0].d, 4 - .1 * 4 / 14);
+assert(getLabels().some(l => l.includes('TÁTICO')));
+const touch = { preventDefault() {} };
+elements['#b'].onpointerdown(touch);
+elements['#weaponSwitch'].onclick();
+assert.equal(snapshot().target, 1);
+assert.equal(snapshot().weapon, 'shotgun');
+assert.equal(snapshot().charge, 1);
+elements['#a'].onpointerdown(touch);
+assert.equal(snapshot().charge, 0);
+advance(2);
+near(snapshot().enemies[0].d, 4 - 2.1 * 4 / 14);
+assert.equal(snapshot().charge, 1);
+advance(1);
+near(snapshot().enemies[0].d, 4 - 2.2 * 4 / 14);
+run('battleState.charge=.99; battleState.enemies[2].attack={t:.1,hit:false}');
+advance(.05);
+near(snapshot().enemies[2].attack.t, .123);
+math.random = () => .999;
+run('switchWeapon(); selectedRegion=0; fireWeapon()');
+assert.equal(snapshot().charge, 0);
+advance(.05);
+near(snapshot().enemies[2].attack.t, .173);
+console.log('PASS: tactical time, controls, full-speed recovery, split frame and missed shot');

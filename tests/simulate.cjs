@@ -11,16 +11,10 @@ math.random.reset = () => {
 run(`
 function sim(mode, order) {
   const c = battleState = createBattle();
-  let hits = [];
-  for (let t = 0; t < 1000; t++) {
+
+  for (let t = 0; t < 5000; t++) {
     if (t) {
-      c.charge = Math.min(1, c.charge + .05 / recoverySeconds);
-      for (const z of c.enemies) {
-        let hp = c.hp;
-        updateEnemy(c, z, .05);
-        if (c.hp < hp) hits.push([t / 20, z.kind]);
-        if (c.end) break;
-      }
+      advanceCombat(c, .05);
     }
     if (!c.end && c.charge >= 1 && mode !== 'idle') {
       c.target = order.find(i => c.enemies[i].hp > 0);
@@ -28,7 +22,7 @@ function sim(mode, order) {
       c.weapon = mode === '12' ? 'shotgun' : 'pistol';
       fireWeapon();
     }
-    if (c.end) return [t / 20, c.hp, c.end, hits];
+    if (c.end) return [t / 20, c.hp, c.end];
   }
 }
 for (const mode of ['idle', '12', 'body', 'head']) {
@@ -39,8 +33,8 @@ for (const mode of ['idle', '12', 'body', 'head']) {
       perfect = 0,
       seconds = 0;
     for (let i = 0; i < n; i++) {
-      const [t, hp, end, hits] = sim(mode, order);
-      if (n === 1) console.log(mode, t, hp, hits);
+      const [t, hp, end] = sim(mode, order);
+      if (n === 1) console.log(mode, t, hp, end);
       if (hp > 0) {
         win++;
         seconds += t;

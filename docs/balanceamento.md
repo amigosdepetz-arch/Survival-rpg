@@ -1,4 +1,4 @@
-# Balanceamento de referência — V0.0.110
+# Balanceamento de referência — V0.0.111
 
 A formação inicial soma 6 pontos de ameaça e começa na distância 4. A barra começa a carregar ao alcançar a distância de ataque e leva 1,6 s. Todos esses valores podem ser recalibrados em [data/enemies.js](../data/enemies.js).
 
@@ -21,7 +21,7 @@ Execute `node tests/simulate.cjs`. A simulação usa passos de 50 ms, semente 12
 | Testa | 0 → 1 → 2 | 1977 | 1284 | 1181 | 668 |
 | Testa | 0 → 2 → 1 | 1978 | 1524 | 1189 | 894 |
 
-Sem agir, a derrota ocorre aos 18,8 s na V110, contra 20,4 s na V109. Com três disparos imediatos da 12, a vitória ocorre em 4 s. O tempo exclui a transição inicial. Os pontos de ameaça descrevem a formação e não alteram o dano automaticamente.
+Na V111 os disparos imediatos reproduzem a coluna V110. Os tempos de aproximação acima são em segundos de combate normal. Sem agir, a barra permanece cheia e a derrota ocorre aos 188 s reais na V111, contra 18,8 s na V110. Com três disparos imediatos da 12, a vitória ocorre em 4 s. O tempo exclui a transição inicial. Os pontos de ameaça descrevem a formação e não alteram o dano automaticamente.
 
 ## Planejamento ainda sem implementação
 

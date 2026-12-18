@@ -9,6 +9,7 @@ O mapa mede 1672×941 e o personagem inicia em (830, 500). A câmera segue os p�
 [encounters.js](../data/encounters.js) define o gatilho e a formação. [battle.js](../combat/battle.js) cria o estado e atualiza a batalha. [enemies.js](../combat/enemies.js) trata avanço, perspectiva, preparação, golpe e retorno. A distância lógica permanece no alcance durante a investida. A distância aparente muda a escala, a posição de mira e a probabilidade de acerto da pistola.
 
 O jogador começa com 100 PV e barra cheia. Cada disparo consome uma unidade de munição e a barra de ação. A recuperação de 2 s é compartilhada entre armas. B passa ao próximo inimigo vivo na ordem da formação e volta a mirar no tronco. A seleção anatômica é mantida durante as mudanças de pose. O analógico repete a seleção a cada 330 ms enquanto está inclinado.
+Com a barra cheia, inclusive na abertura, o indicador TÁTICO ×0,1 sinaliza que avanço, carga, golpes e recuperação dos inimigos passam a 10% da velocidade. O analógico e os botões continuam em tempo real. Disparar com qualquer arma restaura o ritmo normal por 2 s, mesmo se errar. Trocar de arma ou alvo preserva o tempo tático.
 
 | Região | Chance base da pistola | Dano | Efeito de um acerto |
 |---|---:|---:|---|
