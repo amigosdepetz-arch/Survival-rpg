@@ -63,28 +63,31 @@ function drawWorld(travel, moving) {
   const ready = bg.complete && bg.naturalWidth;
   if (ready) g.drawImage(bg,cx,cy,w,h,0,0,800,450);
   const px = (x-cx)*worldZoom, py = (y-cy)*worldZoom;
-  g.save();
-  g.translate((encounter.x-cx)*worldZoom,(encounter.y-cy)*worldZoom);
-  g.fillStyle = '#0008';
-  g.beginPath();
-  g.ellipse(0, 0, 18, 6, 0, 0, Math.PI * 2);
-  g.fill();
-  g.strokeStyle = '#ff664d';
-  g.lineWidth = 2;
-  g.beginPath();
-  g.ellipse(0, -4, 15, 8, 0, 0, Math.PI * 2);
-  g.stroke();
-  g.fillStyle = '#521f18';
-  g.strokeStyle = '#ff9169';
-  g.beginPath();
-  g.arc(0,-34,17,0,2*Math.PI);
-  g.fill();
-  g.stroke();
-  g.fillStyle = '#fff3cd';
-  g.font = 'bold 24px sans-serif';
-  g.textAlign = 'center';
-  g.fillText('!', 0, -26);
-  g.restore();
+  if (!inVillage) {
+    g.save();
+    g.translate((encounter.x-cx)*worldZoom,(encounter.y-cy)*worldZoom);
+    g.fillStyle = '#0008';
+    g.beginPath();
+    g.ellipse(0, 0, 18, 6, 0, 0, Math.PI * 2);
+    g.fill();
+    g.strokeStyle = '#ff664d';
+    g.lineWidth = 2;
+    g.beginPath();
+    g.ellipse(0, -4, 15, 8, 0, 0, Math.PI * 2);
+    g.stroke();
+    g.fillStyle = '#521f18';
+    g.strokeStyle = '#ff9169';
+    g.beginPath();
+    g.arc(0,-34,17,0,2*Math.PI);
+    g.fill();
+    g.stroke();
+    g.fillStyle = '#fff3cd';
+    g.font = 'bold 24px sans-serif';
+    g.textAlign = 'center';
+    g.fillText('!', 0, -26);
+    g.restore();
+  }
+  drawExit(cx,cy);
   g.fillStyle = '#0006';
   g.beginPath();
   g.ellipse(px, py, 20, 7, 0, 0, 7);
@@ -108,7 +111,7 @@ function drawWorld(travel, moving) {
     g.drawImage(harmonized(img), col * 96, 0, 96, 144, -48 * s, (-136 + anchorAdjust) * s, 96 * s, 144 * s);
     g.restore();
   } else drawActor3D(g, px, py, heading, actorPhase, actorBlend);
-  if (ready) {
+  if (ready && inVillage) {
     // Restore the portions of the scenery in front of the player's feet.
     g.save();
     g.scale(worldZoom,worldZoom);
@@ -138,14 +141,27 @@ function drawWorld(travel, moving) {
       cover([[1016,358],[1027,359],[1026,421],[1015,415]]);
       cover([[948,422],[973,407],[1018,409],[1041,423],[1032,450],[979,460],[948,446]]);
     }
-    if (x>633 && x<1014 && y<552) {
-      cover([[660,565],[751,492],[864,515],[865,506],[892,506],[893,529],[981,560],[963,578],[968,650],[696,648]]);
+    // Draw only the silhouette in front of the player, not the ground around it.
+    // Keep a faint silhouette visible when the roof would hide the whole player.
+    g.globalAlpha=.79;
+    if (x>630 && x<1009 && y<646) {
+      cover([[660,565],[752,493],[859,519],[861,506],[892,506],[892,528],[983,562],[962,580],[962,643],[908,660],[720,657],[696,640],[696,583]]);
     }
-    if (x>1188 && x<1528 && y<456) {
-      cover([[1214,394],[1298,333],[1382,347],[1383,336],[1417,335],[1417,360],[1497,408],[1481,478],[1260,476]]);
+    if (x>1180 && x<1529 && y<475) {
+      cover([[1214,394],[1298,333],[1382,347],[1383,336],[1417,335],[1417,360],[1497,408],[1474,423],[1474,467],[1377,489],[1255,456],[1253,412]]);
+    }
+    if (x>1280 && y<639) {
+      cover([[1300,585],[1408,517],[1563,492],[1669,581],[1651,604],[1650,650],[1340,644],[1322,601]]);
+    }
+    if (x>677 && x<794 && y<273) {
+      cover([[636,147],[737,187],[726,199],[730,255],[685,264],[678,202]]);
+    }
+    if (x>815 && x<916 && y<244) {
+      cover([[857,167],[929,132],[963,211],[946,258],[881,243],[876,176]]);
     }
     g.restore();
   }
+  if (!inVillage) drawClearingFront(cx,cy);
   if (debug) {
     g.save();
     g.scale(worldZoom,worldZoom);
@@ -159,8 +175,8 @@ function drawWorld(travel, moving) {
       g.strokeStyle = color;
       g.stroke();
     }
-    for (const path of paths) outline(path, '#00ff88', '#00ff8815');
-    for (const p of obstacles) outline(p, '#ff4040', '#ff404044');
+    for (const path of inVillage ? paths : [clearingPath]) outline(path, '#00ff88', '#00ff8815');
+    for (const p of inVillage ? obstacles : clearingObstacles) outline(p, '#ff4040', '#ff404044');
     g.strokeStyle = '#ffff00';
     g.beginPath();
     g.ellipse(x-cx, y-cy, 5, 3, 0, 0, Math.PI * 2);
@@ -170,4 +186,57 @@ function drawWorld(travel, moving) {
     g.fillText(Math.round(x) + ',' + Math.round(y), px + 9, py + 14);
     g.restore();
   }
+}
+
+function drawClearingFront(cx,cy) {
+  if (bg.complete && bg.naturalWidth && y < 675 && x > 1000 && x < 1340) {
+    g.save();
+    g.beginPath();
+    const rock = [[1080, 649], [1082, 622], [1090, 609], [1102, 604], [1110, 590], [1120, 568], [1125, 552], [1137, 548], [1150, 546], [1163, 548], [1175, 543], [1190, 545], [1204, 543], [1218, 542], [1231, 548], [1244, 548], [1253, 559], [1266, 568], [1274, 586], [1283, 604], [1293, 623], [1298, 649], [1298, 675], [1270, 696], [1210, 710], [1150, 705], [1100, 686]];
+    rock.forEach(([rx, ry], n) => n ? g.lineTo(rx - cx, ry - cy) : g.moveTo(rx - cx, ry - cy));
+    g.closePath();
+    g.clip();
+    g.drawImage(bg, cx, cy, 800, 450, 0, 0, 800, 450);
+    g.restore();
+  }
+  // Fence depth is determined by the feet relative to the local fence baseline.
+  const fenceBase = 535 + Math.max(0, Math.min(260, x - 1360)) * .12;
+  if (bg.complete && bg.naturalWidth && y < fenceBase && x > 1300) {
+    const fence = [[[1361, 432], [1377, 432], [1377, 535], [1361, 535]], [[1495, 465], [1511, 465], [1511, 574], [1495, 574]], [[1615, 480], [1631, 480], [1631, 566], [1615, 566]], [[1372, 471], [1501, 493], [1501, 507], [1372, 485]], [[1505, 493], [1623, 505], [1623, 519], [1505, 507]], [[1372, 514], [1501, 541], [1501, 554], [1372, 528]], [[1505, 541], [1623, 550], [1623, 563], [1505, 554]]];
+    g.save();
+    for (const p of fence) {
+      g.beginPath();
+      p.forEach(([rx, ry], n) => n ? g.lineTo(rx - cx, ry - cy) : g.moveTo(rx - cx, ry - cy));
+      g.closePath();
+      g.save();
+      g.clip();
+      g.drawImage(bg, cx, cy, 800, 450, 0, 0, 800, 450);
+      g.restore();
+    }
+    g.restore();
+  }
+  // Stump and axe foreground: collision at roots, silhouette above them.
+  if (bg.complete && bg.naturalWidth && y < 455 && x > 1090 && x < 1300) {
+    const stump = [[1148, 441], [1158, 425], [1162, 401], [1170, 392], [1183, 389], [1176, 380], [1183, 373], [1193, 380], [1199, 389], [1239, 350], [1245, 355], [1206, 394], [1221, 397], [1234, 405], [1237, 433], [1244, 449], [1232, 458], [1214, 461], [1192, 459], [1175, 463], [1155, 455]];
+    g.save();
+    g.beginPath();
+    stump.forEach(([rx, ry], n) => n ? g.lineTo(rx - cx, ry - cy) : g.moveTo(rx - cx, ry - cy));
+    g.closePath();
+    g.clip();
+    g.drawImage(bg, cx, cy, 800, 450, 0, 0, 800, 450);
+    g.restore();
+  }
+}
+
+function drawExit(cx,cy) {
+  const sx=((inVillage?197:699)-cx)*worldZoom;
+  const sy=((inVillage?905:305)-cy)*worldZoom;
+  g.save();
+  g.fillStyle='#101309ce';
+  g.fillRect(sx-48,sy-14,96,28);
+  g.fillStyle='#ffe1a3';
+  g.font='bold 14px sans-serif';
+  g.textAlign='center';
+  g.fillText(inVillage?'Clareira ↓':'↖ Vila',sx,sy+5);
+  g.restore();
 }

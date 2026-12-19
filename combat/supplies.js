@@ -13,6 +13,12 @@ const supplies = [
   ['Moedas antigas', 'Reserva para trocas futuras.']
 ];
 
+function newKit() {
+  return {stock:Array(8).fill(1),slot:0,boost:0,precise:false,hp:100,
+    ammo:weapons.pistol.ammo,shotgunAmmo:weapons.shotgun.ammo,weapon:'pistol'};
+}
+let kit = newKit();
+
 function collectDrop(s, z) {
   const table = [[0,5],[4,6,7],[1,3,2]];
   const slot = table[s.wave-1][z.id];
@@ -42,18 +48,18 @@ function useSupply(s, i) {
 }
 
 bagButton.onclick = () => {
-  const s = battleState;
-  if (!s?.wave || s.grab || s.end || s.gate) return;
+  const s = encounterAt === null ? kit : battleState;
+  if (!s || s.bagOpen || s.grab || s.end || s.gate) return;
   sound('bag');
   s.bagOpen = true;
   s.feedback = '';
   gamePanel.dataset.scene = 'bag';
-  j.onpointerup();
+  releaseMovement();
   drawInventory(s);
 };
 
 c.onclick = e => {
-  const s = battleState;
+  const s = encounterAt === null ? kit : battleState;
   if (!s?.bagOpen) return;
   const r = c.getBoundingClientRect();
   const px = (e.clientX-r.left)*800/r.width, py = (e.clientY-r.top)*450/r.height;

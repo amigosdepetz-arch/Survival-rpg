@@ -253,3 +253,9 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 - Vila no lugar da clareira, início na trilha sudoeste e encontro em frente ao poço. A arena e as três levas permanecem iguais.
 - Câmera ajustada à escala dos edifícios, novos caminhos e colisões, sobreposição de elementos em primeiro plano. Reiniciar retorna à entrada da vila.
 - tests/check.cjs percorre a trilha e a ponte com os controles simulados e valida a entrada em combate.
+
+## V0.0.125 — Clareira e vila conectadas
+
+- Restauração do encontro da casa. Trilha esquerda e saída de retorno na vila, sem combate na praça.
+- Faixas de passagem ampliadas, deslizamento nas bordas e sobreposições de casas.
+- Itens disponível no mapa e no combate, com estoque compartilhado. A interação com portas encerra o movimento e limita o som a uma vez por aproximação.

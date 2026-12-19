@@ -1,5 +1,5 @@
 // Short mono effects generated once per cue. Private noise seed keeps gameplay RNG untouched.
-const sound = (() => {
+let sound = (() => {
   const button = document.querySelector('#sound');
   const Audio = window.AudioContext || window.webkitAudioContext;
   const cache = new Map();
@@ -96,6 +96,8 @@ const sound = (() => {
     gain.gain.value=volume;
     src.connect(gain);
     gain.connect(master);
+    src.loop=false;
+    src.onended=()=>{src.disconnect(); gain.disconnect();};
     src.start(ctx.currentTime+delay);
   }
   return play;

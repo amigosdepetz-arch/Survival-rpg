@@ -189,10 +189,17 @@ assert.equal(elements['#weaponSwitch'].hidden, true);
 assert.equal(run("battleState"), null);
 console.log('PASS: shotgun cancel before hit, empty weapon, reset and hide button');
 run('frame(1000); keys.ArrowRight=true; frame(1016)');
-assert(run('x>villageStart.x && valid(x,y)'));
-run('keys={}');
-// Follow the forest trail, cross the bridge, then approach the marker from the west.
-let clock=1032;
+assert(run('x>clearingStart.x && valid(x,y)'));
+run('keys={ArrowLeft:true};for(let i=0;i<140 && !inVillage;i++) frame(1032+16*i)');
+assert(run('inVillage && x===villageStart.x && encounterAt===null && !bagButton.hidden'));
+elements['#bag'].onclick();
+run('frame(last+16); useSupply(kit,4)');
+assert(run('kit.bagOpen && kit.ammo===30 && x===villageStart.x'));
+elements.canvas.getBoundingClientRect=()=>({left:0,top:0,width:800,height:450});
+elements.canvas.onclick({clientX:726,clientY:29});
+assert(run('!kit.bagOpen'));
+// Follow the forest trail, cross the bridge, then approach the well from the west.
+let clock=run('last')+16;
 for(const [tx,ty] of [[119,769],[148,680],[227,612],[312,563],[390,532],
   [490,518],[596,499],[680,444],[815,414],[915,504],[966,511]]) {
   run(`for(let i=0;i<150 && encounterAt===null;i++){
@@ -207,11 +214,15 @@ for(const [tx,ty] of [[119,769],[148,680],[227,612],[312,563],[390,532],
 }
 assert(run('Math.hypot(x-966,y-511)<30'));
 assert(run('!valid(480,630) && !valid(990,440) && !valid(750,599) && valid(490,518)'));
-assert(run("encounterAt!==null"));
+assert(run('encounterAt===null && inVillage && valid(966,511)'));
+run('x=172; y=848; dx=0; dy=1; for(let i=0;i<70 && inVillage;i++) frame(last+16)');
+assert(run('!inVillage && valid(x,y) && kit.ammo===30'));
+run('dy=1;for(let i=0;i<54;i++) frame(last+16);dy=0;dx=1;for(let i=0;i<400 && encounterAt===null;i++)frame(last+16)');
+assert(run("encounterAt!==null && Math.hypot(x-1430,y-510)<48"));
 run("frame(encounterAt+850)");
-assert(run('battleState.wave===1 && battleState.enemies.length===2'));
+assert(run('battleState.wave===1 && battleState.enemies.length===2 && battleState.ammo===30 && battleState.stock[4]===0'));
 elements['#reset'].onclick();
-assert(run('x===villageStart.x && y===villageStart.y && encounterAt===null'));
+assert(run('!inVillage && x===clearingStart.x && y===clearingStart.y && kit.ammo===24 && encounterAt===null'));
 console.log('PASS: exploration, map trigger, encounter and reset');
 
 // Check paths against the working tree, independently of the mocked images.

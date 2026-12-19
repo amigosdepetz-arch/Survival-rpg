@@ -1,8 +1,14 @@
+let stepDistance=0;
 function frame(now) {
   let dt = Math.min(32, now - last || 16) / 16;
   last = now;
   if (encounterAt !== null) {
     tickBattle(now);
+    requestAnimationFrame(frame);
+    return;
+  }
+  if (kit.bagOpen) {
+    drawInventory(kit);
     requestAnimationFrame(frame);
     return;
   }
@@ -18,13 +24,7 @@ function frame(now) {
   let ox = x,
     oy = y;
   let turn = 0;
-  if (valid(x + u, y + v)) {
-    x += u;
-    y += v;
-  } else {
-    if (valid(x + u, y)) x += u;
-    if (valid(x, y + v)) y += v;
-  }
+  moveAlongPath(u,v);
   let moving = Math.hypot(x - ox, y - oy) > .03;
   if (Math.hypot(u, v) > .15) {
     const target = Math.atan2(v, u);
@@ -37,18 +37,30 @@ function frame(now) {
   }
   const travel = Math.hypot(x - ox, y - oy) * worldZoom;
   if (moving) notice = "";
-  if (moving && actorPhase < .5 && actorPhase + travel/60 >= .5) sound('step');
-  if (moving && actorPhase + travel/60 >= 1) sound('step',0,.85);
+  if (doorLatch && Math.hypot(x-doorLatch[0],y-doorLatch[1])>(inVillage?53:75)) doorLatch=null;
+  if (moving && !doorLatch) {
+    stepDistance+=travel;
+    if (stepDistance>=30) {
+      stepDistance%=30;
+      sound('step',0,actorPhase<.5?1:.85);
+    }
+  }
   actorPhase = (actorPhase + (travel + Math.abs(turn) * 12) / 60) % 1;
   actorBlend += ((moving || Math.abs(turn) > .005 ? 1 : 0) - actorBlend) * Math.min(1, .22 * dt);
+  if (!inVillage && (y<302 || (x<650 && y<520))) {
+    enterMap(true,villageStart);
+  } else if (inVillage && y>892 && x<330) {
+    enterMap(false,{x:746,y:366,heading:Math.PI/3});
+  }
   drawWorld(travel, moving);
-  if (Math.hypot(x - encounter.x, y - encounter.y) < encounter.r) {
+  if (!inVillage && Math.hypot(x - encounter.x, y - encounter.y) < encounter.r) {
+    bagButton.hidden=true;
     encounterAt = now;
     dx = dy = velX = velY = 0;
     keys = {};
     k.style.transform = 'none';
   }
-  msg.textContent = notice || 'V0.0.124 • Explore';
+  msg.textContent = notice || (inVillage ? 'V0.0.125 • Vila' : 'V0.0.125 • Clareira');
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

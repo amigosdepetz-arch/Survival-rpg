@@ -1,5 +1,6 @@
 const gamePanel = document.querySelector("#game");
 function move(e) {
+  if (kit.bagOpen || battleState?.bagOpen) return;
   let r = j.getBoundingClientRect(),
     u = e.clientX - r.left - r.width / 2,
     v = e.clientY - r.top - r.height / 2,
@@ -8,7 +9,9 @@ function move(e) {
   dy = v / n;
   k.style.transform = `translate(${dx * r.width * .29}px,${dy * r.width * .29}px)`;
 }
+let stickPointer=null;
 j.onpointerdown = e => {
+  stickPointer=e.pointerId;
   j.setPointerCapture(e.pointerId);
   move(e);
 };
@@ -16,6 +19,7 @@ j.onpointermove = e => {
   if (j.hasPointerCapture(e.pointerId)) move(e);
 };
 j.onpointerup = j.onpointercancel = j.onlostpointercapture = () => {
+  stickPointer=null;
   dx = dy = 0;
   k.style.transform = 'none';
 };
@@ -25,8 +29,31 @@ window.onkeydown = e => {
 window.onkeyup = e => {
   keys[e.key] = false;
 };
+function releaseMovement() {
+  if (stickPointer!==null && j.hasPointerCapture?.(stickPointer)) j.releasePointerCapture(stickPointer);
+  j.onpointerup();
+  keys = {};
+  velX = velY = 0;
+}
+window.addEventListener?.('blur',releaseMovement);
+document.addEventListener?.('visibilitychange',()=>{if(document.hidden) releaseMovement();});
+
+function enterMap(village, spawn) {
+  inVillage = village;
+  bg = village ? villageArt : clearingArt;
+  worldZoom = village ? 1.6 : 1;
+  x = spawn.x;
+  y = spawn.y;
+  heading = spawn.heading;
+  actorPhase = actorBlend = walkPhase = stepDistance = 0;
+  notice = '';
+  doorLatch = null;
+  releaseMovement();
+}
+
 function resetEncounter() {
-  bagButton.hidden = true;
+  kit = newKit();
+  bagButton.hidden = false;
   delete gamePanel.dataset.scene;
   weaponButton.hidden = true;
   battleState = null;
@@ -40,18 +67,23 @@ function resetEncounter() {
 }
 document.querySelector('#reset').onclick = () => {
   resetEncounter();
-  x = villageStart.x;
-  heading = villageStart.heading;
-  actorPhase = actorBlend = walkPhase = 0;
-  y = villageStart.y;
-  notice = '';
+  enterMap(false,clearingStart);
 };
 const weaponButton = document.querySelector('#weaponSwitch');
 weaponButton.onclick = switchWeapon;
 const actionButton = document.querySelector('#a');
 const targetButton = document.querySelector('#b');
+let doorLatch = null;
+const clearingDoors = [[1415,404]];
 actionButton.onclick = () => {
-  if (encounterAt === null) notice = villageDoors.some(([a,b]) => Math.hypot(x-a,y-b) < 40) ? 'A porta está fechada.' : 'Nada para interagir aqui.';
+  if (encounterAt !== null || kit.bagOpen) return;
+  const door=(inVillage?villageDoors:clearingDoors).find(([a,b])=>Math.hypot(x-a,y-b)<(inVillage?42:65));
+  if (!door) { notice='Nada para interagir aqui.'; return; }
+  // One locked-door cue per approach, even with a held stick or repeating clicks.
+  releaseMovement();
+  notice='A porta está fechada.';
+  if (doorLatch!==door) sound('latch',0,.45);
+  doorLatch=door;
 };
 targetButton.onclick = () => {
   if (encounterAt === null) notice = '';

@@ -1,11 +1,7 @@
 function createBattle(wave = 0) {
   const group = wave ? waves[wave-1] : formation;
   return {
-    wave, stock: Array(8).fill(1), slot: 0, boost: 0, precise: false,
-    hp: 100,
-    ammo: weapons.pistol.ammo,
-    shotgunAmmo: weapons.shotgun.ammo,
-    weapon: 'pistol',
+    wave, ...newKit(),
     shotgunFlash: 0,
     shotgunDir: 1,
     charge: 1,
@@ -51,7 +47,7 @@ function movementPreview(now) {
       moving = elapsed > 0 && z.d > 0;
     drawEnemy(z, a, q, moving);
   }
-  msg.textContent = 'V0.0.124 • Teste de caminhada: três inimigos';
+  msg.textContent = 'V0.0.125 • Teste de caminhada: três inimigos';
 }
 
 const tacticalSpeed = 0.1;
@@ -82,7 +78,7 @@ function tickBattle(now) {
     g.fillRect(0, 0, 800, 450);
     return;
   }
-  if (!battleState) battleState = createBattle(1);
+  if (!battleState) battleState = Object.assign(createBattle(1),kit);
   let c = battleState,
     dt = Math.min(.05, Math.max(0, (now - (c.last || now)) / 1000));
   c.last = now;

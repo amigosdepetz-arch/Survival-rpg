@@ -2,7 +2,9 @@
 
 ## Exploração
 
-A vila mede 1672×941 e o personagem inicia em (158, 835), na trilha sudoeste. A câmera acompanha os pés e respeita as bordas, com zoom de 1,6×. As trilhas, portas e obstáculos ficam em [collisions.js](../engine/collisions.js). As sobreposições da ponte, poço e telhados ficam em [camera.js](../engine/camera.js). A exclamação no piso da praça em (966, 511) dispara o encontro em um raio de 30 pixels do mapa. A transição dura 850 ms.
+A clareira inicia em (830, 500). A exclamação perto da casa em (1430, 510) dispara o combate em um raio de 48 pixels. A transição dura 850 ms. À esquerda ou no alto da trilha entra-se na vila em (158, 835), sem combate, com zoom de 1,6×. A saída inferior dessa trilha leva à clareira. O inventário acompanha o jogador nos mapas e no combate. Reiniciar repõe o estoque inicial.
+
+As trilhas, portas e obstáculos ficam em [collisions.js](../engine/collisions.js). As sobreposições de ponte, poço, telhados e obstáculos da clareira ficam em [camera.js](../engine/camera.js). O som da fechadura toca uma vez por aproximação.
 
 ## Combate
 

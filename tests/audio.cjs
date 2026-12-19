@@ -43,3 +43,15 @@ play('pistol',.1);
 assert.equal(clips.at(-1).time,.1);
 assert.equal(clips.at(-1).data,clips[0].data);
 console.log('PASS: '+names.length+' synthesized effects, gesture, mute, cache and scheduling');
+
+// Exercise the actual door handler with a held directional input and repeated taps.
+const {soundEvents:cues}=require('./harness.cjs');
+run('enterMap(true,villageStart); x=1004; y=291; dx=1; velX=1; keys.ArrowRight=true');
+for(let i=0;i<100;i++) {
+  run("document.querySelector('#a').onclick(); frame(last+16)");
+}
+assert.deepEqual(cues,['latch']);
+assert(run('x===1004 && y===291 && dx===0 && velX===0 && !keys.ArrowRight'));
+run("x=1090;y=301;frame(last+16);x=1004;y=291;document.querySelector('#a').onclick()");
+assert.deepEqual(cues,['latch','latch']);
+console.log('PASS: 100 repeated door presses, one latch and no stuck movement');

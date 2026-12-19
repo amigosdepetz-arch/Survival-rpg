@@ -1,12 +1,12 @@
 # Survival RPG
 
-RPG de terror em 2D para celular na horizontal. A V0.0.124 traz a vila explorável e o encontro da praça. O primeiro toque ativa o áudio. Use o botão Som ligado para silenciar. Durante a batalha, toque em Itens, escolha o ícone e toque em Usar ou Combinar. Voltar retoma o combate.
+RPG de terror em 2D para celular na horizontal. A V0.0.125 começa na clareira e conecta a vila sem combate. O primeiro toque ativa o áudio. Use o botão Som ligado para silenciar. Na exploração ou no combate, toque em Itens, escolha o ícone e toque em Usar ou Combinar. Voltar retoma o combate.
 
 **Para retomar em outra conversa, comece pelo [guia de continuidade](docs/RETOMADA.md).** Consulte também as [mecânicas](docs/mecanicas.md), o [balanceamento](docs/balanceamento.md) e o [histórico](CHANGELOG.md).
 
 ## Jogar e testar
 
-Com Python 3, execute `python -m http.server 8000` na raiz e abra http://localhost:8000/ no navegador. A aplicação é estática e dispensa instalação de pacotes. Na vila, suba a trilha, cruze a ponte para a direita e procure a exclamação na praça, em frente ao poço. O analógico move o personagem e, em combate, seleciona a região. A dispara, B troca o alvo e o botão abaixo de A troca a arma. Reiniciar volta ao mapa.
+Com Python 3, execute `python -m http.server 8000` na raiz e abra http://localhost:8000/ no navegador. A aplicação é estática e dispensa instalação de pacotes. Na clareira, siga à direita para o combate junto à casa ou à esquerda para a vila. Volte pelo sul da trilha de entrada. O analógico move o personagem e, em combate, seleciona a região. A dispara, B troca o alvo e o botão abaixo de A troca a arma. Reiniciar volta ao mapa.
 
 Para verificar uma alteração, execute na raiz com Node.js 22 ou superior (testado no 24).
 

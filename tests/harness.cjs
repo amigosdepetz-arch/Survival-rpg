@@ -12,6 +12,7 @@ const sizes = {
   'villager_death_v114.webp': [960, 152],
   'villager_fall_v113.webp': [1440, 152],
   'cenario.webp': [1672, 941],
+  'clareira.webp':[1672,941],
   'leon_ready_v041.webp': [768, 144],
   'leon_south_v041.webp': [384, 144],
   'leon_north_v042.webp': [384, 144],
@@ -100,11 +101,18 @@ ctx.window = ctx;
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const scripts = Array.from(html.matchAll(/<script defer src="([^"?]+)/g), m => m[1]);
 assert(scripts.length > 0);
-for (const file of scripts) vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), ctx, {
-  filename: file
-});
+const soundEvents = [];
+ctx.recordSound = name => soundEvents.push(name);
+for (const file of scripts) {
+  vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), ctx, { filename:file });
+  if (file === 'engine/audio.js') {
+    // Wrap calls in the simulated browser without requiring a real sound card.
+    vm.runInContext('const emitSound=sound; sound=(...args)=>{recordSound(args[0]);emitSound(...args)}',ctx);
+  }
+}
 const run = x => vm.runInContext(x, ctx);
 module.exports = {
+  soundEvents,
   run,
   math,
   elements,
