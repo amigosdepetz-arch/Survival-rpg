@@ -33,7 +33,7 @@ const names=[...new Set([...audioSource.matchAll(/^    (\w+):\[/gm)].map(m=>m[1]
 assert(names.length>=16);
 for (const name of names) play(name);
 assert.equal(clips.length,names.length);
-assert(clips[1].data.length>clips[0].data.length);
+assert(clips[names.indexOf('shotgun')].data.length>clips[names.indexOf('pistol')].data.length);
 elements['#sound'].onclick();
 play('pistol');
 assert.equal(clips.length,names.length);
@@ -41,7 +41,7 @@ assert.equal(storage.get('survival.muted'),'1');
 elements['#sound'].onclick();
 play('pistol',.1);
 assert.equal(clips.at(-1).time,.1);
-assert.equal(clips.at(-1).data,clips[0].data);
+assert.equal(clips.at(-1).data,clips[names.indexOf('pistol')].data);
 console.log('PASS: '+names.length+' synthesized effects, gesture, mute, cache and scheduling');
 
 // Exercise the actual door handler with a held directional input and repeated taps.

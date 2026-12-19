@@ -1,5 +1,6 @@
 const gamePanel = document.querySelector("#game");
 function move(e) {
+  if (page) return;
   if (kit.bagOpen || battleState?.bagOpen) return;
   let r = j.getBoundingClientRect(),
     u = e.clientX - r.left - r.width / 2,
@@ -66,6 +67,7 @@ function resetEncounter() {
   k.style.transform = 'none';
 }
 document.querySelector('#reset').onclick = () => {
+  if(chapter)return pauseChapter();
   resetEncounter();
   enterMap(false,clearingStart);
 };
@@ -77,6 +79,7 @@ let doorLatch = null;
 const clearingDoors = [[1415,404]];
 actionButton.onclick = () => {
   if (encounterAt !== null || kit.bagOpen) return;
+  if(chapter)return chapterAction();
   const door=(inVillage?villageDoors:clearingDoors).find(([a,b])=>Math.hypot(x-a,y-b)<(inVillage?42:65));
   if (!door) { notice='Nada para interagir aqui.'; return; }
   // One locked-door cue per approach, even with a held stick or repeating clicks.
@@ -86,6 +89,7 @@ actionButton.onclick = () => {
   doorLatch=door;
 };
 targetButton.onclick = () => {
+  if (encounterAt === null && chapter) return journal();
   if (encounterAt === null) notice = '';
 };
 actionButton.onpointerdown = e => {

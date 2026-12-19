@@ -58,12 +58,13 @@ function harmonized(img) {
 
 function drawWorld(travel, moving) {
   const w = 800/worldZoom, h = 450/worldZoom;
-  const cx = Math.max(0,Math.min(1672-w,x-w/2));
-  const cy = Math.max(0,Math.min(941-h,y-h/2));
+  const fixed=chapter && chapterMaps[chapter.map].floor;
+  const cx = fixed?0:Math.max(0,Math.min(1672-w,x-w/2));
+  const cy = fixed?0:Math.max(0,Math.min(941-h,y-h/2));
   const ready = bg.complete && bg.naturalWidth;
   if (ready) g.drawImage(bg,cx,cy,w,h,0,0,800,450);
   const px = (x-cx)*worldZoom, py = (y-cy)*worldZoom;
-  if (!inVillage) {
+  if (!inVillage && !chapter) {
     g.save();
     g.translate((encounter.x-cx)*worldZoom,(encounter.y-cy)*worldZoom);
     g.fillStyle = '#0008';
@@ -87,7 +88,7 @@ function drawWorld(travel, moving) {
     g.fillText('!', 0, -26);
     g.restore();
   }
-  drawExit(cx,cy);
+  if (!chapter) drawExit(cx,cy);
   g.fillStyle = '#0006';
   g.beginPath();
   g.ellipse(px, py, 20, 7, 0, 0, 7);
@@ -166,7 +167,7 @@ function drawWorld(travel, moving) {
     }
     g.restore();
   }
-  if (!inVillage) drawClearingFront(cx,cy);
+  if (!inVillage && (!chapter || chapter.map==='clearing')) drawClearingFront(cx,cy);
   if (debug) {
     g.save();
     g.scale(worldZoom,worldZoom);
@@ -191,6 +192,7 @@ function drawWorld(travel, moving) {
     g.fillText(Math.round(x) + ',' + Math.round(y), px + 9, py + 14);
     g.restore();
   }
+  return {cx,cy};
 }
 
 function drawClearingFront(cx,cy) {

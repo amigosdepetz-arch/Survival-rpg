@@ -47,7 +47,7 @@ function movementPreview(now) {
       moving = elapsed > 0 && z.d > 0;
     drawEnemy(z, a, q, moving);
   }
-  msg.textContent = 'V0.0.126 • Teste de caminhada: três inimigos';
+  msg.textContent = 'V0.0.127 • Teste de caminhada: três inimigos';
 }
 
 const tacticalSpeed = 0.1;
@@ -78,7 +78,7 @@ function tickBattle(now) {
     g.fillRect(0, 0, 800, 450);
     return;
   }
-  if (!battleState) battleState = Object.assign(createBattle(1),kit);
+  if (!battleState) battleState = Object.assign(storyFight?storyBattle():createBattle(1),copyKit(kit));
   let c = battleState,
     dt = Math.min(.05, Math.max(0, (now - (c.last || now)) / 1000));
   c.last = now;

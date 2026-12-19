@@ -265,3 +265,9 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 - Removidas áreas de caminhada duplicadas. Corrigidos os limites de telhados, cercas, postes, caixas, escadas e celeiro. Mantida a colisão da clareira.
 - As duas chaminés da casa após a ponte ficam à frente do personagem. As sobreposições das casas são opacas.
 - Teste de conectividade das entradas, travessia nos dois sentidos e limites de passagem.
+
+## V0.0.127 — O Último Sino
+
+- Primeira campanha com dez ambientes exploráveis, dez registros, quatro confrontos e desfecho. Oito novos fundos de exploração, três arenas, tela inicial e seis poses do Vigia.
+- Diário, rota pelo piso, botica, inventário persistente, sinos e freio do moinho. Som ambiente e motivos musicais originais.
+- Salvamento local, retomada após derrota e retorno à exploração após a vitória. Roteiro e validações em docs/capitulo1.md.

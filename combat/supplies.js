@@ -10,7 +10,7 @@ const supplies = [
   ['Munição de pistola', 'Adiciona 6 balas à pistola.'],
   ['Cartuchos da 12', 'Adiciona 1 cartucho à calibre 12.'],
   ['Mira de precisão', 'Garante o próximo acerto de pistola.'],
-  ['Moedas antigas', 'Reserva para trocas futuras.']
+  ['Moedas antigas', 'Use na botica para comprar balas, ervas ou miras.']
 ];
 
 function newKit() {
@@ -21,7 +21,8 @@ let kit = newKit();
 
 function collectDrop(s, z) {
   const table = [[0,5],[4,6,7],[1,3,2]];
-  const slot = table[s.wave-1][z.id];
+  if(z.boss)return;
+  const slot = s.arena ? [4,0,5][z.id] : table[s.wave-1][z.id];
   s.stock[slot]++;
   sound('pickup',.31);
   s.drop = { slot, time: 1.65 };

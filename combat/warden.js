@@ -1,0 +1,45 @@
+const chapterGroups={
+  farm:['fork','unarmed','fork'],
+  graves:['axe','fork','axe'],
+  warden:['axe']
+};
+function storyBattle() {
+  const ids=chapterGroups[storyFight];
+  const s=createBattle(1);
+  if(!ids) return s;
+  s.arena=storyFight;
+  s.enemies=ids.map((kind,id)=>{
+    const lane=ids.length===1?0:id-1, boss=storyFight==='warden';
+    const hp=boss?380:enemyClasses[kind].hp;
+    return {...s.enemies[0],boss,id,kind,lane,phaseOffset:id*2,hp,maxHp:hp};
+  });
+  s.threat=s.enemies.reduce((n,z)=>n+(z.boss?9:enemyClasses[z.kind].threat),0);
+  s.log=storyFight==='warden'?'Vigia do Sino • 380 PV':'A disparar   •   B trocar alvo';
+  return s;
+}
+function wardenPose(z) {
+  if(z.death) return 5;
+  if(z.attack && !z.attack.cancelled) return z.attack.hit?4:3;
+  if(z.stun>0)return 1;
+  if(z.charge>.52)return 3;
+  return z.d<=1?1:[0,1,2,1][Math.floor((4-z.d)*13)%4];
+}
+function drawWarden(z,a) {
+  const img=chapterArt.warden, frame=wardenPose(z),size=150*a.s;
+  if(img.naturalWidth)g.drawImage(img,(frame%3)*256,Math.floor(frame/3)*256,256,256,a.x-size/2,a.y-5*a.s,size,size);
+}
+function strikeWarden(s,z) {
+  const shotgun=s.weapon==='shotgun';
+  const hit=shotgun || Math.random()*100<hitChance(z);
+  if(shotgun){s.shotgunAmmo--;s.shotgunFlash=.18;s.shotgunDir=1;}
+  else {s.ammo--;s.precise=false;}
+  sound(s.weapon);s.flash=.12;s.charge=0;
+  if(!hit){s.log='Errou!';return;}
+  const damage=shotgun?64:[85,22,22,30,18,18,14,14][selectedRegion];
+  z.hp=Math.max(0,z.hp-damage);z.hit=.15;
+  const interrupt=shotgun || [1,2].includes(selectedRegion);
+  if(interrupt){interruptAttack(z);z.stun=.55;}
+  if(!shotgun && selectedRegion>=4) z.slow=.68;
+  sound('impact',.08);s.log='Vigia   •   '+z.hp+' PV'+(interrupt?'   •   Golpe interrompido':'');
+  if(!z.hp)finishKill(s,z);
+}

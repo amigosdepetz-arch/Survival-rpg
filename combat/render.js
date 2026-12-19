@@ -17,21 +17,23 @@ function drawBar(x, y, w, p, color) {
 }
 
 function renderBattle(c, now, approach = null) {
-  if (battleBg.complete && battleBg.naturalWidth) g.drawImage(battleBg, 0, 0, 800, 450);else {
+  const scene=c.arena?chapterArt[({farm:'field',graves:'tombs',warden:'forge'})[c.arena]]:battleBg;
+  if (scene.complete && scene.naturalWidth) g.drawImage(scene, 0, 0, 800, 450);else {
     g.fillStyle = '#282a23';
     g.fillRect(0, 0, 800, 450);
   }
-  if (c.wave) drawGate(c.gate?.frame || 0);
+  if (c.wave && !c.arena) drawGate(c.gate?.frame || 0);
   for (let z of [...c.enemies].sort((a, b) => visibleDistance(b) - visibleDistance(a))) {
     if (approach && z.id === approach.id) continue;
     if (z.hp <= 0) {
+      if(z.boss){drawWarden(z,enemyGeometry(z));continue;}
       if (z.death && (!c.gate || c.gate.time < deathDuration)) drawDeath(z, enemyGeometry(z));
       continue;
     }
     let a = enemyGeometry(z);
     g.save();
     if ('filter' in g && z.hit > 0) g.filter = 'brightness(1.5)';
-    drawEnemy(z, a, (z.startDistance - z.d) / 4, z.d > enemyClasses[z.kind].attackReach && z.stun <= 0 && !c.end);
+    if(z.boss)drawWarden(z,a);else drawEnemy(z, a, (z.startDistance - z.d) / 4, z.d > enemyClasses[z.kind].attackReach && z.stun <= 0 && !c.end);
     g.restore();
     if (approach) continue;
     drawBar(a.x - 32, a.y - 13, 64, z.hp / z.maxHp, '#a74d42');
@@ -39,7 +41,7 @@ function renderBattle(c, now, approach = null) {
     g.fillStyle = '#fff';
     g.font = '12px sans-serif';
     g.textAlign = 'center';
-    g.fillText(z.id + 1 + ' ' + enemyClasses[z.kind].label + ' | D ' + visibleDistance(z).toFixed(1), a.x, a.y - 17);
+    g.fillText(z.boss?('Vigia • '+z.hp+' PV'):z.id + 1 + ' ' + enemyClasses[z.kind].label + ' | D ' + visibleDistance(z).toFixed(1), a.x, a.y - 17);
   }
   if (approach) drawGrabAttacker(c.enemies[approach.id], approach.time + grabTiming.intro);
   const z = c.enemies[c.target];
@@ -96,7 +98,7 @@ function renderBattle(c, now, approach = null) {
   g.fillStyle = '#10130ddd';
   g.fillRect(225, 405, 350, 35);
   g.fillStyle = '#fff';
-  let status = c.log;
+  let status = z.boss && wardenPose(z)===3?'Martelo erguido • Mire no braço!':c.log;
   if (z.fall && z.hp > 0) {
     const frame = fallFrame(z.fall);
     const left = fallTiming.descent + fallTiming.down - z.fall.t;
@@ -111,7 +113,7 @@ function renderBattle(c, now, approach = null) {
       g.font = 'bold 18px sans-serif';
       g.fillText(c.end, 400, 28);
       g.font = '14px sans-serif';
-      g.fillText('Toque em Reiniciar', 400, 47);
+      g.fillText(storyFight?'Aguarde…':'Toque em Reiniciar', 400, 47);
     }
   } else if (c.end) {
     g.fillStyle = '#000b';
@@ -120,7 +122,8 @@ function renderBattle(c, now, approach = null) {
     g.font = 'bold 34px serif';
     g.fillText(c.end, 400, 210);
     g.font = '16px sans-serif';
-    g.fillText('Toque em Reiniciar', 400, 240);
+    g.fillText(storyFight?'Aguarde…':'Toque em Reiniciar', 400, 240);
   }
-  msg.textContent = c.wave ? "V0.0.126 • Leva "+c.wave+"/3 • A tiro • B alvo" : "V0.0.126 • A disparar • B trocar alvo";
+  if(c.arena) {msg.textContent=fightNotes[c.arena][0];return;}
+  msg.textContent = c.wave ? "V0.0.127 • Leva "+c.wave+"/3 • A tiro • B alvo" : "V0.0.127 • A disparar • B trocar alvo";
 }

@@ -2,7 +2,7 @@
 
 ## Exploração
 
-A clareira inicia em (830, 500). A exclamação perto da casa em (1430, 510) dispara o combate em um raio de 48 pixels. A transição dura 850 ms. À esquerda ou no alto da trilha entra-se na vila em (158, 835), sem combate, com zoom de 1,6×. A saída inferior dessa trilha leva à clareira. O inventário acompanha o jogador nos mapas e no combate. Reiniciar repõe o estoque inicial.
+O capítulo começa na estrada. A clareira inicia em (830, 500). A exclamação perto da casa em (1430, 510) dispara o combate em um raio de 48 pixels. A transição dura 850 ms. À esquerda ou no alto da trilha entra-se na vila em (158, 835), sem combate, com zoom de 1,6×. A saída inferior dessa trilha leva à clareira. O inventário acompanha o jogador nos mapas e no combate. Reiniciar repõe o estoque inicial.
 
 As trilhas, portas e obstáculos ficam em [collisions.js](../engine/collisions.js). As sobreposições de ponte, poço, telhados e obstáculos da clareira ficam em [camera.js](../engine/camera.js). O som da fechadura toca uma vez por aproximação.
 
@@ -80,6 +80,6 @@ O garfo, o machado e a falha no agarrão acionam uma reação de 0,90 s. Os quad
 
 A partida começa com desarmado e machado. Entram depois dois desarmados com um garfo central. O trio original encerra o encontro. Cada leva começa na distância 4, com a barra do jogador cheia. As portas abrem e fecham em cinco quadros entre as levas. Só a última concede vitória. A formação isolada de createBattle() permanece para os testes de regressão. O mapa chama createBattle(1).
 
-Itens pausa o combate fora de agarrões e transições. Selecione um ícone, use o botão inferior e toque em Voltar. Cada item começa com uma unidade para teste. Os drops são automáticos e fixos por posição em combat/supplies.js. Vida, arma, munições, efeitos e estoque passam para a leva seguinte. Reiniciar volta ao mapa e limpa o encontro.
+Itens pausa o combate fora de agarrões e transições. Selecione um ícone, use o botão inferior e toque em Voltar. O laboratório começa com uma unidade por item. O capítulo usa o kit de launchChapter. Os drops são automáticos e fixos por posição em combat/supplies.js. Vida, arma, munições, efeitos e estoque passam para a leva seguinte. Reiniciar volta ao mapa e limpa o encontro.
 
-A verde cura 25 PV, a vermelha combina com uma verde para curar 60 e o spray completa os PV. A cura respeita o teto de 100. O estimulante reduz de 2 para 1 segundo as próximas três recuperações, incluindo a que estiver em andamento. A mira garante um disparo de pistola, mesmo na testa. A calibre 12 preserva a mira. As caixas dão seis balas ou um cartucho. As moedas ficam guardadas, sem loja nesta versão.
+A verde cura 25 PV, a vermelha combina com uma verde para curar 60 e o spray completa os PV. A cura respeita o teto de 100. O estimulante reduz de 2 para 1 segundo as próximas três recuperações, incluindo a que estiver em andamento. A mira garante um disparo de pistola, mesmo na testa. A calibre 12 preserva a mira. As caixas dão seis balas ou um cartucho. Na campanha, as moedas compram recursos na botica.

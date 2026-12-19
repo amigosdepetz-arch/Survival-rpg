@@ -61,6 +61,7 @@ function fireWeapon() {
   }
   let z = c.enemies[c.target];
   if (z.hp <= 0) return;
+  if(z.boss)return strikeWarden(c,z);
   if (c.weapon === 'shotgun') {
     fireShotgun(c, z);
     return;
@@ -112,7 +113,7 @@ function finishKill(c, z) {
   if (c.wave) collectDrop(c, z);
   cycleTarget();
   if (c.enemies.every(o => o.hp <= 0)) {
-    if (c.wave && c.wave < waves.length) c.gate = { time: 0 };
+    if (!c.arena && c.wave && c.wave < waves.length) c.gate = { time: 0 };
     else c.end = 'VITÓRIA';
   }
 }

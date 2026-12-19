@@ -25,7 +25,7 @@ A V0.0.116 testa a barra vertical com três zonas, quatro ilustrações e pausa 
 
 ## Portão, recompensas e três levas
 
-A V0.0.121 implementa as três levas, o portão, o inventário e a coleta automática. Validar a dificuldade com o kit inicial, a entrada escalonada e a utilidade dos itens. Pendentes música, negociação e persistência após o encontro.
+A V0.0.121 implementa as três levas, o portão, o inventário e a coleta automática. Validar a dificuldade com o kit inicial, a entrada escalonada e a utilidade dos itens. Música, negociação e persistência local implementadas na V0.0.127.
 
 ## Ordem de trabalho sugerida
 

@@ -2,8 +2,21 @@ let stepDistance=0;
 function frame(now) {
   let dt = Math.min(32, now - last || 16) / 16;
   last = now;
+  if(page) {
+    drawPage(now);
+    requestAnimationFrame(frame);
+    return;
+  }
+  if(chapter) {
+    chapter.seconds+=dt*.016;
+    scoreTick(now);
+  }
   if (encounterAt !== null) {
     tickBattle(now);
+    if(storyFight && battleState?.end && !battleState.grab) {
+      battleState.finishedAt??=now;
+      if(now-battleState.finishedAt>1650)finishFight();
+    }
     requestAnimationFrame(frame);
     return;
   }
@@ -47,6 +60,15 @@ function frame(now) {
   }
   actorPhase = (actorPhase + (travel + Math.abs(turn) * 12) / 60) % 1;
   actorBlend += ((moving || Math.abs(turn) > .005 ? 1 : 0) - actorBlend) * Math.min(1, .22 * dt);
+  if(chapter) {
+    if(chapter.map==='clearing' && (y<302 || (x<650 && y<520))) travelTo('village');
+    else if(inVillage && y>892 && x<330) travelTo('clearing',746,366,Math.PI/3);
+    const {cx,cy}=drawWorld(travel,moving);
+    drawRoute(cx,cy,now);
+    storyTick(now);
+    requestAnimationFrame(frame);
+    return;
+  }
   if (!inVillage && (y<302 || (x<650 && y<520))) {
     enterMap(true,villageStart);
   } else if (inVillage && y>892 && x<330) {
@@ -60,7 +82,7 @@ function frame(now) {
     keys = {};
     k.style.transform = 'none';
   }
-  msg.textContent = notice || (inVillage ? 'V0.0.126 • Vila' : 'V0.0.126 • Clareira');
+  msg.textContent = notice || (inVillage ? 'V0.0.127 • Vila' : 'V0.0.127 • Clareira');
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

@@ -1,0 +1,209 @@
+// Campaign state is separate from the isolated combat lab.
+const saveKey='cedro.chapter1.v1';
+let chapter=null, page=null, backup=null, storyFight='', fadeAt=0, lastScore=0;
+const fieldKeys=['ammo','shotgunAmmo','weapon','precise','boost','hp','stock','slot'];
+function copyKit(source) {
+  const result=newKit();
+  for(const key of fieldKeys) result[key]=Array.isArray(source[key])?[...source[key]]:source[key];
+  return result;
+}
+function readSave() {
+  try {
+    const d=JSON.parse(localStorage.getItem(saveKey));
+    if(d?.story?.flags && chapterMaps[d.story.map] && d.kit?.stock?.length===8 &&
+      [d.x,d.y,d.heading,d.kit.hp,d.kit.ammo].every(Number.isFinite)) return d;
+  } catch {}
+  return null;
+}
+let persistent=true;
+function saveChapter() {
+  if(!chapter || encounterAt!==null || !chapter.map || page?.titleScreen) return;
+  const data=JSON.stringify({story:chapter,x,y,heading,kit:copyKit(kit)});
+  backup=JSON.parse(data);
+  try { localStorage.setItem(saveKey,data); persistent=true; } catch { persistent=false; }
+}
+function travelTo(map,px,py,dir) {
+  const def=chapterMaps[map];
+  chapter.map=map;
+  guidance=null;
+  enterMap(map==='village',{x:px??def.spawn[0],y:py??def.spawn[1],heading:dir??-Math.PI/2});
+  if(def.floor) bg=chapterArt[map];
+  fadeAt=performance.now();
+  lastScore=0;
+  saveChapter();
+}
+function launchChapter(data) {
+  resetEncounter();
+  storyFight='';
+  chapter=data?JSON.parse(JSON.stringify(data.story)):{flags:{},seconds:0,kills:0};
+  kit=data?copyKit(data.kit):newKit();
+  if(!data) {kit.stock=[1,0,0,0,1,0,1,0];kit.shotgunAmmo=2;}
+  gamePanel.dataset.campaign='1';
+  document.querySelector('#reset').textContent='Menu';
+  closePage();
+  travelTo(data?.story.map||'road',data?.x,data?.y,data?.heading);
+  if(!data) showNote('A voz no rádio','A estrada acaba aqui. Faz trinta anos que ninguém vive no Cedro. Mesmo assim, esta noite, alguém pediu socorro.\n\nUse o analógico para andar. A examina o que estiver perto. B abre o diário e mostra o caminho.');
+  else if(chapter.flags.finished) ending();
+}
+function mark(id) {
+  chapter.flags[id]=true;
+  saveChapter();
+}
+function nextTask() {
+  const f=chapter.flags;
+  return [
+    ['radio','road','radio','Examine a caminhonete'],
+    ['guard','clearing','toCabin','Enfrente os guardas da casa'],
+    ['letter','cabin','letter','Leia a carta na casa do guarda'],
+    ['farm','farm','rope','Investigue a fazenda a leste'],
+    ['rope','farm','rope','Pegue a corda no galpão'],
+    ['well','village','well','Use a corda no poço da praça'],
+    ['bells','chapel','bells','Toque os sinos da capela'],
+    ['graves','graves','angel','Atravesse o cemitério ao norte'],
+    ['angel','graves','angel','Examine o anjo de pedra'],
+    ['ledger','mill','ledger','Leia o livro no moinho'],
+    ['warden','mill','lever','Enfrente o Vigia do Sino'],
+    ['finished','mill','lever','Acione o freio da roda']
+  ].find(([flag])=>!f[flag])||['done','mill','lever','O vale está em silêncio'];
+}
+// Pick the first exit along the shortest room route.
+function goalPoint() {
+  const [,target,action]=nextTask();
+  const start=chapter.map, queue=[[start,null]], seen=new Set([start]);
+  for (const [room,first] of queue) {
+    if(room===target) return first||chapterMaps[room].points.find(p=>p[2]===action);
+    for(const p of chapterMaps[room].points) {
+      const dest=passages[p[2]]?.[0];
+      if(dest&&!seen.has(dest)){seen.add(dest);queue.push([dest,first||p]);}
+    }
+  }
+}
+function nearestPoint() {
+  let nearest=null, best=Infinity;
+  for(const p of chapterMaps[chapter.map].points) {
+    const d=Math.hypot(x-p[0],y-p[1]);
+    if(d<=(p[4]||66)&&d<best){nearest=p;best=d;}
+  }
+  return nearest;
+}
+function chapterAction() {
+  const p=nearestPoint(), f=chapter.flags;
+  if(!p){journal();return;}
+  const id=p[2];
+  releaseMovement();
+  if(id==='toClearing'&&!f.radio) return showNote('Uma voz distante','O rádio da caminhonete ainda está ligado. Vá até ele e aperte A.');
+  if(id==='toCabin'&&!f.guard) return fightIntro('guard');
+  if(id==='toFarm'&&!f.letter) return showNote('Portão fechado','O guarda levou a chave para casa. Volte pela ponte à clareira e examine a mesa.');
+  if(id==='toGraves'&&!f.bells) return showNote('O portão dos mortos','Uma fechadura em forma de sino. A chave fica na capela.');
+  if(id==='toBank'&&!f.angel) return showNote('Falta a manivela','Há uma marca de ferro na fechadura. Procure junto ao anjo do lado esquerdo.');
+  if(passages[id]) {
+    sound('open',0,.5);
+    travelTo(...passages[id]);
+    return;
+  }
+  if(writings[id]) {
+    let reward='';
+    if(!f[id]) {
+      if(id==='letter') reward='Chave do portão leste adquirida.';
+      if(id==='painter'){kit.stock[6]++;reward='Mira de precisão +1';}
+      if(id==='baker'){kit.stock[7]+=2;reward='Moedas +2';}
+      if(id==='recipe'){kit.stock[1]++;reward='Erva vermelha +1';}
+      if(id==='farmNote'){kit.stock[3]++;reward='Estimulante +1';}
+      if(id==='graveNote'){kit.stock[5]++;reward='Cartucho +1';}
+      mark(id);sound('pickup');
+    }
+    return showNote(...writings[id],reward);
+  }
+  if(id==='trade') return trade();
+  if(id==='south') return showNote('Ponte destruída','O rio levou a estrada do sul. Entre as pedras ainda se ouve uma roda girar.');
+  if(id==='bells') {
+    if(!f.well) return showNote('Um sino mudo','Falta o badalo de bronze. A carta do guarda menciona o poço da praça.');
+    if(f.bells) return showNote('O altar vazio','A chave já está com você. Siga pela trilha ao norte da praça.');
+    return bellPuzzle([]);
+  }
+  if(id==='lever') {
+    if(!f.ledger) return showNote('Engrenagens','O freio tem uma trava. Consulte o livro à direita da roda.');
+    if(!f.warden) return fightIntro('warden');
+    return brakePuzzle();
+  }
+  if(id==='well'&&!f.rope) return showNote('Um brilho na água','Há metal no fundo do poço. Preciso de uma corda longa. Talvez na fazenda.');
+  if(id==='rope'&&!f.farm) return fightIntro('farm');
+  if(id==='angel'&&!f.graves) return fightIntro('graves');
+  if(f[id]) return showNote(p[3],'Você já recolheu tudo aqui.');
+  const finds={
+    roadsup:['Na maleta do fiscal, há balas embrulhadas em jornal.',4,1],
+    stump:['A lâmina está enferrujada. Há moedas sob o cabo.',7,2],
+    chest:['Na tampa do baú, uma marca de sino.',5,1],
+    barn:['Uma mochila está escondida sob a palha.',0,1],
+    farmsup:['Uma caixa de munição escapou da chuva.',4,2],
+    millbag:['Um estojo de primeiros socorros e um recado. “Guarde para o Vigia.”',2,1],
+    rope:['A corda ainda está firme. Agora posso alcançar o fundo do poço da vila.'],
+    well:['O balde traz uma peça pesada de bronze. Há uma inscrição no metal.\n\n“Começo e termino no meio. Desço ao fundo, subo ao céu.”'],
+    angel:['Uma manivela de ferro repousa aos pés da estátua. Ela cabe na fechadura do portão ao norte.']
+  };
+  const [body,slot,qty]=finds[id];
+  if(qty) kit.stock[slot]+=qty;
+  mark(id); sound('pickup');
+  showNote(p[3],body,qty?supplies[slot][0]+' +'+qty:({rope:'Corda adquirida',well:'Badalo de bronze adquirido',angel:'Manivela adquirida'})[id]);
+}
+const fightNotes={
+  guard:['O cerco','Três grupos vigiam a casa. A dispara, B troca o alvo e o analógico muda a região. Quando a barra enche, o tempo desacelera.\n\nA calibre 12 interrompe ataques. Se alguém agarrar você, aperte A na faixa verde.'],
+  farm:['A emboscada','O portão do galpão range. Dois garfos bloqueiam os lados e um homem avança pelo meio. Derrube um deles com um tiro no pé para ganhar tempo.'],
+  graves:['Os coveiros','Dois machados guardam o caminho. Atrás deles, a voz da mulher chama pelo rádio.\n\nUse a mira de precisão para garantir um tiro na testa.'],
+  warden:['O Vigia do Sino','A armadura resiste à calibre 12. Quando o martelo subir, atire em um braço ou use a 12 para interromper o golpe. A fenda do elmo é o ponto fraco.\n\nAbaixo da metade da vida ele ataca mais rápido.']
+};
+function fightIntro(id) {
+  if(chapter.flags[id]||storyFight) return;
+  openPage({title:fightNotes[id][0],body:fightNotes[id][1],tag:'CONFRONTO',actions:[
+    ['Preparar itens',()=>{closePage();bagButton.onclick();}],
+    ['Enfrentar',()=>beginFight(id)]
+  ]});
+}
+function beginFight(id) {
+  closePage(); releaseMovement();
+  // Guarantee a viable retry after spending everything in an earlier battle.
+  const reserve={guard:26,farm:14,graves:15,warden:20}[id];
+  if(kit.ammo+kit.stock[4]*6<reserve) kit.ammo=reserve-kit.stock[4]*6;
+  saveChapter();
+  storyFight=id;
+  bagButton.hidden=true;
+  encounterAt=performance.now();
+  sound('grab',0,.45);
+}
+function finishFight() {
+  const id=storyFight, s=battleState;
+  if(s.end==='DERROTA') {
+    storyFight='';
+    return openPage({tag:'DERROTA',title:'O sino voltou a tocar',body:'Seu progresso está guardado antes do confronto.',actions:[
+      ['Menu inicial',showTitle],['Tentar de novo',()=>{launchChapter(backup);beginFight(id);}]
+    ]});
+  }
+  const held=copyKit(s);
+  resetEncounter();
+  kit=held;storyFight='';
+  chapter.kills+=({guard:8,farm:3,graves:3,warden:1})[id];
+  kit.stock[7]+=2;
+  mark(id);
+  sound('chime');
+  showNote(fightNotes[id][0],{
+    guard:'O último deles cai. A porta da casa está destrancada. Procure a carta na mesa.',
+    farm:'A passagem até o galpão está livre. Recolha a corda e volte ao poço da vila.',
+    graves:'O caminho está livre. Examine o anjo à esquerda antes de abrir o portão.',
+    warden:'O martelo cai. A roda continua girando. Falta acionar o freio na hora certa.'
+  }[id],'Vitória   •   Moedas +2');
+}
+function storyTick(now) {
+  if(!chapter) return;
+  const f=chapter.flags;
+  if(chapter.map==='clearing' && !f.guard && Math.hypot(x-encounter.x,y-encounter.y)<encounter.r) {
+    // Leave the interaction zone before displaying a prompt, to allow preparation.
+    x=1365;y=478;fightIntro('guard');
+  } else if(chapter.map==='farm'&&!f.farm&&y<289) {
+    y=302;x=345;fightIntro('farm');
+  } else if(chapter.map==='graves'&&!f.graves&&y<330) {
+    y=348;x=405;fightIntro('graves');
+  }
+  if(now-fadeAt<380){
+    g.fillStyle='rgba(5,8,10,'+Math.max(0,1-(now-fadeAt)/380)+')';g.fillRect(0,0,800,450);
+  }
+}

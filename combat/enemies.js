@@ -114,7 +114,7 @@ function updateEnemy(c, z, dt) {
     }
   }
   if (z.d <= p.attackReach) {
-    z.charge = Math.min(1, z.charge + atbDt / p.attackSeconds);
+    z.charge = Math.min(1, z.charge + atbDt / (z.boss ? (z.hp<=z.maxHp/2?1.25:2.3) : p.attackSeconds));
     if (z.charge >= 1) {
       if (p.swingSeconds) sound('swing');
       if (p.swingSeconds) z.attack = {

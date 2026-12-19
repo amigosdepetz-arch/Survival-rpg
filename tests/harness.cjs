@@ -2,6 +2,8 @@ const vm = require('node:vm'),
   fs = require('node:fs'),
   assert = require('node:assert/strict');
 const sizes = {
+  ...Object.fromEntries("road cabin shop farm chapel graves bank mill title field tombs forge".split(" ").map(id=>[id+".webp",[800,450]])),
+  "warden.webp":[768,512],
   "portao.webp":[416,770], "painel.webp":[1600,900], "itens.webp":[512,256],
   "villager_grab_v120.webp":[864,288],
   "leon_dano.webp": [832,374],
@@ -36,6 +38,7 @@ let calls = [],
 
 function mockCtx(canvas) {
   return new Proxy({
+    measureText(s){return {width:s.length*9};},
     createRadialGradient() { return {addColorStop(){}}; },
     drawImage(img, ...args) {
       if (canvas) canvas.source = img.src;else calls.push([img.src || img.source, ...args]);

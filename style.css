@@ -147,3 +147,10 @@ button {
   border-radius:6px
 }
 #game[data-scene] #sound {display:none}
+#game[data-scene="story"] button {display:none}
+#game[data-campaign] #msg {
+  left:2%;top:2%;padding:4px 8px;max-width:48%;font-size:clamp(10px,1.65vw,15px);
+  background:#0a1011bf;border-left:2px solid #dfb973;color:#f9ebd3;border-radius:2px
+}
+#game[data-campaign] #reset {min-width:9%;min-height:9%;top:3%}
+#game[data-campaign] #bag {right:16%}

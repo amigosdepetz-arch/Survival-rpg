@@ -1,0 +1,18 @@
+const {run,assert,math}=require('./harness.cjs');
+run("launchChapter();closePage();travelTo('mill');beginFight('warden');frame(900);const boss=battleState.enemies[0]");
+math.random=()=>0;
+assert.equal(run('boss.hp'),380);
+run("boss.d=1;boss.charge=.9;selectedRegion=1; fireWeapon()");
+assert.equal(run('boss.charge'),0);
+assert.equal(run('boss.hp'),358);
+run("battleState.charge=1; switchWeapon(); boss.charge=1;fireWeapon()");
+assert.equal(run('boss.hp'),294);
+assert.equal(run('boss.charge'),0);
+run("battleState.charge=1;switchWeapon();selectedRegion=0;fireWeapon()");
+assert.equal(run('boss.hp'),209);
+run('boss.hp=170;boss.stun=0;boss.charge=0;updateEnemy(battleState,boss,1.26)');
+assert(run('!!boss.attack'));
+run('updateEnemy(battleState,boss,.55);updateEnemy(battleState,boss,.1)');
+assert.equal(run('battleState.hp'),65);
+assert.equal(run('wardenPose(boss)'),4);
+console.log('PASS: boss armor, interrupt, weak point, second phase and single hammer strike');

@@ -57,6 +57,11 @@ const attackOffsets = {
 };
 
 function enemyPoints(z) {
+  if(z.boss){
+    const pose=wardenPose(z);
+    const marks=[[0,pose===4?54:pose===3?33:15],[-30,pose===3?30:53],[30,pose===3?32:53],[0,65],[-17,98],[17,98],[-20,132],[20,132]];
+    return bodyPoints.map(([name],i)=>[i?name:'Fenda do elmo',48+marks[i][0],marks[i][1]]);
+  }
   if (fallReady(z)) {
     const points = (armedPoints[z.kind] || fallPoints)[reactionFrame(z)];
     return bodyPoints.map(([name], i) => [name, 48 + (points[i][0] - 80) * (z.fall.mirror ? -1 : 1), points[i][1] - 4]);
