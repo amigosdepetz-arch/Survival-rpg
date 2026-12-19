@@ -1,5 +1,5 @@
 const {run, math, assert, getCalls, resetDraw} = require('./harness.cjs');
-math.random = () => .999999;
+math.random = () => 0;
 const state = () => JSON.parse(run('JSON.stringify(battleState)'));
 for (const [id,kind] of [[1,'fork'],[2,'axe']]) {
   const sheet = 'villager_'+kind+'_reaction_v115.webp';

@@ -43,10 +43,6 @@ document.querySelector('#reset').onclick = () => {
   y = 500;
   notice = '';
 };
-document.querySelector('#testCombat').onclick = () => {
-  resetEncounter();
-  encounterAt = performance.now();
-};
 const weaponButton = document.querySelector('#weaponSwitch');
 weaponButton.onclick = switchWeapon;
 const actionButton = document.querySelector('#a');
@@ -71,14 +67,3 @@ targetButton.onpointerdown = e => {
   }
 };
 
-// Jump straight to the last moment of the unarmed attack for touch testing.
-document.querySelector('#testGrab').onclick = () => {
-  resetEncounter();
-  encounterAt = performance.now() - 850;
-  const c = battleState = createBattle();
-  for (const z of c.enemies) {
-    z.d = enemyClasses[z.kind].attackReach;
-    z.charge = .65;
-  }
-  beginGrab(c, c.enemies.find(z => z.kind === 'unarmed'));
-};

@@ -2,8 +2,8 @@
 
 ## Ponto de partida
 
-- V0.0.119 em main. Reação de dano desacelerada para 0,90 s, com vermelho gradual e sem reinício por golpes seguidos. Aguardando avaliação no celular. O tempo do agarrão continua em 0,65 s. Para conferir no celular, use Testar agarrão e pressione A no vermelho.
-- Para recuperar o combate regular, desative fallLab em data/encounters.js. A formação original e o balanceamento foram preservados. A queda ainda é exclusiva do teste.
+- V0.0.120 em main. Combate pelo marcador do mapa, três inimigos na distância 4 e pistola com precisão variável. Os atalhos de teste foram removidos.
+- A investida do desarmado dura 0,8 s antes da cena. Validar no celular. Mantidas as reações das três classes e o tempo tático.
 - Consulte [mecânicas](mecanicas.md) e [planejamento](planejamento.md).
 
 ## O que preservar
@@ -14,7 +14,7 @@ A exploração em oito direções tem como marco a V0.0.54. Os três aldeões us
 1. A mira da V0.0.109 recebeu aprovação do usuário. O usuário gostou da dificuldade da V0.0.110 e quis mais tempo para decidir. O tempo tático da V0.0.111 foi aprovado. O protagonista ainda encobre parte das pernas do alvo central.
 2. O agarrão pausa o combate. A faixa verde dá cerca de 176 ms por passagem. Ajustar a duração em combat/grab.js conforme o teste de toque.
 3. O machado usa a última revisão do fio da lâmina. A leitura do golpe ainda pode ser refinada. A calibre 12 possui três direções, sem variação vertical de pose. Seu estoque e o acerto garantido são experimentais.
-4. Faltam retorno automático ao mapa, vida e munição persistentes, inventário e áudio. As três classes têm animação de morte no teste.
+4. Faltam retorno automático ao mapa, vida e munição persistentes, inventário e áudio. As três classes têm animação de morte no combate.
 
 ## Propostas sem implementação
 

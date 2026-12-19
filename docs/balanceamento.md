@@ -30,3 +30,5 @@ Primeira fase com até quatro inimigos. Alcances previstos de 3 para machado arr
 Na V0.0.116, o simulador deixa o tempo do agarrão esgotar. Sem ação, a derrota ocorre em 202,1 s na formação regular. Os resultados de disparos imediatos permanecem iguais à V110, exceto testa na ordem 0 → 1 → 2, com 1.182 vitórias e 669 sem dano. O atalho de teste tem posicionamento próprio.
 
 Na V0.0.117, o desfecho mais curto reduz o tempo sem ação para 200,15 s na formação regular. Os totais de vitórias e combates sem dano permanecem iguais aos da V0.0.116.
+
+Na V0.0.120 o encontro jogável usa a formação regular. A investida aumenta a duração sem ação para 202,55 s. Os totais de vitórias e combates sem dano das estratégias simuladas permanecem iguais aos da V0.0.116.

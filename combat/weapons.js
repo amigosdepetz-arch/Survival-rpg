@@ -75,14 +75,11 @@ function fireWeapon() {
   z.hit = .22;
   c.log = fatal ? 'Testa • Acerto fatal' : bodyPoints[selectedRegion][0] + ' - ' + damage + ' PV';
   if (selectedRegion !== 3) {
-    z.stun = selectedRegion >= 4 ? 1.4 : .6;
+    if (selectedRegion < 4) z.stun = .6;
     interruptAttack(z);
   }
-  if (c.fallLab && z.hp > 0 && selectedRegion >= 4) {
-    startFall(z, selectedRegion);
-    return;
-  }
   if (selectedRegion >= 4) {
+    if (z.hp > 0) startFall(z, selectedRegion);
     z.slow = .65;
     const lateral = selectedRegion === 4 || selectedRegion === 6 ? -1 : 1;
     let other = c.enemies.find(o => o.hp > 0 && o.lane === z.lane + lateral && Math.abs(o.d - z.d) < 1);
@@ -98,15 +95,13 @@ function fireWeapon() {
 }
 
 function finishKill(c, z) {
-  if (c.fallLab) {
-    // Enter at the closest pose if a second shot lands during recovery.
-    const first = z.fall ? [0, 1, 3, 4, 5, 4, 3, 2, 1][fallFrame(z.fall)] : 0;
-    z.death = { reach: lunge(z), t: deathStarts[first], mirror: z.fall?.mirror ?? false };
-    z.attack = null;
-    z.fall = null;
-    z.charge = 0;
-    z.stun = 0;
-  }
+  // Enter at the closest pose if a second shot lands during recovery.
+  const first = z.fall ? [0, 1, 3, 4, 5, 4, 3, 2, 1][fallFrame(z.fall)] : 0;
+  z.death = { reach: lunge(z), t: deathStarts[first], mirror: z.fall?.mirror ?? false };
+  z.attack = null;
+  z.fall = null;
+  z.charge = 0;
+  z.stun = 0;
   cycleTarget();
   if (c.enemies.every(o => o.hp <= 0)) c.end = 'VITÓRIA';
 }

@@ -1,7 +1,5 @@
 function createBattle() {
-  const lineup = fallLab ? formation.map(z => ({ ...z, spawnDistance: z.kind === "fork" ? 2.75 : 2 })) : formation;
   return {
-    fallLab,
     hp: 100,
     ammo: weapons.pistol.ammo,
     shotgunAmmo: weapons.shotgun.ammo,
@@ -11,19 +9,19 @@ function createBattle() {
     charge: 1,
     target: 0,
     last: 0,
-    log: fallLab ? "Pistola • Acerte um pé para derrubar" : 'A: disparar | B: trocar alvo',
+    log: 'A: disparar | B: trocar alvo',
     end: '',
     flash: 0,
     hurt: 0,
-    threat: lineup.reduce((sum, z) => sum + enemyClasses[z.kind].threat, 0),
-    enemies: lineup.map((z, id) => {
+    threat: formation.reduce((sum, z) => sum + enemyClasses[z.kind].threat, 0),
+    enemies: formation.map((z, id) => {
       const stats = enemyClasses[z.kind];
       return {
         ...z,
         id,
         hp: stats.hp,
         maxHp: stats.hp,
-        d: z.spawnDistance ?? z.startDistance,
+        d: z.startDistance,
         charge: 0,
         stun: 0,
         slow: 1,
@@ -51,7 +49,7 @@ function movementPreview(now) {
       moving = elapsed > 0 && z.d > 0;
     drawEnemy(z, a, q, moving);
   }
-  msg.textContent = 'V0.0.119 • Teste de caminhada: três inimigos';
+  msg.textContent = 'V0.0.120 • Teste de caminhada: três inimigos';
 }
 
 const tacticalSpeed = 0.1;
@@ -64,7 +62,7 @@ function advanceCombat(c, dt) {
   const enemyDt = normal + (dt - normal) * tacticalSpeed;
   c.charge = remaining <= dt + 1e-9 ? 1 : c.charge + dt / recoverySeconds;
   for (const z of c.enemies) {
-    updateEnemy(c, z, c.fallLab && z.fall ? dt : enemyDt);
+    updateEnemy(c, z, z.fall ? dt : enemyDt);
     if (c.end || c.grab) break;
   }
 }
@@ -86,7 +84,7 @@ function tickBattle(now) {
   c.last = now;
   if (c.grab) {
     advanceGrab(c, dt);
-    if (c.grab) return drawGrab(c.grab);
+    if (c.grab) return drawGrab(c);
     delete gamePanel.dataset.scene;
     updateWeaponButton(c);
     return renderBattle(c, now);
@@ -97,7 +95,7 @@ function tickBattle(now) {
   c.hurt = c.hurt <= dt + 1e-9 ? 0 : c.hurt - dt;
   if (!c.end) {
     advanceCombat(c, dt);
-    if (c.grab) return drawGrab(c.grab);
+    if (c.grab) return drawGrab(c);
     if (!ammo(c) && !c.end && c.charge >= 1) c.log = 'Sem munição para ' + weaponLabel(c) + '!';
   }
   // The victory state locks input immediately. Finish the pose in real time.

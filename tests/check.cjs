@@ -7,7 +7,6 @@ const {
   getCalls,
   getLabels
 } = require('./harness.cjs');
-run('fallLab=false');
 const snapshot = () => JSON.parse(run("JSON.stringify(battleState)"));
 
 function near(a, b) {
@@ -30,7 +29,7 @@ assert.equal(c.ammo, 23);
 assert.equal(c.charge, 0);
 assert.equal(c.enemies[0].hp, 45);
 assert.equal(c.enemies[0].slow, .65);
-assert.equal(c.enemies[0].stun, 1.4);
+assert.equal(c.enemies[0].fall.down, false);
 run("battleState=null; tickBattle(850)");
 let now = 850;
 
@@ -117,7 +116,7 @@ advanceReady(1.8);
 let before = run("visibleDistance(battleState.enemies[1])");
 assert(before < 2);
 assert.equal(snapshot().hp, 100);
-run("selectedRegion=4;fireWeapon()");
+run("selectedRegion=1;fireWeapon()");
 assert(snapshot().enemies[1].attack.cancelled);
 near(run("visibleDistance(battleState.enemies[1])"), before);
 advance(.35);
@@ -191,12 +190,13 @@ assert.equal(run("battleState"), null);
 console.log('PASS: shotgun cancel before hit, empty weapon, reset and hide button');
 run('frame(1000); keys.ArrowRight=true; frame(1016)');
 assert(run('x>830 && valid(x,y)'));
-elements['#testCombat'].onclick();
-run('frame(2000)');
+run("for(let t=1032;t<9000 && encounterAt===null;t+=16)frame(t)");
+assert(run("encounterAt!==null"));
+run("frame(encounterAt+850)");
 assert(run('battleState.enemies.length===3'));
 elements['#reset'].onclick();
 assert(run('x===830 && y===500 && encounterAt===null'));
-console.log('PASS: exploration, test button, encounter and reset');
+console.log('PASS: exploration, map trigger, encounter and reset');
 
 // Check paths against the working tree, independently of the mocked images.
 const fs = require('node:fs');
@@ -266,7 +266,7 @@ run('battleState=createBattle()');
 assert.deepEqual(snapshot().enemies.map(z => [z.hp, z.maxHp]), [[60,60],[80,80],[100,100]]);
 run('battleState.enemies[0].d=0; updateEnemy(battleState,battleState.enemies[0],1.6)');
 assert(snapshot().grab);
-run('pressGrab(battleState);advanceCombat(battleState,3.4);advanceCombat(battleState,.65)');
+run('pressGrab(battleState);advanceCombat(battleState,4.2);advanceCombat(battleState,.65)');
 assert.equal(snapshot().hp, 85);
 for (const [region, damage] of [100,15,15,25,15,15,10,10].entries()) {
   math.random = () => 0;

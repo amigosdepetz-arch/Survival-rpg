@@ -2,6 +2,7 @@ const vm = require('node:vm'),
   fs = require('node:fs'),
   assert = require('node:assert/strict');
 const sizes = {
+  "villager_grab_v120.webp":[864,288],
   "leon_dano.webp": [832,374],
   'hold.webp':[800,450], 'miss.webp':[800,450], 'push.webp':[800,450],
   'kick.webp':[800,450], 'meter.webp':[100,680],
@@ -33,6 +34,7 @@ let calls = [],
 
 function mockCtx(canvas) {
   return new Proxy({
+    createRadialGradient() { return {addColorStop(){}}; },
     drawImage(img, ...args) {
       if (canvas) canvas.source = img.src;else calls.push([img.src || img.source, ...args]);
     },

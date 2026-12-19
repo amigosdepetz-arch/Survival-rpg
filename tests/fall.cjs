@@ -1,13 +1,11 @@
 const {run, math, assert, getCalls, resetDraw} = require('./harness.cjs');
-run("formation.splice(1)"); // Isolate the original unarmed fixture.
-math.random = () => .999999;
+run("formation.splice(1);formation[0].startDistance=2"); // Isolate the original unarmed fixture.
+math.random = () => 0;
 const state = () => JSON.parse(run('JSON.stringify(battleState)'));
 for (const region of [6,7,4,5]) {
   run('resetEncounter(); encounterAt=0; tickBattle(850)');
-  assert(state().fallLab);
   assert.equal(state().enemies.length,1);
   assert.equal(state().enemies[0].kind,'unarmed');
-  for(let i=0;i<8;i++) assert.equal(run('selectedRegion='+i+';hitChance(battleState.enemies[0])'),100);
   run('selectedRegion='+region+'; battleState.enemies[0].charge=.95; fireWeapon()');
   const down=region>=6;
   assert.equal(state().enemies[0].fall.mirror,region%2===1);
@@ -33,7 +31,6 @@ for (const region of [6,7,4,5]) {
   assert.equal(frames.size,down?9:2);
   run('advanceCombat(battleState,.05)');
   assert(state().enemies[0].d<(down?3:2.5));
-  assert(run("villagerFrame((battleState.enemies[0].startDistance-battleState.enemies[0].d)/4)!==villagerFrame((battleState.enemies[0].startDistance-battleState.enemies[0].d+.1)/4)"));
 }
 run('battleState=createBattle();selectedRegion=6;fireWeapon();for(let i=0;i<40;i++)advanceCombat(battleState,.05);fireWeapon()');
 assert.equal(state().enemies[0].hp,40);

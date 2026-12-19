@@ -10,8 +10,24 @@ function step(n) {
   }
 }
 function start() {
-  elements['#testGrab'].onclick();
+  run(`resetEncounter();encounterAt=0;battleState=createBattle();
+    for(const z of battleState.enemies){z.d=enemyClasses[z.kind].attackReach;z.charge=.65}
+    beginGrab(battleState,battleState.enemies[0])`);
   now=950;
+  const frozen=state();
+  const frames=new Set();
+  for(let i=0;i<16;i++) {
+    step(1);
+    assert.equal(elements['#game'].dataset.scene,'approach');
+    const clip=getCalls().find(c=>c[0].endsWith('villager_grab_v120.webp'));
+    frames.add(clip[1]/288);
+    assert(!getCalls().some(c=>c[0].endsWith('meter.webp')));
+    press();
+  }
+  assert.deepEqual([...frames],[0,1,2]);
+  assert.deepEqual(state().enemies,frozen.enemies);
+  assert.equal(state().ammo,frozen.ammo);
+  assert.equal(state().grab.result,'');
   step(1);
   assert.equal(elements['#game'].dataset.scene,'hold');
   assert(getCalls().some(c=>c[0].endsWith('hold.webp')));

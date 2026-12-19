@@ -111,31 +111,8 @@ button {
 }
 
 
-#testCombat {
-  position:absolute;
-  top:12%;
-  left:3%;
-  z-index:5;
-  padding:4px 7px;
-  min-height:26px;
-  background:#20251d55;
-  color:#ffffffb3;
-  border:1px solid #aaaaaa66;
-  border-radius:6px;
-  font-size:11px;
-  font-weight:500
-}
-#testGrab {
-  position:absolute;
-  top:12%;
-  right:3%;
-  background:#20190bc9;
-  border-color:#d4bf8f;
-  border-radius:6px;
-  padding:5px 9px;
-  font-size:12px
-}
-#game[data-scene] :is(#joy,#msg,#testGrab,#testCombat,#weaponSwitch,#b),
+#game[data-scene] :is(#joy,#msg,#weaponSwitch,#b),
+#game[data-scene="approach"] #a,
 #game[data-scene="result"] #a {display:none}
 #game[data-scene="hold"] #a {
   background:#231609e6;

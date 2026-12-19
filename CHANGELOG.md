@@ -226,3 +226,8 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 - Quatro poses em 0,90 s, com mais tempo no impacto e na flexão do tronco. Vermelho gradual com metade da opacidade anterior.
 - Golpes consecutivos durante a reação descontam os PV sem reiniciar os quadros ou o vermelho. Mantidos controles e tempos do agarrão.
+
+## V0.0.120 — Investida e retorno ao combate normal
+
+- Três poses em 0,8 s antes do agarrão, seguidas de 0,4 s antes do movimento da barra. O botão A só resolve o evento durante o movimento.
+- Removidos os atalhos de teste e o acerto garantido da pistola. Encontro pelo mapa na distância 4. Mantidos quedas, mortes, reações de dano, precisão da calibre 12 e tempo tático.

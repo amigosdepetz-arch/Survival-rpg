@@ -1,5 +1,5 @@
 // The track and scoring zones use the same boundaries from the meter artwork.
-const grabTiming = { lead: .4, pass: 1.5, result: .65 };
+const grabTiming = { intro: .8, lead: .4, pass: 1.5, result: .65 };
 const grabTrack = [153, 748, 977, 1197, 1430, 2023];
 const grabArt = {};
 for (const [name, src] of Object.entries({
@@ -12,7 +12,7 @@ for (const [name, src] of Object.entries({
 
 function beginGrab(c, z) {
   z.charge = 0;
-  c.grab = { id: z.id, time: 0, result: '', elapsed: 0 };
+  c.grab = { id: z.id, time: -grabTiming.intro, result: '', elapsed: 0 };
 }
 
 function grabCursor(q) {
@@ -32,6 +32,7 @@ function advanceGrab(c, dt) {
   const q = c.grab;
   if (!q.result) {
     q.time += dt;
+    if (Math.abs(q.time) < 1e-9) q.time = 0;
     if (q.time + 1e-9 >= grabTiming.lead + 2 * grabTiming.pass) q.result = 'miss';
     return;
   }
@@ -55,7 +56,9 @@ function advanceGrab(c, dt) {
   }
 }
 
-function drawGrab(q) {
+function drawGrab(c) {
+  const q = c.grab;
+  if (q.time < 0) return drawGrabApproach(c, q);
   const scene = q.result || 'hold', art = grabArt[scene];
   gamePanel.dataset.scene = q.result ? 'result' : 'hold';
   g.save();
@@ -90,4 +93,46 @@ function drawGrab(q) {
   g.fillStyle = scene === 'miss' ? '#ffada2' : '#ffdf9e';
   g.fillText(labels[scene],400,421);
   g.restore();
+}
+
+const grabStrip = new Image();
+grabStrip.src = 'assets/enemies/villager_grab_v120.webp';
+
+function drawGrabAttacker(z, t) {
+  const a = enemyGeometry(z);
+  const rush = ease((t - .30) / .30);
+  const contact = ease((t - .60) / .20);
+  const x = a.x + (334 - a.x) * rush + 30 * contact;
+  const size = 134 * a.s * (1 + .47 * rush + .37 * contact);
+  const top = a.y + 10 * a.s - 43 * rush - 16 * contact;
+  const frame = t < .30 ? 0 : t < .60 ? 1 : 2;
+  if (reactionReady(grabStrip,864,288)) {
+    g.drawImage(grabStrip, frame * 288, 0, 288, 288, x-size/2, top, size, size);
+  } else {
+    drawVillager({x, y:top-10*a.s, s:size/134},0,false);
+  }
+}
+
+function drawGrabApproach(c, q) {
+  gamePanel.dataset.scene = 'approach';
+  const t = q.time + grabTiming.intro;
+  const contact = ease((t - .60) / .20);
+  const zoom = 1 + .12 * contact;
+  const shake = 3 * Math.sin(contact * Math.PI * 2);
+  g.save();
+  g.translate(400 + shake, 200 - shake * .5);
+  g.scale(zoom, zoom);
+  g.translate(-400,-200);
+  renderBattle(c,0,q);
+  g.restore();
+  if (contact > 0) {
+    g.save();
+    const shade = g.createRadialGradient(370,160,80,370,160,445);
+    shade.addColorStop(0,'rgba(10,5,2,0)');
+    shade.addColorStop(1,'rgba(10,5,2,.85)');
+    g.globalAlpha = contact;
+    g.fillStyle = shade;
+    g.fillRect(0,0,800,450);
+    g.restore();
+  }
 }

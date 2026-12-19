@@ -16,8 +16,8 @@ Com a barra cheia, inclusive na abertura, o indicador TÁTICO ×0,1 sinaliza que
 | Testa | 25% | Fatal | Elimina qualquer uma das três classes atuais |
 | Braço | 65% | 15 | Interrompe e atordoa por 0,6 s |
 | Tronco | 95% | 25 | Dano direto |
-| Perna | 75% | 15 | Interrompe e atordoa por 1,4 s, reduz avanço |
-| Pé | 50% | 10 | Mesmo efeito da perna |
+| Perna | 75% | 15 | Desequilibra, recua meia casa e reduz avanço |
+| Pé | 50% | 10 | Derruba, recua uma casa e reduz avanço |
 
 Os dois braços, pernas e pés são independentes. A ordem dos oito pontos em [targeting.js](../combat/targeting.js) deve coincidir com os vetores em [weapons.js](../data/weapons.js). A chance base corresponde à distância 2. Cada unidade mais perto soma 5 pontos percentuais e cada unidade mais longe subtrai 5, com teto de 98% e piso de 15% na testa ou 35% nas demais regiões.
 
@@ -50,11 +50,11 @@ Desde a V0.0.112, a coluna do inimigo define a direção da pistola. A altura us
 
 Preservar transparência e alinhamento dos pés. A correção de cor dos aldeões armados fica em [animations.js](../combat/animations.js). Conferir também os pontos anatômicos por pose em targeting.js. Os números nos nomes dos arquivos identificam a origem da arte. Uma versão nova do jogo pode reutilizar imagens antigas.
 
-## Teste de reações da V0.0.115
+## Reações no combate
 
-O modo fallLab inicia o desarmado e o machado a duas casas e o garfo a 2,75 casas. A precisão é 100% em todas as regiões. A pistola causa desequilíbrio na perna (0,8 s e meia casa) e queda no pé (0,56 s e uma casa), com limite na casa 4. A direção acompanha o lado atingido. Um disparo em quem já está no chão causa dano sem reiniciar a queda.
+A formação parte da distância 4. A pistola causa desequilíbrio na perna (0,8 s e meia casa) e queda no pé (0,56 s e uma casa), com limite na casa 4. A direção acompanha o lado atingido. Um disparo em quem já está no chão causa dano sem reiniciar a queda.
 
-A folha villager_fall_v113.webp contém nove quadros de 160×152. O quinto permanece 3 s no chão e os quatro finais duram 1 s no total. Durante a reação, a carga do inimigo permanece zerada. O teste usa tempo normal na reação, mesmo com a barra do jogador cheia. Ao voltar a caminhar, o tempo tático volta a valer. Os testes de regressão e as simulações continuam usando o encontro regular.
+A folha villager_fall_v113.webp contém nove quadros de 160×152. O quinto permanece 3 s no chão e os quatro finais duram 1 s no total. Durante a reação, a carga do inimigo permanece zerada. A reação usa tempo normal, mesmo com a barra do jogador cheia. Ao voltar a caminhar, o tempo tático volta a valer. Os testes de regressão e as simulações continuam usando o encontro regular.
 
 Ao zerar a vida, o desarmado usa villager_death_v114.webp com seis quadros de 160×152. Se já estiver no chão ou levantando, a sequência começa na pose equivalente. A vitória bloqueia ações imediatamente. O aviso aparece no alto após a animação, deixando o último quadro visível.
 
@@ -62,7 +62,7 @@ Garfo e machado usam cada um uma folha de 12 poses de 160×152, sete para desequ
 
 ## Agarrão da V0.0.117
 
-Ao completar a preparação em contato, o desarmado inicia a cena. O botão Testar agarrão reinicia o encontro diretamente nesse evento com os outros dois inimigos a 65% da carga. A simulação pausa. Após 0,4 s de preparação, o marcador desce e sobe em 1,5 s por sentido. A primeira pressão de A durante o movimento escolhe o resultado pela posição exibida, sem consumir munição. O quadro de resultado dura 0,65 s.
+Ao completar a carga em contato, o desarmado abre os braços por 0,3 s, avança por 0,3 s e agarra por 0,2 s com aproximação de câmera, tremor leve e bordas escuras. O combate pausa desde o início da investida. A cena do medidor aparece aos 0,8 s. Após 0,4 s de preparação, o marcador desce e sobe em 1,5 s por sentido. A primeira pressão de A durante o movimento escolhe o resultado pela posição exibida, sem consumir munição. O quadro de resultado dura 0,65 s.
 
 - Vermelho ou tempo esgotado causa 15 de dano.
 - Amarelo empurra o agressor meia casa.

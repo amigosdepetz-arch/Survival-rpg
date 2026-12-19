@@ -1,12 +1,12 @@
 # Survival RPG
 
-RPG de terror em 2D para celular na horizontal. Na V0.0.119, toque em **Testar agarrão** e pressione A na faixa vermelha para ver a reação de dano. O combate continua com três inimigos e 100% de precisão para testar as reações.
+RPG de terror em 2D para celular na horizontal. A V0.0.120 restaura a interface normal e a precisão por região. O desarmado avança antes do agarrão.
 
 **Para retomar em outra conversa, comece pelo [guia de continuidade](docs/RETOMADA.md).** Consulte também as [mecânicas](docs/mecanicas.md), o [balanceamento](docs/balanceamento.md) e o [histórico](CHANGELOG.md).
 
 ## Jogar e testar
 
-Com Python 3, execute `python -m http.server 8000` na raiz e abra http://localhost:8000/ no navegador. A aplicação é estática e dispensa instalação de pacotes. No mapa, caminhe até o marcador ou toque em **Testar combate**. O analógico move o personagem e, em combate, seleciona a região. A dispara, B troca o alvo e o botão abaixo de A troca a arma. Reiniciar volta ao mapa.
+Com Python 3, execute `python -m http.server 8000` na raiz e abra http://localhost:8000/ no navegador. A aplicação é estática e dispensa instalação de pacotes. No mapa, siga à direita até o marcador de exclamação. O analógico move o personagem e, em combate, seleciona a região. A dispara, B troca o alvo e o botão abaixo de A troca a arma. Reiniciar volta ao mapa.
 
 Para verificar uma alteração, execute na raiz com Node.js 22 ou superior (testado no 24).
 
