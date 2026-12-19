@@ -17,6 +17,7 @@ function collectDrop(s, z) {
   const table = [[0,5],[4,6,7],[1,3,2]];
   const slot = table[s.wave-1][z.id];
   s.stock[slot]++;
+  sound('pickup',.31);
   s.drop = { slot, time: 1.65 };
 }
 
@@ -43,6 +44,7 @@ function useSupply(s, i) {
 bagButton.onclick = () => {
   const s = battleState;
   if (!s?.wave || s.grab || s.end || s.gate) return;
+  sound('bag');
   s.bagOpen = true;
   s.feedback = '';
   gamePanel.dataset.scene = 'bag';
@@ -56,16 +58,20 @@ c.onclick = e => {
   const r = c.getBoundingClientRect();
   const px = (e.clientX-r.left)*800/r.width, py = (e.clientY-r.top)*450/r.height;
   if (px >= 676 && py < 60) {
+    sound('select');
     s.bagOpen = false;
     s.last = 0;
     delete gamePanel.dataset.scene;
     return;
   }
   if (px >= 594 && px <= 780 && py >= 370 && py <= 432) {
+    const count=s.stock[s.slot];
     s.feedback = useSupply(s,s.slot);
+    sound(s.stock[s.slot]<count?'use':'empty');
   }
   for (let n=0;n<8;n++) {
     if (Math.abs(px-78-n%4*125)<60 && Math.abs(py-(n<4?141:271))<60) {
+      sound('select');
       s.slot = n;
       s.feedback = '';
     }

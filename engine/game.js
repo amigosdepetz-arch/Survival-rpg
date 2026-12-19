@@ -36,6 +36,8 @@ function frame(now) {
     face = next;
   }
   const travel = Math.hypot(x - ox, y - oy);
+  if (moving && actorPhase < .5 && actorPhase + travel/60 >= .5) sound('step');
+  if (moving && actorPhase + travel/60 >= 1) sound('step',0,.85);
   actorPhase = (actorPhase + (travel + Math.abs(turn) * 12) / 60) % 1;
   actorBlend += ((moving || Math.abs(turn) > .005 ? 1 : 0) - actorBlend) * Math.min(1, .22 * dt);
   drawWorld(travel, moving);
@@ -45,7 +47,7 @@ function frame(now) {
     keys = {};
     k.style.transform = 'none';
   }
-  msg.textContent = notice || 'V0.0.122 • Explore';
+  msg.textContent = notice || 'V0.0.123 • Explore';
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

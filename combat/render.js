@@ -122,5 +122,5 @@ function renderBattle(c, now, approach = null) {
     g.font = '16px sans-serif';
     g.fillText('Toque em Reiniciar', 400, 240);
   }
-  msg.textContent = c.wave ? "V0.0.122 • Leva "+c.wave+"/3 • A tiro • B alvo" : "V0.0.122 • A disparar • B trocar alvo";
+  msg.textContent = c.wave ? "V0.0.123 • Leva "+c.wave+"/3 • A tiro • B alvo" : "V0.0.123 • A disparar • B trocar alvo";
 }

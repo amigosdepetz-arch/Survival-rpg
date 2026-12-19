@@ -1,6 +1,6 @@
 # Survival RPG
 
-RPG de terror em 2D para celular na horizontal. A V0.0.122 traz três levas, portão animado, recompensas e inventário. Durante a batalha, toque em Itens, escolha o ícone e toque em Usar ou Combinar. Voltar retoma o combate.
+RPG de terror em 2D para celular na horizontal. A V0.0.123 inclui efeitos sonoros. O primeiro toque ativa o áudio. Use o botão Som ligado para silenciar. Durante a batalha, toque em Itens, escolha o ícone e toque em Usar ou Combinar. Voltar retoma o combate.
 
 **Para retomar em outra conversa, comece pelo [guia de continuidade](docs/RETOMADA.md).** Consulte também as [mecânicas](docs/mecanicas.md), o [balanceamento](docs/balanceamento.md) e o [histórico](CHANGELOG.md).
 
@@ -16,6 +16,7 @@ node tests/armed.cjs
 node tests/grab.cjs
 node tests/hurt.cjs
 node tests/waves.cjs
+node tests/audio.cjs
 node tests/check.cjs
 node tests/simulate.cjs
 ```

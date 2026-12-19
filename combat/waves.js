@@ -49,7 +49,11 @@ function tickGate(s,dt,now) {
   const transition=s.gate;
   transition.time+=dt;
   const t=transition.time-deathDuration;
+  const previous=transition.frame || 0;
   transition.frame=gateFrame(t);
+  if (!previous && transition.frame===1) sound('open');
+  if (previous===4 && transition.frame===3) sound('close');
+  if (previous===1 && !transition.frame) sound('latch');
   if (t>=gateTiming.end) {
     const next=createBattle(s.wave+1);
     for (const key of ['hp','ammo','shotgunAmmo','weapon','stock','slot','precise','boost']) next[key]=s[key];
@@ -66,6 +70,9 @@ function tickGate(s,dt,now) {
   waves[s.wave].forEach((z,i)=>{
     const entry=gateEntry(z,i,t);
     if (!entry) return;
+    const before=gateEntry(z,i,t-dt);
+    const steps=q=>Math.floor(q*460/villagerCycleDistance);
+    if (before && steps(entry.q)>steps(before.q)) sound('step',0,.45);
     g.save();
     g.globalAlpha=entry.alpha;
     drawEnemy({...z,d:z.startDistance,hp:enemyClasses[z.kind].hp,charge:0,stun:0},
@@ -91,10 +98,10 @@ function drawSupplies(s,dt) {
   const flags=[s.precise?'Mira • Pistola 100%':'',s.boost?'Recarga rápida ×'+s.boost:''].filter(Boolean);
   if (flags.length && !s.end) {
     g.fillStyle='#10130ddd';
-    g.fillRect(560,64,222,23);
+    g.fillRect(541,54,164,23);
     g.fillStyle='#ffdf96';
     g.textAlign='center';
-    g.fillText(flags.join('  |  '),671,80,213);
+    g.fillText(flags.join('  |  '),623,70,160);
   }
   g.restore();
 }

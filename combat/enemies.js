@@ -67,6 +67,7 @@ function interruptAttack(z) {
 }
 
 function hitLeon(c, p) {
+  if (!c.hurt) sound('hurt');
   c.hp = Math.max(0, c.hp - p.damage);
   c.log = 'Leon sofreu ' + p.damage + ' de dano';
   // Damage stacks, but overlapping hits share one visual reaction.
@@ -115,6 +116,7 @@ function updateEnemy(c, z, dt) {
   if (z.d <= p.attackReach) {
     z.charge = Math.min(1, z.charge + atbDt / p.attackSeconds);
     if (z.charge >= 1) {
+      if (p.swingSeconds) sound('swing');
       if (p.swingSeconds) z.attack = {
         t: 0,
         hit: false

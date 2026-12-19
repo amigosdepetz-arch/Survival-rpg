@@ -135,3 +135,15 @@ button {
 #game[data-scene] #bag,
 #game[data-scene="bag"] :is(#a,#reset),
 #game[data-scene="gate"] #a {display:none}
+
+#sound {
+  position:absolute;
+  right:3%;
+  top:15%;
+  padding:6px;
+  min-height:32px;
+  font:bold 12px system-ui;
+  background:#14201bc9;
+  border-radius:6px
+}
+#game[data-scene] #sound {display:none}

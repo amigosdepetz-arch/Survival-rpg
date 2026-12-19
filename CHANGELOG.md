@@ -242,3 +242,8 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 - Transição de 4,76 s após a queda, com intervalo de 0,50 s entre inimigos. A abertura e o fechamento usam cinco quadros cada.
 - Dois a quatro ciclos de caminhada conforme a distância até a coluna. O movimento desacelera e termina na pose inicial de combate. Sem mudanças nas velocidades de ataque ou aproximação durante a luta.
+
+## V0.0.123 — Efeitos sonoros
+
+- Síntese original em Web Audio para passos, tiros, troca de arma, ataques, agarrão, portão, coleta e inventário. Sem downloads de áudio ou alteração das chances de acerto.
+- Inicialização por gesto, botão de som e preferência local. Teste de síntese em tests/audio.cjs. Volume e desbloqueio a conferir no aparelho.

@@ -11,6 +11,7 @@ for (const [name, src] of Object.entries({
 }
 
 function beginGrab(c, z) {
+  sound('grab');
   z.charge = 0;
   c.grab = { id: z.id, time: -grabTiming.intro, result: '', elapsed: 0 };
 }
@@ -36,6 +37,7 @@ function advanceGrab(c, dt) {
     if (q.time + 1e-9 >= grabTiming.lead + 2 * grabTiming.pass) q.result = 'miss';
     return;
   }
+  if (!q.elapsed && q.result !== 'miss') sound('impact',0,q.result==='kick'?1:.6);
   q.elapsed += dt;
   if (q.elapsed + 1e-9 < grabTiming.result) return;
   const z = c.enemies[q.id];

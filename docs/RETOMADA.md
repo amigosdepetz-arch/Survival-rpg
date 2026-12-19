@@ -2,7 +2,8 @@
 
 ## Ponto de partida
 
-- V0.0.122 em main. O marcador inicia três levas com ameaça 3, 5 e 6. Ver combat/waves.js e combat/supplies.js. Testar toques no inventário e entrada pelo portão no celular.
+- V0.0.123 em main. O marcador inicia três levas com ameaça 3, 5 e 6. Ver combat/waves.js e combat/supplies.js. Testar toques no inventário e entrada pelo portão no celular.
+- Efeitos em engine/audio.js. Testar o primeiro toque, volume e retomada do áudio no iPhone.
 - A entrada dura 4,76 s depois da animação de morte. Ajustar gateTiming e gateEntry em combat/waves.js, sem mudar a cadência geral da caminhada.
 - A investida do desarmado dura 0,8 s antes da cena. Validar no celular. Mantidas as reações das três classes e o tempo tático.
 - Consulte [mecânicas](mecanicas.md) e [planejamento](planejamento.md).
@@ -15,7 +16,7 @@ A exploração em oito direções tem como marco a V0.0.54. Os três aldeões us
 1. A mira da V0.0.109 recebeu aprovação do usuário. O usuário gostou da dificuldade da V0.0.110 e quis mais tempo para decidir. O tempo tático da V0.0.111 foi aprovado. O protagonista ainda encobre parte das pernas do alvo central.
 2. O agarrão pausa o combate. A faixa verde dá cerca de 176 ms por passagem. Ajustar a duração em combat/grab.js conforme o teste de toque.
 3. O machado usa a última revisão do fio da lâmina. A leitura do golpe ainda pode ser refinada. A calibre 12 possui três direções, sem variação vertical de pose. Seu estoque e o acerto garantido são experimentais.
-4. Faltam retorno automático ao mapa, persistência após o encontro, loja e áudio. As três classes têm animação de morte no combate.
+4. Faltam retorno automático ao mapa, persistência após o encontro, loja e música. As três classes têm animação de morte no combate.
 
 ## Propostas sem implementação
 

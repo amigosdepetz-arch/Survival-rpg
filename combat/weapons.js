@@ -23,11 +23,13 @@ function switchWeapon() {
   const c = battleState;
   if (!c || c.grab || c.end || c.bagOpen || c.gate) return;
   c.weapon = c.weapon === 'pistol' ? 'shotgun' : 'pistol';
+  sound('switch');
   updateWeaponButton(c);
   c.log = weaponLabel(c) + ' equipada | ' + ammo(c) + ' mun.';
 }
 
 function fireShotgun(c, z) {
+  sound('shotgun');
   c.shotgunAmmo--;
   c.charge = 0;
   c.flash = .12;
@@ -53,6 +55,7 @@ function fireWeapon() {
   let c = battleState;
   if (!c || c.grab || c.end || c.bagOpen || c.gate || c.charge < 1) return;
   if (!ammo(c)) {
+    sound('empty');
     c.log = 'Sem munição para ' + weaponLabel(c) + '!';
     return;
   }
@@ -62,6 +65,7 @@ function fireWeapon() {
     fireShotgun(c, z);
     return;
   }
+  sound('pistol');
   c.ammo--;
   c.charge = 0;
   c.flash = .12;
@@ -71,6 +75,7 @@ function fireWeapon() {
     c.log = 'Errou!';
     return;
   }
+  sound('impact',.09,.72);
   const damage = weapons.pistol.damage[selectedRegion];
   const fatal = damage === 'fatal';
   z.hp = fatal ? 0 : Math.max(0, z.hp - damage);
