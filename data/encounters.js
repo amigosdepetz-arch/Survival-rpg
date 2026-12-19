@@ -1,7 +1,7 @@
 const encounter = {
-  x: 1430,
-  y: 510,
-  r: 48
+  x: 966,
+  y: 511,
+  r: 30
 };
 const formation = [{
   kind: 'unarmed',

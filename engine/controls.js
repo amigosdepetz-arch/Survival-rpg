@@ -40,8 +40,10 @@ function resetEncounter() {
 }
 document.querySelector('#reset').onclick = () => {
   resetEncounter();
-  x = 830;
-  y = 500;
+  x = villageStart.x;
+  heading = villageStart.heading;
+  actorPhase = actorBlend = walkPhase = 0;
+  y = villageStart.y;
   notice = '';
 };
 const weaponButton = document.querySelector('#weaponSwitch');
@@ -49,7 +51,7 @@ weaponButton.onclick = switchWeapon;
 const actionButton = document.querySelector('#a');
 const targetButton = document.querySelector('#b');
 actionButton.onclick = () => {
-  if (encounterAt === null) notice = Math.hypot(x - 1300, y - 430) < 110 ? 'A porta está fechada.' : 'Nada para interagir aqui.';
+  if (encounterAt === null) notice = villageDoors.some(([a,b]) => Math.hypot(x-a,y-b) < 40) ? 'A porta está fechada.' : 'Nada para interagir aqui.';
 };
 targetButton.onclick = () => {
   if (encounterAt === null) notice = '';

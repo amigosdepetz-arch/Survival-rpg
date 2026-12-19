@@ -9,8 +9,8 @@ function frame(now) {
   let u = dx + (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0),
     v = dy + (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0),
     n = Math.max(1, Math.hypot(u, v));
-  u = u / n * 2.4 * dt;
-  v = v / n * 2.4 * dt;
+  u = u / n * 2.4 * dt / worldZoom;
+  v = v / n * 2.4 * dt / worldZoom;
   velX += (u - velX) * Math.min(1, .22 * dt);
   velY += (v - velY) * Math.min(1, .22 * dt);
   u = velX;
@@ -35,7 +35,8 @@ function frame(now) {
     if (next !== face) t = 0;
     face = next;
   }
-  const travel = Math.hypot(x - ox, y - oy);
+  const travel = Math.hypot(x - ox, y - oy) * worldZoom;
+  if (moving) notice = "";
   if (moving && actorPhase < .5 && actorPhase + travel/60 >= .5) sound('step');
   if (moving && actorPhase + travel/60 >= 1) sound('step',0,.85);
   actorPhase = (actorPhase + (travel + Math.abs(turn) * 12) / 60) % 1;
@@ -47,7 +48,7 @@ function frame(now) {
     keys = {};
     k.style.transform = 'none';
   }
-  msg.textContent = notice || 'V0.0.123 • Explore';
+  msg.textContent = notice || 'V0.0.124 • Explore';
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

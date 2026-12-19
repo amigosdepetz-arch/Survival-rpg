@@ -2,7 +2,7 @@
 
 ## Exploração
 
-O mapa mede 1672×941 e o personagem inicia em (830, 500). A câmera segue os pés e respeita as bordas. A região válida e os obstáculos ficam em [collisions.js](../engine/collisions.js). As sobreposições de rocha, cerca e tronco ficam em [camera.js](../engine/camera.js). O gatilho do encontro está em (1430, 510), raio 48. A transição dura 850 ms.
+A vila mede 1672×941 e o personagem inicia em (158, 835), na trilha sudoeste. A câmera acompanha os pés e respeita as bordas, com zoom de 1,6×. As trilhas, portas e obstáculos ficam em [collisions.js](../engine/collisions.js). As sobreposições da ponte, poço e telhados ficam em [camera.js](../engine/camera.js). A exclamação no piso da praça em (966, 511) dispara o encontro em um raio de 30 pixels do mapa. A transição dura 850 ms.
 
 ## Combate
 

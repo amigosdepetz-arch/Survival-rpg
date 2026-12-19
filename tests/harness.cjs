@@ -74,7 +74,7 @@ const doc = {
 class Image {
   set src(value) {
     this._src = value;
-    let size = sizes[value.split('/').pop()];
+    let size = sizes[value.split('?')[0].split('/').pop()];
     this.complete = !!size;
     [this.naturalWidth, this.naturalHeight] = size || [0, 0];
   }

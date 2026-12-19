@@ -189,13 +189,29 @@ assert.equal(elements['#weaponSwitch'].hidden, true);
 assert.equal(run("battleState"), null);
 console.log('PASS: shotgun cancel before hit, empty weapon, reset and hide button');
 run('frame(1000); keys.ArrowRight=true; frame(1016)');
-assert(run('x>830 && valid(x,y)'));
-run("for(let t=1032;t<9000 && encounterAt===null;t+=16)frame(t)");
+assert(run('x>villageStart.x && valid(x,y)'));
+run('keys={}');
+// Follow the forest trail, cross the bridge, then approach the marker from the west.
+let clock=1032;
+for(const [tx,ty] of [[119,769],[148,680],[227,612],[312,563],[390,532],
+  [490,518],[596,499],[680,444],[815,414],[915,504],[966,511]]) {
+  run(`for(let i=0;i<150 && encounterAt===null;i++){
+    const gap=Math.hypot(${tx}-x,${ty}-y);
+    if(gap<5) break;
+    dx=(${tx}-x)/gap;dy=(${ty}-y)/gap;
+    frame(${clock}+16*i);
+  }`);
+  clock=run('last')+16;
+  assert(run(`encounterAt!==null || Math.hypot(${tx}-x,${ty}-y)<6`),
+    'Blocked toward '+[tx,ty]+' at '+run('[x,y]'));
+}
+assert(run('Math.hypot(x-966,y-511)<30'));
+assert(run('!valid(480,630) && !valid(990,440) && !valid(750,599) && valid(490,518)'));
 assert(run("encounterAt!==null"));
 run("frame(encounterAt+850)");
 assert(run('battleState.wave===1 && battleState.enemies.length===2'));
 elements['#reset'].onclick();
-assert(run('x===830 && y===500 && encounterAt===null'));
+assert(run('x===villageStart.x && y===villageStart.y && encounterAt===null'));
 console.log('PASS: exploration, map trigger, encounter and reset');
 
 // Check paths against the working tree, independently of the mocked images.

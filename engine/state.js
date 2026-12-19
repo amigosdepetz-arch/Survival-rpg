@@ -1,19 +1,21 @@
 const bg = new Image();
-bg.src = 'assets/environments/cenario.webp';
+bg.src = 'assets/environments/cenario.webp' + '?v=124';
 const c = document.querySelector('canvas'),
   g = c.getContext('2d'),
   j = document.querySelector('#joy'),
   k = document.querySelector('#knob'),
   msg = document.querySelector('#msg');
-let x = 830,
-  y = 500,
+const villageStart = {x:158, y:835, heading:-Math.PI*3/4};
+const worldZoom = 1.6;
+let x = villageStart.x,
+  y = villageStart.y,
   dx = 0,
   dy = 0,
   t = 0,
   face = 0,
   keys = {},
   notice = '';
-let heading = Math.PI / 2;
+let heading = villageStart.heading;
 let last = 0,
   actorPhase = 0,
   actorBlend = 0,

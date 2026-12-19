@@ -247,3 +247,9 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 - Síntese original em Web Audio para passos, tiros, troca de arma, ataques, agarrão, portão, coleta e inventário. Sem downloads de áudio ou alteração das chances de acerto.
 - Inicialização por gesto, botão de som e preferência local. Teste de síntese em tests/audio.cjs. Volume e desbloqueio a conferir no aparelho.
+
+## V0.0.124 — Vila e praça central
+
+- Vila no lugar da clareira, início na trilha sudoeste e encontro em frente ao poço. A arena e as três levas permanecem iguais.
+- Câmera ajustada à escala dos edifícios, novos caminhos e colisões, sobreposição de elementos em primeiro plano. Reiniciar retorna à entrada da vila.
+- tests/check.cjs percorre a trilha e a ponte com os controles simulados e valida a entrada em combate.
