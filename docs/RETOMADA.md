@@ -2,7 +2,8 @@
 
 ## Ponto de partida
 
-- V0.0.121 em main. O marcador inicia três levas com ameaça 3, 5 e 6. Ver combat/waves.js e combat/supplies.js. Testar toques no inventário e entrada pelo portão no celular.
+- V0.0.122 em main. O marcador inicia três levas com ameaça 3, 5 e 6. Ver combat/waves.js e combat/supplies.js. Testar toques no inventário e entrada pelo portão no celular.
+- A entrada dura 4,76 s depois da animação de morte. Ajustar gateTiming e gateEntry em combat/waves.js, sem mudar a cadência geral da caminhada.
 - A investida do desarmado dura 0,8 s antes da cena. Validar no celular. Mantidas as reações das três classes e o tempo tático.
 - Consulte [mecânicas](mecanicas.md) e [planejamento](planejamento.md).
 

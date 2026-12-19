@@ -237,3 +237,8 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 - Oito inimigos em três grupos com ameaça 3, 5 e 6. Transição animada entre as levas e vitória após a terceira.
 - Oito espaços de inventário, pausa para inspeção, sete itens utilizáveis, moedas e coleta automática.
 - Testes das levas, consumo e efeitos em tests/waves.cjs. Validar no celular o ritmo das entradas e os controles.
+
+## V0.0.122 — Entrada dos reforços
+
+- Transição de 4,76 s após a queda, com intervalo de 0,50 s entre inimigos. A abertura e o fechamento usam cinco quadros cada.
+- Dois a quatro ciclos de caminhada conforme a distância até a coluna. O movimento desacelera e termina na pose inicial de combate. Sem mudanças nas velocidades de ataque ou aproximação durante a luta.

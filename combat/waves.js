@@ -20,13 +20,37 @@ function drawGate(frame) {
   g.restore();
 }
 
+// Seconds after the final death pose. The far lane has the longest route.
+const gateTiming = { step: .26, first: 1.16, stagger: .50, close: 3.55, end: 4.76 };
+
+function gateFrame(t) {
+  const {step, close} = gateTiming;
+  return Math.max(0, Math.min(4, Math.floor(t/step), 4-Math.floor((t-close)/step)));
+}
+
+function gateEntry(z, i, t) {
+  const {first, stagger, end} = gateTiming;
+  const start = first + i * stagger;
+  if (t < start) return null;
+  const u = Math.min(1, (t-start)/(end-start));
+  // Ease out over the last quarter, with the same progress for feet and gait.
+  const p = (u <= .75 ? u : u-2*(u-.75)**2) / .875;
+  const dest = enemyGeometry({...z, d:z.startDistance});
+  const scale = .35 + (dest.s-.35)*p;
+  const feet = 156 + (dest.y+144*dest.s-156)*p;
+  const pose = {x:488 + 26*z.lane + (dest.x-488-26*z.lane)*p, y:feet-144*scale, s:scale};
+  // Finish on the same foot as the first combat frame, with no phase jump.
+  const cycles = 3-z.lane;
+  return { pose, q:p*cycles*villagerCycleDistance/230, alpha:ease(u*7) };
+}
+
 function tickGate(s,dt,now) {
   gamePanel.dataset.scene='gate';
   const transition=s.gate;
   transition.time+=dt;
   const t=transition.time-deathDuration;
-  transition.frame=Math.max(0,Math.min(4,Math.floor(t/.18),Math.ceil((2.4-t)/.18)));
-  if (t>=2.4) {
+  transition.frame=gateFrame(t);
+  if (t>=gateTiming.end) {
     const next=createBattle(s.wave+1);
     for (const key of ['hp','ammo','shotgunAmmo','weapon','stock','slot','precise','boost']) next[key]=s[key];
     next.last=now;
@@ -38,14 +62,15 @@ function tickGate(s,dt,now) {
   }
   if (t>=0) s.log='Leva '+(s.wave+1)+' de '+waves.length+' • Reforços';
   renderBattle(s,now);
-  if (t<.72) return;
+  if (t<gateTiming.first) return;
   waves[s.wave].forEach((z,i)=>{
-    const p=Math.max(0,Math.min(1,(t-.72-i*.23)/1.2));
-    if (!p) return;
-    const a=enemyGeometry({...z,d:4});
-    const scale=.35+(a.s-.35)*p;
-    drawEnemy({...z,d:4,hp:enemyClasses[z.kind].hp,charge:0,stun:0},
-      {x:488+(a.x-488)*p,y:156+36*p-144*scale,s:scale},p*.42,true);
+    const entry=gateEntry(z,i,t);
+    if (!entry) return;
+    g.save();
+    g.globalAlpha=entry.alpha;
+    drawEnemy({...z,d:z.startDistance,hp:enemyClasses[z.kind].hp,charge:0,stun:0},
+      entry.pose,entry.q,true);
+    g.restore();
   });
 }
 

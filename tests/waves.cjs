@@ -43,10 +43,30 @@ for(const wave of [1,2,3]){
   }
   if(wave===3) break;
   assert.equal(state().end,'');
-  for(let i=0;i<75;i++) run('tickBattle('+(now+=50)+')');
+  for(let i=0;i<125 && state().wave===wave;i++) run('tickBattle('+(now+=50)+')');
 }
 assert.equal(state().ammo,22);
 assert.equal(state().end,'VITÓRIA');
 assert.equal(state().boost,0);
 assert.equal(new Set(getCalls().filter(a=>a[0]?.endsWith('portao.webp')).map(a=>a[2])).size,5);
 console.log('PASS: supplies, pause, pickups, gate, resource carryover and final victory');
+
+// Sample both entrances at 60 Hz, including the handoff to combat.
+run(`for (const group of waves.slice(1)) group.forEach((z,i)=>{
+  const {first, stagger, end, close}=gateTiming;
+  const start=first+i*stagger;
+  if(gateEntry(z,i,start-.01) || gateFrame(start)!==4) throw Error('entry timing');
+  if(gateEntry(z,i,close).pose.y+144*gateEntry(z,i,close).pose.s<170) throw Error('door overlap');
+  const dest=enemyGeometry({...z,d:z.startDistance});
+  let prev=0;
+  for(let frame=0;frame<=Math.ceil((end-start)*60);frame++){
+    const e=gateEntry(z,i,start+frame/60);
+    const steps=e.q*230/villagerCycleDistance*villagerFrameCount;
+    if(steps<prev-1e-8 || steps-prev>12/60+1e-8) throw Error('gait speed');
+    prev=steps;
+  }
+  const e=gateEntry(z,i,end);
+  if(['x','y','s'].some(k=>Math.abs(dest[k]-e.pose[k])>1e-8) ||
+    villagerFrame(e.q,z.phaseOffset)!==villagerFrame(0,z.phaseOffset)) throw Error('handoff');
+})`);
+console.log('PASS: staggered entrances, door clearance, walking cadence and final poses');
