@@ -120,3 +120,18 @@ button {
   color:#fff4cd;
   box-shadow:0 0 0 3px #21150e
 }
+
+#bag {
+  position:absolute;
+  top:3%;
+  right:15%;
+  width:10%;
+  height:9%;
+  border-radius:6px;
+  font-size:clamp(11px,1.8vw,16px);
+  background:#122431e8;
+  color:#ffdf9a
+}
+#game[data-scene] #bag,
+#game[data-scene="bag"] :is(#a,#reset),
+#game[data-scene="gate"] #a {display:none}

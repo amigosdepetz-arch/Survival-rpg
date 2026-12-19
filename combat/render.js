@@ -21,10 +21,11 @@ function renderBattle(c, now, approach = null) {
     g.fillStyle = '#282a23';
     g.fillRect(0, 0, 800, 450);
   }
+  if (c.wave) drawGate(c.gate?.frame || 0);
   for (let z of [...c.enemies].sort((a, b) => visibleDistance(b) - visibleDistance(a))) {
     if (approach && z.id === approach.id) continue;
     if (z.hp <= 0) {
-      if (z.death) drawDeath(z, enemyGeometry(z));
+      if (z.death && (!c.gate || c.gate.time < deathDuration)) drawDeath(z, enemyGeometry(z));
       continue;
     }
     let a = enemyGeometry(z);
@@ -42,7 +43,7 @@ function renderBattle(c, now, approach = null) {
   }
   if (approach) drawGrabAttacker(c.enemies[approach.id], approach.time + grabTiming.intro);
   const z = c.enemies[c.target];
-  if (!approach && !c.end) selectTarget(dx + (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), dy + (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0), now);
+  if (!approach && !c.gate && !c.end) selectTarget(dx + (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), dy + (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0), now);
   const point = aimPoint(z);
   g.save();
   // Keep the middle lane visible when aiming low or watching a reaction.
@@ -91,7 +92,7 @@ function renderBattle(c, now, approach = null) {
   g.fillStyle = '#fff';
   g.fillText('LEON ' + c.hp + ' PV | ' + weaponLabel(c) + ' ' + ammo(c), 400, 24);
   drawBar(285, 30, 230, c.charge, c.charge >= 1 ? '#77bc83' : '#c5aa69');
-  g.fillText((c.charge >= 1 ? 'TÁTICO ×0,1' : 'Recuperando') + ' | Ameaça ' + c.threat, 400, 51);
+  g.fillText((c.gate ? 'Intervalo' : c.charge >= 1 ? 'TÁTICO ×0,1' : 'Recuperando') + ' | Ameaça ' + c.threat, 400, 51);
   g.fillStyle = '#10130ddd';
   g.fillRect(225, 405, 350, 35);
   g.fillStyle = '#fff';
@@ -121,5 +122,5 @@ function renderBattle(c, now, approach = null) {
     g.font = '16px sans-serif';
     g.fillText('Toque em Reiniciar', 400, 240);
   }
-  msg.textContent = 'V0.0.120 • A disparar • B trocar alvo';
+  msg.textContent = c.wave ? "V0.0.121 • Leva "+c.wave+"/3 • A tiro • B alvo" : "V0.0.121 • A disparar • B trocar alvo";
 }

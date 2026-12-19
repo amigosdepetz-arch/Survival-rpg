@@ -25,9 +25,7 @@ A V0.0.116 testa a barra vertical com três zonas, quatro ilustrações e pausa 
 
 ## Portão, recompensas e três levas
 
-O encontro do portão terá **três levas**. Variar as combinações de inimigos dentro do orçamento de ameaça e respeitar o limite planejado de quatro simultâneos. Hoje há três colunas e três poses da calibre 12. Antes de colocar quatro inimigos, definir ocupação em profundidade, seleção e visibilidade do quarto alvo.
-
-Proposta de ameaça por leva: 2–3, 4–5 e 6–7. Testar entradas em tempos diferentes, sinais visuais e sonoros do portão, evitar repetir a mesma formação consecutivamente e permitir breve coleta entre as levas. Possíveis drops incluem balas, cartuchos, cura, dinheiro e itens especiais. Definir probabilidades, coleta e persistência. A vitória desse encontro deve aguardar a terceira leva e o fim dos reforços previstos.
+A V0.0.121 implementa as três levas, o portão, o inventário e a coleta automática. Validar a dificuldade com o kit inicial, a entrada escalonada e a utilidade dos itens. Pendentes som, negociação e persistência após o encontro.
 
 ## Ordem de trabalho sugerida
 

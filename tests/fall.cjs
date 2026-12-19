@@ -3,7 +3,7 @@ run("formation.splice(1);formation[0].startDistance=2"); // Isolate the original
 math.random = () => 0;
 const state = () => JSON.parse(run('JSON.stringify(battleState)'));
 for (const region of [6,7,4,5]) {
-  run('resetEncounter(); encounterAt=0; tickBattle(850)');
+  run('resetEncounter(); encounterAt=0; battleState=createBattle(); tickBattle(850)');
   assert.equal(state().enemies.length,1);
   assert.equal(state().enemies[0].kind,'unarmed');
   run('selectedRegion='+region+'; battleState.enemies[0].charge=.95; fireWeapon()');
@@ -48,7 +48,7 @@ function deathCrop(now) {
 }
 assert.equal(deathCrop(850),5);
 for (const weapon of ['pistol','shotgun']) {
-  run("resetEncounter(); encounterAt=0; tickBattle(850);selectedRegion=0;battleState.weapon='"+weapon+"';fireWeapon()");
+  run("resetEncounter(); encounterAt=0; battleState=createBattle(); tickBattle(850);selectedRegion=0;battleState.weapon='"+weapon+"';fireWeapon()");
   assert.equal(state().end,'VITÓRIA');
   const frames=new Set();
   for(let i=0;i<=30;i++) {
@@ -59,7 +59,7 @@ for (const weapon of ['pistol','shotgun']) {
   assert.equal(deathCrop(3000),5);
   assert.equal(state().enemies[0].d,2);
 }
-run("resetEncounter(); encounterAt=0; tickBattle(850);selectedRegion=7;fireWeapon();for(let i=0;i<80;i++)advanceCombat(battleState,.05);selectedRegion=0;fireWeapon()");
+run("resetEncounter(); encounterAt=0; battleState=createBattle(); tickBattle(850);selectedRegion=7;fireWeapon();for(let i=0;i<80;i++)advanceCombat(battleState,.05);selectedRegion=0;fireWeapon()");
 assert.equal(state().enemies[0].death.mirror,true);
 assert.equal(deathCrop(850),3);
 console.log('PASS: death from standing, prone and rising, both weapons and delayed victory banner');

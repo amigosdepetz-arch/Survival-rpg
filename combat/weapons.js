@@ -21,7 +21,7 @@ function updateWeaponButton(c) {
 
 function switchWeapon() {
   const c = battleState;
-  if (!c || c.grab || c.end) return;
+  if (!c || c.grab || c.end || c.bagOpen || c.gate) return;
   c.weapon = c.weapon === 'pistol' ? 'shotgun' : 'pistol';
   updateWeaponButton(c);
   c.log = weaponLabel(c) + ' equipada | ' + ammo(c) + ' mun.';
@@ -51,7 +51,7 @@ function fireShotgun(c, z) {
 
 function fireWeapon() {
   let c = battleState;
-  if (!c || c.grab || c.end || c.charge < 1) return;
+  if (!c || c.grab || c.end || c.bagOpen || c.gate || c.charge < 1) return;
   if (!ammo(c)) {
     c.log = 'Sem munição para ' + weaponLabel(c) + '!';
     return;
@@ -65,7 +65,9 @@ function fireWeapon() {
   c.ammo--;
   c.charge = 0;
   c.flash = .12;
-  if (Math.random() * 100 >= hitChance(z)) {
+  const chance = hitChance(z);
+  c.precise = false;
+  if (Math.random() * 100 >= chance) {
     c.log = 'Errou!';
     return;
   }
@@ -102,6 +104,10 @@ function finishKill(c, z) {
   z.fall = null;
   z.charge = 0;
   z.stun = 0;
+  if (c.wave) collectDrop(c, z);
   cycleTarget();
-  if (c.enemies.every(o => o.hp <= 0)) c.end = 'VITÓRIA';
+  if (c.enemies.every(o => o.hp <= 0)) {
+    if (c.wave && c.wave < waves.length) c.gate = { time: 0 };
+    else c.end = 'VITÓRIA';
+  }
 }

@@ -7,7 +7,7 @@ function tick(now) {
 }
 for (const kind of ['fork','axe','unarmed']) {
   for (const weapon of ['pistol','shotgun']) {
-    run(`resetEncounter(); encounterAt=0; tickBattle(850);
+    run(`resetEncounter(); encounterAt=0; battleState=createBattle(); tickBattle(850);
       battleState.weapon='${weapon}';
       {const b=battleState, z=b.enemies.find(e=>e.kind==='${kind}');
        if (z.kind==='unarmed') {
@@ -48,7 +48,7 @@ assert(!damageSprite() && run('g.red'));
 assert(getCalls().some(a=>a[0]?.endsWith('aim64.webp')));
 console.log('PASS: all damage sources, both weapon rows, four poses, flash, controls and fallback');
 
-run('playerHurtSheet.complete=true;resetEncounter();encounterAt=0;tickBattle(850);hitLeon(battleState,enemyClasses.fork)');
+run('playerHurtSheet.complete=true;resetEncounter();encounterAt=0; battleState=createBattle(); tickBattle(850);hitLeon(battleState,enemyClasses.fork)');
 let lastRed=0;
 for(let ms=10;ms<=900;ms+=10){
   if(ms===500) run('hitLeon(battleState,enemyClasses.axe)');

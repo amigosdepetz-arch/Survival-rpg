@@ -73,3 +73,11 @@ O resultado é aplicado uma única vez ao retornar à batalha. Reiniciar cancela
 ## Reação de dano da V0.0.119
 
 O garfo, o machado e a falha no agarrão acionam uma reação de 0,90 s. Os quadros duram 160, 250, 290 e 200 ms. O vermelho entra em 140 ms e desaparece gradualmente, com opacidade máxima de 14%. Golpes sobrepostos aplicam dano sem reiniciar a sequência. A folha leon_dano.webp tem quatro colunas de 208×187, pistola na primeira linha e calibre 12 na segunda. A animação acompanha a arma equipada sem travar os controles. O disparo da calibre 12 tem prioridade visual enquanto o clarão da arma estiver ativo. Sem a folha carregada, permanece a pose de mira com o clarão vermelho.
+
+## V0.0.121 • Portão e inventário
+
+A partida começa com desarmado e machado. Entram depois dois desarmados com um garfo central. O trio original encerra o encontro. Cada leva começa na distância 4, com a barra do jogador cheia. As portas abrem e fecham em cinco quadros entre as levas. Só a última concede vitória. A formação isolada de createBattle() permanece para os testes de regressão. O mapa chama createBattle(1).
+
+Itens pausa o combate fora de agarrões e transições. Selecione um ícone, use o botão inferior e toque em Voltar. Cada item começa com uma unidade para teste. Os drops são automáticos e fixos por posição em combat/supplies.js. Vida, arma, munições, efeitos e estoque passam para a leva seguinte. Reiniciar volta ao mapa e limpa o encontro.
+
+A verde cura 25 PV, a vermelha combina com uma verde para curar 60 e o spray completa os PV. A cura respeita o teto de 100. O estimulante reduz de 2 para 1 segundo as próximas três recuperações, incluindo a que estiver em andamento. A mira garante um disparo de pistola, mesmo na testa. A calibre 12 preserva a mira. As caixas dão seis balas ou um cartucho. As moedas ficam guardadas, sem loja nesta versão.

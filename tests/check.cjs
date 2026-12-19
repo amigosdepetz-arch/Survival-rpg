@@ -30,7 +30,7 @@ assert.equal(c.charge, 0);
 assert.equal(c.enemies[0].hp, 45);
 assert.equal(c.enemies[0].slow, .65);
 assert.equal(c.enemies[0].fall.down, false);
-run("battleState=null; tickBattle(850)");
+run("battleState=createBattle(); tickBattle(850)");
 let now = 850;
 
 function advance(seconds) {
@@ -193,7 +193,7 @@ assert(run('x>830 && valid(x,y)'));
 run("for(let t=1032;t<9000 && encounterAt===null;t+=16)frame(t)");
 assert(run("encounterAt!==null"));
 run("frame(encounterAt+850)");
-assert(run('battleState.enemies.length===3'));
+assert(run('battleState.wave===1 && battleState.enemies.length===2'));
 elements['#reset'].onclick();
 assert(run('x===830 && y===500 && encounterAt===null'));
 console.log('PASS: exploration, map trigger, encounter and reset');
@@ -295,7 +295,7 @@ assert.equal(snapshot().ammo, 21);
 console.log('PASS: class stats, pistol damage, headshot thresholds and victory');
 
 // Timing through the same frame and input handlers as the mobile game.
-run("resetEncounter(); encounterAt=0; tickBattle(850); keys.ArrowDown=true");
+run("resetEncounter(); encounterAt=0; battleState=createBattle(); tickBattle(850); keys.ArrowDown=true");
 now = 850;
 advance(.05);
 assert.equal(run('selectedRegion'), 5);

@@ -26,6 +26,7 @@ window.onkeyup = e => {
   keys[e.key] = false;
 };
 function resetEncounter() {
+  bagButton.hidden = true;
   delete gamePanel.dataset.scene;
   weaponButton.hidden = true;
   battleState = null;

@@ -1,0 +1,75 @@
+const gateArt = new Image();
+gateArt.src = 'assets/supplies/portao.webp';
+const waves = [
+  [formation[0],formation[2]],
+  ["unarmed","fork","unarmed"].map((kind,i)=>({...formation[i],kind})),
+  formation
+];
+
+function drawGate(frame) {
+  if (!gateArt.naturalWidth) return;
+  g.save();
+  // Reuse forest and path samples behind the doors to hide the painted rails.
+  if (frame && battleBg.naturalWidth) {
+    g.drawImage(battleBg,893,83,245,125,427,100,122,50);
+    g.drawImage(battleBg,901,355,234,84,427,144,122,19);
+    g.fillStyle='#070b0ad9';
+    g.fillRect(427,100,122,58);
+  }
+  g.drawImage(gateArt,0,frame*154,416,154,405,98,166,63);
+  g.restore();
+}
+
+function tickGate(s,dt,now) {
+  gamePanel.dataset.scene='gate';
+  const transition=s.gate;
+  transition.time+=dt;
+  const t=transition.time-deathDuration;
+  transition.frame=Math.max(0,Math.min(4,Math.floor(t/.18),Math.ceil((2.4-t)/.18)));
+  if (t>=2.4) {
+    const next=createBattle(s.wave+1);
+    for (const key of ['hp','ammo','shotgunAmmo','weapon','stock','slot','precise','boost']) next[key]=s[key];
+    next.last=now;
+    battleState=next;
+    selectedRegion=3;
+    delete gamePanel.dataset.scene;
+    updateWeaponButton(next);
+    return renderBattle(next,now);
+  }
+  if (t>=0) s.log='Leva '+(s.wave+1)+' de '+waves.length+' • Reforços';
+  renderBattle(s,now);
+  if (t<.72) return;
+  waves[s.wave].forEach((z,i)=>{
+    const p=Math.max(0,Math.min(1,(t-.72-i*.23)/1.2));
+    if (!p) return;
+    const a=enemyGeometry({...z,d:4});
+    const scale=.35+(a.s-.35)*p;
+    drawEnemy({...z,d:4,hp:enemyClasses[z.kind].hp,charge:0,stun:0},
+      {x:488+(a.x-488)*p,y:156+36*p-144*scale,s:scale},p*.42,true);
+  });
+}
+
+function drawSupplies(s,dt) {
+  if (!s.wave || s.end === 'DERROTA') return;
+  g.save();
+  g.font='bold 14px sans-serif';
+  g.textAlign='left';
+  if (s.drop) {
+    g.fillStyle='#0d1721e8';
+    g.fillRect(24,54,223,42);
+    drawItem(s.drop.slot,46,75,38);
+    g.fillStyle='#ffdd97';
+    g.fillText('+1 '+supplies[s.drop.slot][0],70,80,172);
+    s.drop.time-=dt;
+    if (s.drop.time<=0) s.drop=null;
+  }
+  const flags=[s.precise?'Mira • Pistola 100%':'',s.boost?'Recarga rápida ×'+s.boost:''].filter(Boolean);
+  if (flags.length && !s.end) {
+    g.fillStyle='#10130ddd';
+    g.fillRect(560,64,222,23);
+    g.fillStyle='#ffdf96';
+    g.textAlign='center';
+    g.fillText(flags.join('  |  '),671,80,213);
+  }
+  g.restore();
+}

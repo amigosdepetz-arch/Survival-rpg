@@ -231,3 +231,9 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 - Três poses em 0,8 s antes do agarrão, seguidas de 0,4 s antes do movimento da barra. O botão A só resolve o evento durante o movimento.
 - Removidos os atalhos de teste e o acerto garantido da pistola. Encontro pelo mapa na distância 4. Mantidos quedas, mortes, reações de dano, precisão da calibre 12 e tempo tático.
+
+## V0.0.121 — Portão, três levas e inventário
+
+- Oito inimigos em três grupos com ameaça 3, 5 e 6. Transição animada entre as levas e vitória após a terceira.
+- Oito espaços de inventário, pausa para inspeção, sete itens utilizáveis, moedas e coleta automática.
+- Testes das levas, consumo e efeitos em tests/waves.cjs. Validar no celular o ritmo das entradas e os controles.

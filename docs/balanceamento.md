@@ -1,6 +1,6 @@
 # Balanceamento de referência — V0.0.111
 
-A formação inicial soma 6 pontos de ameaça e começa na distância 4. A barra começa a carregar ao alcançar a distância de ataque e leva 1,6 s. Todos esses valores podem ser recalibrados em [data/enemies.js](../data/enemies.js).
+A formação original, agora na terceira leva, soma 6 pontos de ameaça e começa na distância 4. A barra começa a carregar ao alcançar a distância de ataque e leva 1,6 s. Todos esses valores podem ser recalibrados em [data/enemies.js](../data/enemies.js).
 
 | Classe | PV | Dano | Coluna | Alcance | Aproximação | Execução incluindo retorno | Ameaça |
 |---|---:|---:|---|---:|---:|---:|---:|

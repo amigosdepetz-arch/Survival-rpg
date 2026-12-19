@@ -1,5 +1,7 @@
-function createBattle() {
+function createBattle(wave = 0) {
+  const group = wave ? waves[wave-1] : formation;
   return {
+    wave, stock: Array(8).fill(1), slot: 0, boost: 0, precise: false,
     hp: 100,
     ammo: weapons.pistol.ammo,
     shotgunAmmo: weapons.shotgun.ammo,
@@ -13,8 +15,8 @@ function createBattle() {
     end: '',
     flash: 0,
     hurt: 0,
-    threat: formation.reduce((sum, z) => sum + enemyClasses[z.kind].threat, 0),
-    enemies: formation.map((z, id) => {
+    threat: group.reduce((sum, z) => sum + enemyClasses[z.kind].threat, 0),
+    enemies: group.map((z, id) => {
       const stats = enemyClasses[z.kind];
       return {
         ...z,
@@ -49,7 +51,7 @@ function movementPreview(now) {
       moving = elapsed > 0 && z.d > 0;
     drawEnemy(z, a, q, moving);
   }
-  msg.textContent = 'V0.0.120 • Teste de caminhada: três inimigos';
+  msg.textContent = 'V0.0.121 • Teste de caminhada: três inimigos';
 }
 
 const tacticalSpeed = 0.1;
@@ -57,10 +59,12 @@ const tacticalSpeed = 0.1;
 function advanceCombat(c, dt) {
   if (c.grab) return advanceGrab(c, dt);
   // Split a frame crossing full charge. Controls always use real time.
-  const remaining = (1 - c.charge) * recoverySeconds;
+  const recovery = c.boost ? recoverySeconds * .5 : recoverySeconds;
+  const remaining = (1 - c.charge) * recovery;
   const normal = remaining + 1e-9 >= dt ? dt : remaining;
   const enemyDt = normal + (dt - normal) * tacticalSpeed;
-  c.charge = remaining <= dt + 1e-9 ? 1 : c.charge + dt / recoverySeconds;
+  c.charge = remaining <= dt + 1e-9 ? 1 : c.charge + dt / recovery;
+  if (remaining > 0 && c.charge === 1 && c.boost) c.boost--;
   for (const z of c.enemies) {
     updateEnemy(c, z, z.fall ? dt : enemyDt);
     if (c.end || c.grab) break;
@@ -78,10 +82,12 @@ function tickBattle(now) {
     g.fillRect(0, 0, 800, 450);
     return;
   }
-  if (!battleState) battleState = createBattle();
+  if (!battleState) battleState = createBattle(1);
   let c = battleState,
     dt = Math.min(.05, Math.max(0, (now - (c.last || now)) / 1000));
   c.last = now;
+  bagButton.hidden = !c.wave || !!(c.end || c.grab || c.gate);
+  if (c.bagOpen) return drawInventory(c);
   if (c.grab) {
     advanceGrab(c, dt);
     if (c.grab) return drawGrab(c);
@@ -93,7 +99,7 @@ function tickBattle(now) {
   c.flash = Math.max(0, c.flash - dt);
   c.shotgunFlash = Math.max(0, c.shotgunFlash - dt);
   c.hurt = c.hurt <= dt + 1e-9 ? 0 : c.hurt - dt;
-  if (!c.end) {
+  if (!c.end && !c.gate) {
     advanceCombat(c, dt);
     if (c.grab) return drawGrab(c);
     if (!ammo(c) && !c.end && c.charge >= 1) c.log = 'Sem munição para ' + weaponLabel(c) + '!';
@@ -102,5 +108,10 @@ function tickBattle(now) {
   for (const z of c.enemies) {
     if (z.death) z.death.t = Math.min(deathDuration, z.death.t + dt);
   }
+  if (c.gate) {
+    tickGate(c,dt,now);
+    return drawSupplies(c,dt);
+  }
   renderBattle(c, now);
+  drawSupplies(c,dt);
 }

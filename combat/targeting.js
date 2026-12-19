@@ -67,13 +67,14 @@ function enemyPoints(z) {
 }
 
 function hitChance(z) {
+  if (battleState?.precise) return 100;
   if (battleState?.weapon === 'shotgun') return weapons.shotgun.accuracy;
   return Math.max(selectedRegion === 0 ? 15 : 35, Math.min(98, weapons.pistol.accuracy[selectedRegion] + (2 - visibleDistance(z)) * 5));
 }
 
 function cycleTarget() {
   let c = battleState;
-  if (!c || c.grab || c.end) return;
+  if (!c || c.grab || c.end || c.bagOpen || c.gate) return;
   for (let i = 1; i < c.enemies.length; i++) {
     const id = (c.target + i) % c.enemies.length;
     if (c.enemies[id].hp > 0) {

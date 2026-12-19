@@ -13,7 +13,7 @@ for (const [id,kind] of [[1,'fork'],[2,'axe']]) {
     return call[1]/160;
   }
   function setup(region) {
-    run(`resetEncounter();encounterAt=0;tickBattle(850);
+    run(`resetEncounter();encounterAt=0; battleState=createBattle(); tickBattle(850);
       battleState.target=${id};selectedRegion=${region};
       {const z=battleState.enemies[${id}];z.d=enemyClasses[z.kind].attackReach;
        z.charge=1;z.attack={t:.35,hit:false};}`);

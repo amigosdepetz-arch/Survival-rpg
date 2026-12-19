@@ -1,6 +1,6 @@
 # Survival RPG
 
-RPG de terror em 2D para celular na horizontal. A V0.0.120 restaura a interface normal e a precisão por região. O desarmado avança antes do agarrão.
+RPG de terror em 2D para celular na horizontal. A V0.0.121 traz três levas, portão animado, recompensas e inventário. Durante a batalha, toque em Itens, escolha o ícone e toque em Usar ou Combinar. Voltar retoma o combate.
 
 **Para retomar em outra conversa, comece pelo [guia de continuidade](docs/RETOMADA.md).** Consulte também as [mecânicas](docs/mecanicas.md), o [balanceamento](docs/balanceamento.md) e o [histórico](CHANGELOG.md).
 
@@ -15,11 +15,12 @@ node tests/fall.cjs
 node tests/armed.cjs
 node tests/grab.cjs
 node tests/hurt.cjs
+node tests/waves.cjs
 node tests/check.cjs
 node tests/simulate.cjs
 ```
 
-Os quatro primeiros verificam as reações dos inimigos, o agarrão e o dano do protagonista. Os outros dois usam a formação regular para verificar regressões e comparar estratégias. Todos usam um navegador simulado. Confira também enquadramento, toque e animações no celular.
+Os quatro primeiros verificam as reações dos inimigos, o agarrão e o dano do protagonista. Depois do teste de levas, os dois últimos usam a formação regular para verificar regressões e comparar estratégias. Todos usam um navegador simulado. Confira também enquadramento, toque e animações no celular.
 
 ## Onde alterar
 
