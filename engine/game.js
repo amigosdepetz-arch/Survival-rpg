@@ -60,7 +60,7 @@ function frame(now) {
     keys = {};
     k.style.transform = 'none';
   }
-  msg.textContent = notice || (inVillage ? 'V0.0.125 • Vila' : 'V0.0.125 • Clareira');
+  msg.textContent = notice || (inVillage ? 'V0.0.126 • Vila' : 'V0.0.126 • Clareira');
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

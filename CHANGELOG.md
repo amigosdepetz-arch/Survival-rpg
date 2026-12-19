@@ -259,3 +259,9 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 - Restauração do encontro da casa. Trilha esquerda e saída de retorno na vila, sem combate na praça.
 - Faixas de passagem ampliadas, deslizamento nas bordas e sobreposições de casas.
 - Itens disponível no mapa e no combate, com estoque compartilhado. A interação com portas encerra o movimento e limita o som a uma vez por aproximação.
+
+## V0.0.126 — Passagens e chaminés da vila
+
+- Removidas áreas de caminhada duplicadas. Corrigidos os limites de telhados, cercas, postes, caixas, escadas e celeiro. Mantida a colisão da clareira.
+- As duas chaminés da casa após a ponte ficam à frente do personagem. As sobreposições das casas são opacas.
+- Teste de conectividade das entradas, travessia nos dois sentidos e limites de passagem.

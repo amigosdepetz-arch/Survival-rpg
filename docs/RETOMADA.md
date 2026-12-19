@@ -2,7 +2,8 @@
 
 ## Ponto de partida
 
-- V0.0.125 em main. O marcador inicia três levas com ameaça 3, 5 e 6. Ver combat/waves.js e combat/supplies.js. Testar toques no inventário e entrada pelo portão no celular.
+- V0.0.126 em main. O marcador inicia três levas com ameaça 3, 5 e 6. Ver combat/waves.js e combat/supplies.js. Testar toques no inventário e entrada pelo portão no celular.
+- Colisões da vila ajustadas ao piso. Verificar acessos com node tests/village.cjs e conferir a sobreposição das duas chaminés ao sair da ponte.
 - A clareira é o mapa inicial. À direita fica o encontro original e à esquerda a ligação com a vila, sem combate. O inventário acompanha a troca de mapas. Validar no iPhone a interação com as portas e as colisões.
 - Efeitos em engine/audio.js. Testar o primeiro toque, volume e retomada do áudio no iPhone.
 - A entrada dura 4,76 s depois da animação de morte. Ajustar gateTiming e gateEntry em combat/waves.js, sem mudar a cadência geral da caminhada.
