@@ -71,7 +71,9 @@ function renderBattle(c, now) {
     g.fillText((c.weapon === 'shotgun' ? 'Alvo' : point.name) + ' ' + hitChance(z) + '%', mx, z.fall && fallFrame(z.fall) === 4 ? anchor.y + 84 * anchor.s : my - 13);
   }
   if (c.hurt > 0) {
-    g.fillStyle = 'rgba(180,20,15,.28)';
+    const elapsed = playerHurtSeconds - c.hurt;
+    const intensity = .14 * ease(elapsed / .14) * ease(c.hurt / (playerHurtSeconds - .14));
+    g.fillStyle = 'rgba(180,20,15,' + intensity + ')';
     g.fillRect(0, 0, 800, 450);
   }
   if (c.flash > 0) {
@@ -115,5 +117,5 @@ function renderBattle(c, now) {
     g.font = '16px sans-serif';
     g.fillText('Reiniciar para testar novamente', 400, 240);
   }
-  msg.textContent = 'V0.0.118 • B troca alvo • Pé derruba • Joelho recua';
+  msg.textContent = 'V0.0.119 • B troca alvo • Pé derruba • Joelho recua';
 }

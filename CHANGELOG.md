@@ -221,3 +221,8 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 - Quatro poses por arma durante o clarão vermelho, com retorno à mira. Preservados os tempos do agarrão e do combate.
 - Testes dos três agressores, das duas armas, dos controles e da exibição sem a folha carregada.
+
+## V0.0.119 — Ritmo da reação de dano
+
+- Quatro poses em 0,90 s, com mais tempo no impacto e na flexão do tronco. Vermelho gradual com metade da opacidade anterior.
+- Golpes consecutivos durante a reação descontam os PV sem reiniciar os quadros ou o vermelho. Mantidos controles e tempos do agarrão.

@@ -51,7 +51,7 @@ function movementPreview(now) {
       moving = elapsed > 0 && z.d > 0;
     drawEnemy(z, a, q, moving);
   }
-  msg.textContent = 'V0.0.118 • Teste de caminhada: três inimigos';
+  msg.textContent = 'V0.0.119 • Teste de caminhada: três inimigos';
 }
 
 const tacticalSpeed = 0.1;
@@ -94,7 +94,7 @@ function tickBattle(now) {
   updateWeaponButton(c);
   c.flash = Math.max(0, c.flash - dt);
   c.shotgunFlash = Math.max(0, c.shotgunFlash - dt);
-  c.hurt = Math.max(0, c.hurt - dt);
+  c.hurt = c.hurt <= dt + 1e-9 ? 0 : c.hurt - dt;
   if (!c.end) {
     advanceCombat(c, dt);
     if (c.grab) return drawGrab(c.grab);

@@ -2,7 +2,7 @@
 
 ## Ponto de partida
 
-- V0.0.118 em main. Reações de dano com pistola e calibre 12 sincronizadas ao clarão vermelho. O tempo do agarrão continua em 0,65 s. Para conferir no celular, use Testar agarrão e pressione A no vermelho.
+- V0.0.119 em main. Reação de dano desacelerada para 0,90 s, com vermelho gradual e sem reinício por golpes seguidos. Aguardando avaliação no celular. O tempo do agarrão continua em 0,65 s. Para conferir no celular, use Testar agarrão e pressione A no vermelho.
 - Para recuperar o combate regular, desative fallLab em data/encounters.js. A formação original e o balanceamento foram preservados. A queda ainda é exclusiva do teste.
 - Consulte [mecânicas](mecanicas.md) e [planejamento](planejamento.md).
 

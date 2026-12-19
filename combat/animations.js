@@ -203,13 +203,15 @@ function drawDeath(z, a) {
 }
 
 // Damage poses share the real-time red flash clock, independent of tactical speed.
-const playerHurtSeconds = .35;
+const playerHurtSeconds = .90;
 const playerHurtSheet = new Image();
 playerHurtSheet.src = 'assets/characters/leon_dano.webp';
 
 function drawPlayerHurt(c) {
   if (c.hurt <= 0 || c.shotgunFlash > 0 || !reactionReady(playerHurtSheet, 832, 374)) return false;
-  const frame = Math.min(3, Math.floor((1 - c.hurt / playerHurtSeconds) * 4));
+  // Initial recoil, held impact, bending forward, then recovery.
+  const elapsed = playerHurtSeconds - c.hurt + 1e-9;
+  const frame = elapsed < .16 ? 0 : elapsed < .41 ? 1 : elapsed < .70 ? 2 : 3;
   const row = c.weapon === 'shotgun' ? 1 : 0;
   const s = 247.5 / 175;
   g.drawImage(playerHurtSheet, frame * 208, row * 187, 208, 187,

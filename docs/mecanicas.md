@@ -70,6 +70,6 @@ Ao completar a preparação em contato, o desarmado inicia a cena. O botão Test
 
 O resultado é aplicado uma única vez ao retornar à batalha. Reiniciar cancela a cena. As imagens ficam em assets/grab e os tempos e limites em combat/grab.js.
 
-## Reação de dano da V0.0.118
+## Reação de dano da V0.0.119
 
-O garfo, o machado e a falha no agarrão acionam o mesmo relógio de 0,35 s do clarão vermelho. A folha leon_dano.webp tem quatro colunas de 208×187, pistola na primeira linha e calibre 12 na segunda. A animação acompanha a arma equipada sem travar os controles. O disparo da calibre 12 tem prioridade visual enquanto o clarão da arma estiver ativo. Sem a folha carregada, permanece a pose de mira com o clarão vermelho.
+O garfo, o machado e a falha no agarrão acionam uma reação de 0,90 s. Os quadros duram 160, 250, 290 e 200 ms. O vermelho entra em 140 ms e desaparece gradualmente, com opacidade máxima de 14%. Golpes sobrepostos aplicam dano sem reiniciar a sequência. A folha leon_dano.webp tem quatro colunas de 208×187, pistola na primeira linha e calibre 12 na segunda. A animação acompanha a arma equipada sem travar os controles. O disparo da calibre 12 tem prioridade visual enquanto o clarão da arma estiver ativo. Sem a folha carregada, permanece a pose de mira com o clarão vermelho.

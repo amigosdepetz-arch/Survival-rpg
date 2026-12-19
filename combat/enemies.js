@@ -69,7 +69,8 @@ function interruptAttack(z) {
 function hitLeon(c, p) {
   c.hp = Math.max(0, c.hp - p.damage);
   c.log = 'Leon sofreu ' + p.damage + ' de dano';
-  c.hurt = playerHurtSeconds;
+  // Damage stacks, but overlapping hits share one visual reaction.
+  if (!c.hurt) c.hurt = playerHurtSeconds;
   if (!c.hp) c.end = 'DERROTA';
 }
 

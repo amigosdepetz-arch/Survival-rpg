@@ -45,7 +45,7 @@ function frame(now) {
     keys = {};
     k.style.transform = 'none';
   }
-  msg.textContent = notice || 'V0.0.118 • Explore';
+  msg.textContent = notice || 'V0.0.119 • Explore';
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
