@@ -14,7 +14,7 @@ function storyBattle() {
     return {...s.enemies[0],boss,id,kind,lane,phaseOffset:id*2,hp,maxHp:hp};
   });
   s.threat=s.enemies.reduce((n,z)=>n+(z.boss?9:enemyClasses[z.kind].threat),0);
-  s.log=storyFight==='warden'?'Vigia do Sino • 380 PV':'A disparar   •   B trocar alvo';
+  s.log=storyFight==='warden'?'Mire na fenda do elmo':'A disparar   •   B trocar alvo';
   return s;
 }
 function wardenPose(z) {
@@ -40,6 +40,6 @@ function strikeWarden(s,z) {
   const interrupt=shotgun || [1,2].includes(selectedRegion);
   if(interrupt){interruptAttack(z);z.stun=.55;}
   if(!shotgun && selectedRegion>=4) z.slow=.68;
-  sound('impact',.08);s.log='Vigia   •   '+z.hp+' PV'+(interrupt?'   •   Golpe interrompido':'');
+  sound('impact',.08);s.log=interrupt?'Golpe interrompido':'Acerto';
   if(!z.hp)finishKill(s,z);
 }

@@ -8,11 +8,11 @@ const chapterMaps={
   road:{
     name:'Estrada da serra', spawn:[330,369],
     floor:[[35,282],[222,255],[421,225],[564,193],[660,235],[779,244],[779,291],[605,307],[470,341],[373,377],[359,434],[292,434],[306,346],[90,317]],
-    points:[[182,266,'radio','Rádio da caminhonete',85],[594,219,'roadsup','Maleta'],[751,267,'toClearing','Clareira']]
+    points:[[182,266,'radio','Rádio da caminhonete',85],[309,231,'herbBox','Caixa de madeira',60],[478,202,'shellBox','Caixa de caça',59],[606,200,'roadsup','Caixa de munição'],[751,267,'toClearing','Clareira']]
   },
   clearing:{
     name:'Clareira',spawn:[830,500],
-    points:[[702,310,'toVillage','Trilha da vila',94],[1410,422,'toCabin','Casa do guarda',79],[846,855,'toRoad','Estrada',110],[1143,470,'stump','Toco de lenha',54]]
+    points:[[702,310,'toVillage','Trilha da vila',94],[1410,422,'toCabin','Casa do guarda',79],[846,855,'toRoad','Estrada',110],[1186,447,'stump','Toco de lenha',75]]
   },
   cabin:{
     name:'Casa do guarda',spawn:[404,377],

@@ -74,7 +74,7 @@ c.onclick = e => {
   if (px >= 594 && px <= 780 && py >= 370 && py <= 432) {
     const count=s.stock[s.slot];
     s.feedback = useSupply(s,s.slot);
-    sound(s.stock[s.slot]<count?'use':'empty');
+    sound(s.stock[s.slot]===count?'empty':s.slot>=4?'loadItem':'use');
   }
   for (let n=0;n<8;n++) {
     if (Math.abs(px-78-n%4*125)<60 && Math.abs(py-(n<4?141:271))<60) {
@@ -104,6 +104,7 @@ function drawInventory(s) {
   }
   label('INVENTÁRIO',113,36,19);
   label(s.hp+' PV     •     Pistola '+s.ammo+'     •     Cal. 12  '+s.shotgunAmmo,301,35,16);
+  lifeBar(293,41,100,s.hp/100,true);
   label('VOLTAR',732,36,17,gold,'center');
   const i=s.slot;
   for (let n=0;n<8;n++) {

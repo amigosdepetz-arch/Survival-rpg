@@ -79,12 +79,12 @@ function inside(x, y, poly) {
   }
   return v;
 }
-const debug = 0;
+let debug = 1;
 
 function valid(x, y) {
   const floor=chapter && chapterMaps[chapter.map].floor;
   if(floor)return [[-6,0],[6,0],[0,4],[0,-4]].every(([a,b])=>inside(x+a,y+b,floor));
-  if (debug === 2) return x >= 8 && x <= 1664 && y >= 8 && y <= 933;
+
   const walls = inVillage ? obstacles : clearingObstacles;
   const feet = inVillage ? [[0,0],[-6,0],[6,0],[0,-4],[0,4]] : [[0,0],[-3,0],[3,0],[0,-2],[0,2]];
   return feet.every(([dx,dy]) => {

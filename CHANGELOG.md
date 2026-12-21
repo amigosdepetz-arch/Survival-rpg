@@ -271,3 +271,10 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 - Primeira campanha com dez ambientes exploráveis, dez registros, quatro confrontos e desfecho. Oito novos fundos de exploração, três arenas, tela inicial e seis poses do Vigia.
 - Diário, rota pelo piso, botica, inventário persistente, sinos e freio do moinho. Som ambiente e motivos musicais originais.
 - Salvamento local, retomada após derrota e retorno à exploração após a vitória. Roteiro e validações em docs/capitulo1.md.
+
+## V0.0.128 — Treino e exploração
+- Barras de vida em sprites. Inimigos sem nome e sem medidor de ataque. Chance arredondada só na interface.
+- Limites, obstáculos, posição dos pés e coordenadas visíveis por padrão, com opção no Menu.
+- Menu de treino para os quatro confrontos, inclusive no desfecho. Vida, munição e recompensas isoladas.
+- Mochila vazia em partida nova, suprimentos na estrada e na clareira. Sons sintetizados para uso e equipamento.
+- Ciclo de 64 pixels nas oito direções, dois passos por ciclo. Interações de coleta encerradas após uso.

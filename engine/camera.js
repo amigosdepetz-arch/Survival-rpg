@@ -11,6 +11,7 @@ const readySheet = new Image(),
 readySheet.src = 'assets/characters/leon_ready_v041.webp';
 southSheet.src = 'assets/characters/leon_south_v041.webp';
 let walkPhase = 0;
+const stride = 64;
 const paletteCache = new WeakMap();
 
 function paletteStats(img) {
@@ -89,13 +90,14 @@ function drawWorld(travel, moving) {
     g.restore();
   }
   if (!chapter) drawExit(cx,cy);
+  else drawCaches(cx,cy);
   g.fillStyle = '#0006';
   g.beginPath();
   g.ellipse(px, py, 20, 7, 0, 0, 7);
   g.fill();
   if (readySheet.complete && readySheet.naturalWidth === 768) {
     let row = (Math.round((heading + Math.PI / 2) / (Math.PI / 4)) % 8 + 8) % 8;
-    walkPhase = (walkPhase + travel / (row === 1 || row === 7 ? 80 : 64)) % 1;
+    walkPhase = (walkPhase + travel / stride) % 1;
     let south = row === 4 && moving && southSheet.complete && southSheet.naturalWidth === 384;
     let north = row === 0 && moving && northSheet.complete && northSheet.naturalWidth === 384;
     let east = (row === 2 || row === 6) && moving && eastSheet.complete && eastSheet.naturalWidth === 384;
@@ -181,15 +183,20 @@ function drawWorld(travel, moving) {
       g.strokeStyle = color;
       g.stroke();
     }
-    for (const path of inVillage ? paths : [clearingPath]) outline(path, '#00ff88', '#00ff8815');
-    for (const p of inVillage ? obstacles : clearingObstacles) outline(p, '#ff4040', '#ff404044');
+    for (const path of fixed ? [fixed] : inVillage ? paths : [clearingPath]) outline(path, '#00ff88', '#00ff8815');
+    if(!fixed) for (const p of inVillage ? obstacles : clearingObstacles) outline(p, '#ff4040', '#ff404044');
     g.strokeStyle = '#ffff00';
     g.beginPath();
     g.ellipse(x-cx, y-cy, 5, 3, 0, 0, Math.PI * 2);
     g.stroke();
+    g.restore();
+    g.save();
     g.fillStyle = '#fff';
-    g.font = '12px monospace';
-    g.fillText(Math.round(x) + ',' + Math.round(y), px + 9, py + 14);
+    g.font = 'bold 13px monospace';
+    g.textAlign='left';
+    shade(17,78,94,21,'#091013df');
+    g.fillStyle='#fff';
+    g.fillText(Math.round(x) + ',' + Math.round(y), 24,93);
     g.restore();
   }
   return {cx,cy};

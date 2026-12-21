@@ -7,7 +7,7 @@ function frame(now) {
     requestAnimationFrame(frame);
     return;
   }
-  if(chapter) {
+  if(chapter && !practice) {
     chapter.seconds+=dt*.016;
     scoreTick(now);
   }
@@ -53,9 +53,9 @@ function frame(now) {
   if (doorLatch && Math.hypot(x-doorLatch[0],y-doorLatch[1])>(inVillage?53:75)) doorLatch=null;
   if (moving && !doorLatch) {
     stepDistance+=travel;
-    if (stepDistance>=30) {
-      stepDistance%=30;
-      sound('step',0,actorPhase<.5?1:.85);
+    if (stepDistance>=stride/2) {
+      stepDistance%=stride/2;
+      sound('step',0,walkPhase<.5?1:.85);
     }
   }
   actorPhase = (actorPhase + (travel + Math.abs(turn) * 12) / 60) % 1;
@@ -82,7 +82,7 @@ function frame(now) {
     keys = {};
     k.style.transform = 'none';
   }
-  msg.textContent = notice || (inVillage ? 'V0.0.127 • Vila' : 'V0.0.127 • Clareira');
+  msg.textContent = notice || (inVillage ? 'V0.0.128 • Vila' : 'V0.0.128 • Clareira');
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

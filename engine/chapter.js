@@ -15,9 +15,9 @@ function readSave() {
   } catch {}
   return null;
 }
-let persistent=true;
+let persistent=true, practice=null;
 function saveChapter() {
-  if(!chapter || encounterAt!==null || !chapter.map || page?.titleScreen) return;
+  if(practice || !chapter || encounterAt!==null || !chapter.map || page?.titleScreen) return;
   const data=JSON.stringify({story:chapter,x,y,heading,kit:copyKit(kit)});
   backup=JSON.parse(data);
   try { localStorage.setItem(saveKey,data); persistent=true; } catch { persistent=false; }
@@ -33,16 +33,22 @@ function travelTo(map,px,py,dir) {
   saveChapter();
 }
 function launchChapter(data) {
+  practice=null;
   resetEncounter();
   storyFight='';
   chapter=data?JSON.parse(JSON.stringify(data.story)):{flags:{},seconds:0,kills:0};
   kit=data?copyKit(data.kit):newKit();
-  if(!data) {kit.stock=[1,0,0,0,1,0,1,0];kit.shotgunAmmo=2;}
+  if(!data) {kit.stock.fill(0);kit.shotgunAmmo=0;}
+  else if(!chapter.fieldKit){
+    // Legacy saves already received the herb and shells on launch.
+    chapter.flags.herbBox=chapter.flags.shellBox=true;
+  }
+  chapter.fieldKit=true;
   gamePanel.dataset.campaign='1';
   document.querySelector('#reset').textContent='Menu';
   closePage();
   travelTo(data?.story.map||'road',data?.x,data?.y,data?.heading);
-  if(!data) showNote('A voz no rádio','A estrada acaba aqui. Faz trinta anos que ninguém vive no Cedro. Mesmo assim, esta noite, alguém pediu socorro.\n\nUse o analógico para andar. A examina o que estiver perto. B abre o diário e mostra o caminho.');
+  if(!data) showNote('A voz no rádio','A estrada acaba aqui. Faz trinta anos que ninguém vive no Cedro. Mesmo assim, esta noite, alguém pediu socorro.\n\nProcure caixas à beira da estrada e examine o tronco na clareira. A coleta ou examina. B abre o diário e o mapa.');
   else if(chapter.flags.finished) ending();
 }
 function mark(id) {
@@ -81,6 +87,7 @@ function goalPoint() {
 function nearestPoint() {
   let nearest=null, best=Infinity;
   for(const p of chapterMaps[chapter.map].points) {
+    if(chapter.flags[p[2]] && !writings[p[2]] && !passages[p[2]] && p[2]!=='bells') continue;
     const d=Math.hypot(x-p[0],y-p[1]);
     if(d<=(p[4]||66)&&d<best){nearest=p;best=d;}
   }
@@ -131,8 +138,11 @@ function chapterAction() {
   if(id==='angel'&&!f.graves) return fightIntro('graves');
   if(f[id]) return showNote(p[3],'Você já recolheu tudo aqui.');
   const finds={
-    roadsup:['Na maleta do fiscal, há balas embrulhadas em jornal.',4,1],
-    stump:['A lâmina está enferrujada. Há moedas sob o cabo.',7,2],
+    herbBox:['Entre as tábuas, uma erva ainda fresca.',0,1],
+    shellBox:['Dois cartuchos secos, protegidos por um pano encerado.',5,2],
+    roadsup:['Na caixa do fiscal, há balas embrulhadas em jornal.',4,1],
+    stump:['A mira estava presa junto ao machado. Sob o cabo havia duas moedas.',6,1],
+
     chest:['Na tampa do baú, uma marca de sino.',5,1],
     barn:['Uma mochila está escondida sob a palha.',0,1],
     farmsup:['Uma caixa de munição escapou da chuva.',4,2],
@@ -143,8 +153,9 @@ function chapterAction() {
   };
   const [body,slot,qty]=finds[id];
   if(qty) kit.stock[slot]+=qty;
+  if(id==='stump')kit.stock[7]+=2;
   mark(id); sound('pickup');
-  showNote(p[3],body,qty?supplies[slot][0]+' +'+qty:({rope:'Corda adquirida',well:'Badalo de bronze adquirido',angel:'Manivela adquirida'})[id]);
+  showNote(p[3],body,qty?supplies[slot][0]+' +'+qty+(id==='stump'?'   •   Moedas +2':''):({rope:'Corda adquirida',well:'Badalo de bronze adquirido',angel:'Manivela adquirida'})[id]);
 }
 const fightNotes={
   guard:['O cerco','Três grupos vigiam a casa. A dispara, B troca o alvo e o analógico muda a região. Quando a barra enche, o tempo desacelera.\n\nA calibre 12 interrompe ataques. Se alguém agarrar você, aperte A na faixa verde.'],
@@ -162,7 +173,7 @@ function fightIntro(id) {
 function beginFight(id) {
   closePage(); releaseMovement();
   // Guarantee a viable retry after spending everything in an earlier battle.
-  const reserve={guard:26,farm:14,graves:15,warden:20}[id];
+  const reserve={guard:24,farm:14,graves:15,warden:20}[id];
   if(kit.ammo+kit.stock[4]*6<reserve) kit.ammo=reserve-kit.stock[4]*6;
   saveChapter();
   storyFight=id;
@@ -172,6 +183,12 @@ function beginFight(id) {
 }
 function finishFight() {
   const id=storyFight, s=battleState;
+  if(practice) {
+    const result=s.end;
+    resetEncounter();storyFight='';
+    return openPage({tag:'TREINO',title:result,body:'O inventário e o progresso da campanha foram preservados.',
+      actions:[['Voltar',leavePractice],['Combates',practiceMenu],['Repetir',()=>startPractice(id)]]});
+  }
   if(s.end==='DERROTA') {
     storyFight='';
     return openPage({tag:'DERROTA',title:'O sino voltou a tocar',body:'Seu progresso está guardado antes do confronto.',actions:[
@@ -206,4 +223,22 @@ function storyTick(now) {
   if(now-fadeAt<380){
     g.fillStyle='rgba(5,8,10,'+Math.max(0,1-(now-fadeAt)/380)+')';g.fillRect(0,0,800,450);
   }
+}
+
+// Keep the campaign kit out of the battle state, including during retries.
+function practiceMenu(){
+  if(!practice)practice={kit,fromEnd:!!page?.end};
+  openPage({tag:'TREINO',title:'Repetir combate',
+    body:'Escolha um confronto. Cada tentativa começa com vida e suprimentos de treino. As recompensas ficam nesta partida.',
+    actions:[['Voltar',leavePractice],...['guard','farm','graves','warden'].map((id,i)=>
+      [['Casa','Fazenda','Cemitério','Moinho'][i],()=>startPractice(id)])]});
+}
+function startPractice(id){
+  resetEncounter();
+  beginFight(id);
+}
+function leavePractice(){
+  const saved=practice;
+  resetEncounter();storyFight='';kit=saved.kit;practice=null;
+  if(saved.fromEnd)ending();else closePage();
 }

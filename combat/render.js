@@ -7,13 +7,25 @@ shotgun.src = 'assets/characters/shotgun_combat_forward_v107.webp';
 const battleBg = new Image();
 battleBg.src = 'assets/environments/battle_v058.webp';
 
-function drawBar(x, y, w, p, color) {
-  g.fillStyle = '#171914';
-  g.fillRect(x, y, w, 7);
-  g.fillStyle = color;
-  g.fillRect(x, y, w * Math.max(0, Math.min(1, p)), 7);
-  g.strokeStyle = '#d0c8b0';
-  g.strokeRect(x, y, w, 7);
+const gaugeSheet=new Image();
+gaugeSheet.src='assets/supplies/life128.webp';
+function lifeBar(left,top,width,fraction,player=false){
+  const p=Math.min(1,Math.max(0,fraction));
+  const height=Math.max(11,Math.round(width*.105));
+  const row=player?150:706;
+  g.save();
+  g.fillStyle='#110f0e';
+  g.fillRect(left+2,top+1,width-4,height-2);
+  if(gaugeSheet.naturalWidth===1254){
+    // The brass ends stay fixed as the glass empties.
+    g.drawImage(gaugeSheet,37,row+278,1180,132,left,top,width,height);
+    if(p>0)g.drawImage(gaugeSheet,101,row+34,1052*p,67,
+      left+width*64/1180,top+height*34/132,width*1052*p/1180,height*67/132);
+  }else{
+    g.fillStyle=player?'#92da94':'#d33b38';
+    g.fillRect(left+2,top+2,(width-4)*p,height-4);
+  }
+  g.restore();
 }
 
 function renderBattle(c, now, approach = null) {
@@ -36,12 +48,8 @@ function renderBattle(c, now, approach = null) {
     if(z.boss)drawWarden(z,a);else drawEnemy(z, a, (z.startDistance - z.d) / 4, z.d > enemyClasses[z.kind].attackReach && z.stun <= 0 && !c.end);
     g.restore();
     if (approach) continue;
-    drawBar(a.x - 32, a.y - 13, 64, z.hp / z.maxHp, '#a74d42');
-    drawBar(a.x - 32, a.y - 4, 64, z.charge, '#d3a34c');
-    g.fillStyle = '#fff';
-    g.font = '12px sans-serif';
-    g.textAlign = 'center';
-    g.fillText(z.boss?('Vigia • '+z.hp+' PV'):z.id + 1 + ' ' + enemyClasses[z.kind].label + ' | D ' + visibleDistance(z).toFixed(1), a.x, a.y - 17);
+    const width=z.boss?138:68;
+    lifeBar(Math.round(a.x-width/2),Math.max(62,Math.round(a.y)-15),width,z.hp/z.maxHp);
   }
   if (approach) drawGrabAttacker(c.enemies[approach.id], approach.time + grabTiming.intro);
   const z = c.enemies[c.target];
@@ -71,11 +79,19 @@ function renderBattle(c, now, approach = null) {
     g.beginPath();
     g.arc(mx, my, 9, 0, Math.PI * 2);
     g.stroke();
-    g.font = 'bold 14px sans-serif';
-    g.fillStyle = '#fff1bd';
-    g.textAlign = 'center';
-    const anchor = enemyGeometry(z);
-    g.fillText((c.weapon === 'shotgun' ? 'Alvo' : point.name) + ' ' + hitChance(z) + '%', mx, z.fall && fallFrame(z.fall) === 4 ? anchor.y + 84 * anchor.s : my - 13);
+    // Round only the display. The shot still uses the full precision of hitChance.
+    g.save();
+    g.fillStyle='#0b1215e6';
+    g.fillRect(16,51,198,32);
+    g.fillStyle='#efc275';
+    g.fillRect(16,51,3,32);
+    g.textAlign='left';
+    g.fillStyle='#ffda83';
+    g.font='bold 17px sans-serif';
+    g.fillText(c.weapon==='shotgun'?'Alvo':point.name,27,73,125);
+    g.textAlign='right';
+    g.fillText(Math.round(hitChance(z))+'%',205,73,56);
+    g.restore();
   }
   if (c.hurt > 0) {
     const elapsed = playerHurtSeconds - c.hurt;
@@ -92,8 +108,13 @@ function renderBattle(c, now, approach = null) {
   g.font = 'bold 14px sans-serif';
   g.textAlign = 'center';
   g.fillStyle = '#fff';
-  g.fillText('LEON ' + c.hp + ' PV | ' + weaponLabel(c) + ' ' + ammo(c), 400, 24);
-  drawBar(285, 30, 230, c.charge, c.charge >= 1 ? '#77bc83' : '#c5aa69');
+  lifeBar(278,12,128,c.hp/100,true);
+  g.fillStyle='#fff5df';
+  g.fillText(weaponLabel(c)+'  '+ammo(c),465,24,110);
+  g.fillStyle='#3c3629';
+  g.fillRect(279,31,242,5);
+  g.fillStyle=c.charge>=1?'#93d9bc':'#eac476';
+  g.fillRect(279,31,242*c.charge,5);
   g.fillText((c.gate ? 'Intervalo' : c.charge >= 1 ? 'TÁTICO ×0,1' : 'Recuperando') + ' | Ameaça ' + c.threat, 400, 51);
   g.fillStyle = '#10130ddd';
   g.fillRect(225, 405, 350, 35);
@@ -124,6 +145,7 @@ function renderBattle(c, now, approach = null) {
     g.font = '16px sans-serif';
     g.fillText(storyFight?'Aguarde…':'Toque em Reiniciar', 400, 240);
   }
-  if(c.arena) {msg.textContent=fightNotes[c.arena][0];return;}
-  msg.textContent = c.wave ? "V0.0.127 • Leva "+c.wave+"/3 • A tiro • B alvo" : "V0.0.127 • A disparar • B trocar alvo";
+  if(c.arena) {msg.textContent=c.arena==='warden'?'O moinho':fightNotes[c.arena][0];return;}
+  if(storyFight){msg.textContent='Cerco  •  Leva '+c.wave+'/3';return;}
+  msg.textContent = c.wave ? "V0.0.128 • Leva "+c.wave+"/3 • A tiro • B alvo" : "V0.0.128 • A disparar • B trocar alvo";
 }

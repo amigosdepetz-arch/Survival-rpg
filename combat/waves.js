@@ -88,10 +88,10 @@ function drawSupplies(s,dt) {
   g.textAlign='left';
   if (s.drop) {
     g.fillStyle='#0d1721e8';
-    g.fillRect(24,54,223,42);
-    drawItem(s.drop.slot,46,75,38);
+    g.fillRect(16,106,223,42);
+    drawItem(s.drop.slot,38,127,38);
     g.fillStyle='#ffdd97';
-    g.fillText('+1 '+supplies[s.drop.slot][0],70,80,172);
+    g.fillText('+1 '+supplies[s.drop.slot][0],62,132,172);
     s.drop.time-=dt;
     if (s.drop.time<=0) s.drop=null;
   }

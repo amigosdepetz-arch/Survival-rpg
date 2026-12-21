@@ -34,7 +34,7 @@ function ending() {
   openPage({tag:'CAPÍTULO  I    /    CONCLUÍDO',title:'Silêncio no Cedro',end:true,
     body:'A roda para. Pela primeira vez em trinta anos, a água corre livre. No rádio, Inês sussurra “obrigada”. Depois, uma segunda voz chama do outro lado da serra.',
     reward:chapter.kills+' derrotados     •     '+n+' de '+Object.keys(writings).length+' registros     •     '+Math.floor(chapter.seconds/60)+' min',
-    actions:[['Reler registros',()=>archive(0,ending)],['Menu inicial',showTitle]]});
+    actions:[['Reler registros',()=>archive(0,ending)],['Combates',practiceMenu],['Menu inicial',showTitle]]});
 }
 function journal() {
   const [,where,,task]=nextTask(),point=goalPoint();
@@ -88,11 +88,15 @@ function brakePuzzle() {
 }
 function pauseChapter() {
   if(!chapter||page||kit.bagOpen||battleState?.bagOpen||battleState?.grab||battleState?.gate) return;
+  if(practice)return openPage({tag:'TREINO',title:'Combate pausado',body:'O treino não altera a campanha.',
+    actions:[['Sair do treino',leavePractice],['Recomeçar',()=>startPractice(storyFight)],['Retomar',closePage]]});
   saveChapter();
   openPage({tag:'PAUSA    /    CAPÍTULO I',title:'O Último Sino',
     body:storyFight?'O último salvamento foi feito antes do combate.':'Seu progresso inclui os itens, os registros e o lugar em que você parou.',
     reward:persistent?'Progresso salvo':'Armazenamento indisponível • progresso apenas nesta sessão',
-    actions:[['Menu inicial',showTitle],['Retomar',closePage]]});
+    actions:[['Menu inicial',showTitle],...storyFight?[]:[
+      ['Combates',practiceMenu],[debug?'Ocultar limites':'Ver limites',()=>{debug=debug?0:1;closePage();}]
+    ],['Retomar',closePage]]});
 }
 function drawPage(now) {
   const p=page;
@@ -124,7 +128,7 @@ function drawPage(now) {
     ink('O Último Sino',50,169,58,paleInk,'left',580,true);
     shade(55,196,68,2,'#cca564');ink('VALE DO CEDRO',55,228,15,goldInk);
     if(p.detail)ink('Última parada   ·   '+p.detail,56,295,15);
-    ink('V0.0.127',748,421,12,'#c3baa6','right');
+    ink('V0.0.128',748,421,12,'#c3baa6','right');
   } else {
     const art=p.end?chapterArt.title:bg;
     if(art.naturalWidth)g.drawImage(art,0,0,800,450);
@@ -183,6 +187,7 @@ function drawRoute(cx,cy,now) {
   for(const p of chapterMaps[chapter.map].points) {
     const a=(p[0]-cx)*worldZoom,b=(p[1]-cy)*worldZoom;
     const active=target===p;
+    if(['herbBox','shellBox','roadsup','stump'].includes(p[2]))continue;
     if (!active && (chapter.flags[p[2]]||Math.hypot(x-p[0],y-p[1])*worldZoom>260))continue;
     if (active && (a<24 || a>776 || b<62 || b>413)) {
       const step=path[Math.min(9,path.length-1)];
@@ -200,7 +205,8 @@ function drawRoute(cx,cy,now) {
   const hint=near?'A   ·   '+near[3]:'B   ·   Diário e mapa';
   shade(258,399,284,34,'#091013db');lineBox(258,399,284,34,'#85714a');
   ink(hint,400,422,16,near?goldInk:paleInk,'center',268);
-  msg.textContent=chapterMaps[chapter.map].name+'   •   '+kit.hp+' PV';
+  msg.textContent=chapterMaps[chapter.map].name;
+  lifeBar(16,49,165,kit.hp/100,true);
   g.restore();
 }
 function scoreTick(now) {
@@ -249,4 +255,37 @@ function guidePath(goal){
   }
   if(best>85)return guidance.path=makeRoute(goal);
   return path.slice(nearest);
+}
+
+// The crates sit outside the road polygon. Their fronts face the walkable edge.
+function drawCaches(cx,cy) {
+  g.save();
+  if(chapter.map==='road'){
+    for(const [a,b,id] of chapterMaps.road.points){
+      const slot={herbBox:0,shellBox:5,roadsup:4}[id];
+      if(slot===undefined)continue;
+      const open=chapter.flags[id];
+      shade(a-25,b-5,52,8,'#110a05ac');
+      // Reuse the wood and lighting from the crate next to the guardhouse.
+      if(clearingArt.naturalWidth){
+        g.save();
+        g.translate(a-21,b-44);
+        g.scale(.63,.63);
+        g.beginPath();
+        [[0,11],[41,0],[88,14],[87,38],[61,47],[60,74],[1,59]].forEach(([u,v],i)=>
+          i?g.lineTo(u,v):g.moveTo(u,v));
+        g.closePath();g.clip();
+        g.drawImage(clearingArt,1192,263,90,76,0,0,90,76);
+        if(open){
+          g.fillStyle='#170f09';
+          g.beginPath();g.moveTo(9,13);g.lineTo(41,4);g.lineTo(79,15);g.lineTo(52,25);g.closePath();g.fill();
+        }
+        g.restore();
+      }
+      if(!open)drawItem(slot,a+5,b-45,34);
+    }
+  }else if(chapter.map==='clearing'&&!chapter.flags.stump){
+    drawItem(6,1187-cx,389-cy,39);
+  }
+  g.restore();
 }

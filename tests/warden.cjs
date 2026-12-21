@@ -1,5 +1,5 @@
 const {run,assert,math}=require('./harness.cjs');
-run("launchChapter();closePage();travelTo('mill');beginFight('warden');frame(900);const boss=battleState.enemies[0]");
+run("launchChapter();closePage();x=478;y=231;chapterAction();closePage();useSupply(kit,5);travelTo('mill');beginFight('warden');frame(900);const boss=battleState.enemies[0]");
 math.random=()=>0;
 assert.equal(run('boss.hp'),380);
 run("boss.d=1;boss.charge=.9;selectedRegion=1; fireWeapon()");
