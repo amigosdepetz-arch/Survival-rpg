@@ -1,6 +1,6 @@
 # Survival RPG
 
-RPG de terror em 2D para celular na horizontal. A V0.0.129 traz o primeiro capítulo jogável, **O Último Sino**. Abra Nova partida ou Continuar. O primeiro toque ativa o áudio. Use o botão Som ligado para silenciar. Na exploração ou no combate, toque em Itens, escolha o ícone e toque em Usar ou Combinar. Voltar retoma o combate.
+RPG de terror em 2D para celular na horizontal. A V0.0.130 traz o primeiro capítulo jogável, **O Último Sino**. Abra Nova partida ou Continuar. O primeiro toque ativa o áudio. Use o botão Som ligado para silenciar. Na exploração ou no combate, toque em Itens, escolha o ícone e toque em Usar ou Combinar. Voltar retoma o combate.
 
 **Para retomar em outra conversa, comece pelo [guia de continuidade](docs/RETOMADA.md).** Consulte também as [mecânicas](docs/mecanicas.md), o [balanceamento](docs/balanceamento.md) e o [histórico](CHANGELOG.md).
 

@@ -183,7 +183,8 @@ function drawWorld(travel, moving) {
       g.strokeStyle = color;
       g.stroke();
     }
-    for (const path of fixed ? [fixed] : inVillage ? paths : [clearingPath]) outline(path, '#00ff88', '#00ff8815');
+    if(inVillage)drawVillageBorder(cx,cy);
+    else outline(fixed||clearingPath,'#00ff88','#00ff8815');
     if(!fixed) for (const p of inVillage ? obstacles : clearingObstacles) outline(p, '#ff4040', '#ff404044');
     g.strokeStyle = '#ffff00';
     g.beginPath();
@@ -253,4 +254,32 @@ function drawExit(cx,cy) {
   g.textAlign='center';
   g.fillText(inVillage?'Clareira ↓':'↖ Vila',sx,sy+5);
   g.restore();
+}
+
+// Cache the external edges only. Individual path seams aren't walls.
+let villageBorder;
+function drawVillageBorder(cx,cy){
+  if(!villageBorder){
+    villageBorder=[];
+    for(const poly of paths)poly.forEach(([a,b],i)=>{
+      const [u,v]=poly[(i+1)%poly.length];
+      const n=Math.max(1,Math.ceil(Math.hypot(u-a,v-b)/2));
+      const dx=(u-a)/n,dy=(v-b)/n;
+      let start=null;
+      for(let j=0;j<=n;j++){
+        const px=a+(j+.5)*dx,py=b+(j+.5)*dy;
+        const outside=j<n&&!paths.some(other=>other!==poly&&inside(px,py,other));
+        if(outside && start===null)start=j;
+        if(!outside && start!==null){
+          villageBorder.push([a+dx*start,b+dy*start,a+dx*j,b+dy*j]);
+          start=null;
+        }
+      }
+    });
+  }
+  g.beginPath();
+  for(const [a,b,u,v] of villageBorder){
+    g.moveTo(a-cx,b-cy);g.lineTo(u-cx,v-cy);
+  }
+  g.strokeStyle='#00ff88';g.lineWidth=1.25;g.stroke();
 }

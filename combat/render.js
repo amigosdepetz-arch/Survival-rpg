@@ -147,5 +147,5 @@ function renderBattle(c, now, approach = null) {
   }
   if(c.arena) {msg.textContent=c.arena==='warden'?'O moinho':fightNotes[c.arena][0];return;}
   if(storyFight){msg.textContent='Cerco  •  Leva '+c.wave+'/3';return;}
-  msg.textContent = c.wave ? "V0.0.129 • Leva "+c.wave+"/3 • A tiro • B alvo" : "V0.0.129 • A disparar • B trocar alvo";
+  msg.textContent = c.wave ? "V0.0.130 • Leva "+c.wave+"/3 • A tiro • B alvo" : "V0.0.130 • A disparar • B trocar alvo";
 }

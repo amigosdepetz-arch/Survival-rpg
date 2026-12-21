@@ -282,3 +282,7 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 ## V0.0.129 — Inscrição do badalo
 - A charada permanece no altar durante os quatro toques e nas novas tentativas.
 - Diário → Registros guarda a inscrição a partir da coleta no poço, inclusive em partidas anteriores.
+
+## V0.0.130 — Trilha da vila
+- Ajustes no acesso sul, ponte, praça, botica e saída norte. Linhas internas de junção ocultas.
+- Cinco coletas únicas. Ícones dourados e indicação do item ao aproximar.

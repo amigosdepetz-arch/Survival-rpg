@@ -139,6 +139,11 @@ function chapterAction() {
   if(id==='angel'&&!f.graves) return fightIntro('graves');
   if(f[id]) return showNote(p[3],'Você já recolheu tudo aqui.');
   const finds={
+    trailHerb:['Uma erva cresceu na margem úmida da trilha.',0,1],
+    trailAmmo:['Uma caixa de balas junto à cerca da ponte.',4,1],
+    trailShell:['Um cartucho intacto entre as pedras da praça.',5,1],
+    trailCoin:['Duas moedas esquecidas junto às caixas da botica.',7,2],
+    trailRed:['Uma erva vermelha no caminho do cemitério.',1,1],
     herbBox:['Entre as tábuas, uma erva ainda fresca.',0,1],
     shellBox:['Dois cartuchos secos, protegidos por um pano encerado.',5,2],
     roadsup:['Na caixa do fiscal, há balas embrulhadas em jornal.',4,1],

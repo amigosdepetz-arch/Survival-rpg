@@ -130,7 +130,7 @@ function drawPage(now) {
     ink('O Último Sino',50,169,58,paleInk,'left',580,true);
     shade(55,196,68,2,'#cca564');ink('VALE DO CEDRO',55,228,15,goldInk);
     if(p.detail)ink('Última parada   ·   '+p.detail,56,295,15);
-    ink('V0.0.129',748,421,12,'#c3baa6','right');
+    ink('V0.0.130',748,421,12,'#c3baa6','right');
   } else {
     const art=p.end?chapterArt.title:bg;
     if(art.naturalWidth)g.drawImage(art,0,0,800,450);
@@ -182,6 +182,9 @@ c.onclick=e=>{
 if (typeof window.addEventListener==='function') showTitle();
 window.addEventListener?.('pagehide',saveChapter);
 
+const lootIcons={trailHerb:0,trailAmmo:4,trailShell:5,trailCoin:7,trailRed:1,
+  herbBox:0,shellBox:5,roadsup:4,stump:6,chest:5,barn:0,farmsup:4,millbag:2,
+  painter:6,baker:7,recipe:1,farmNote:3,graveNote:5};
 function drawRoute(cx,cy,now) {
   const target=goalPoint(),near=nearestPoint();
   const path=guidePath(target);
@@ -189,7 +192,19 @@ function drawRoute(cx,cy,now) {
   for(const p of chapterMaps[chapter.map].points) {
     const a=(p[0]-cx)*worldZoom,b=(p[1]-cy)*worldZoom;
     const active=target===p;
-    if(['herbBox','shellBox','roadsup','stump'].includes(p[2]))continue;
+    const id=p[2],slot=lootIcons[id];
+    if(slot!==undefined && !chapter.flags[id]){
+      const box=['herbBox','shellBox','roadsup'].includes(id);
+      const left=id==='stump'?a+1:box?a+5:a;
+      const top=id==='stump'?b-58:box?b-45:b-23;
+      const r=near===p?23:20;
+      g.beginPath();g.arc(left,top,r,0,Math.PI*2);
+      g.fillStyle='#100e09df';g.fill();
+      g.strokeStyle=near===p?'#fff5bf':'#e8b455';g.lineWidth=2;g.stroke();
+      drawItem(slot,left,top,r*1.85);
+      ink('✦',left+r-3,top-r+8,16+2*Math.sin(now/400),'#ffed9c','center');
+      continue;
+    }
     if (!active && (chapter.flags[p[2]]||Math.hypot(x-p[0],y-p[1])*worldZoom>260))continue;
     if (active && (a<24 || a>776 || b<62 || b>413)) {
       const step=path[Math.min(9,path.length-1)];
@@ -204,7 +219,9 @@ function drawRoute(cx,cy,now) {
       if(active)ink('!',a,top+5,14,'#ffdf96','center');
     }
   }
-  const hint=near?'A   ·   '+near[3]:'B   ·   Diário e mapa';
+  const slot=lootIcons[near?.[2]];
+  const hint=slot!==undefined&&!chapter.flags[near[2]]?
+    'A  ·  '+(writings[near[2]]?'Examinar':'Pegar')+' '+supplies[slot][0]:near?'A   ·   '+near[3]:'B   ·   Diário e mapa';
   shade(258,399,284,34,'#091013db');lineBox(258,399,284,34,'#85714a');
   ink(hint,400,422,16,near?goldInk:paleInk,'center',268);
   msg.textContent=chapterMaps[chapter.map].name;
@@ -284,10 +301,8 @@ function drawCaches(cx,cy) {
         }
         g.restore();
       }
-      if(!open)drawItem(slot,a+5,b-45,34);
+
     }
-  }else if(chapter.map==='clearing'&&!chapter.flags.stump){
-    drawItem(6,1187-cx,389-cy,39);
   }
   g.restore();
 }

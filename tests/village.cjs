@@ -25,3 +25,21 @@ for (const [x,y,d] of [[350,540,1],[600,492,-1]]) {
 }
 assert(valid(759,495) && valid(869,521));
 console.log('PASS: '+reached.length+' connected samples, eight doors, exits, obstacles and two-way bridge');
+
+for(const [a,b] of [[191,669],[398,529],[141,767],[1085,302],[762,398],[812,136],[796,40]]){
+  assert(valid(a,b)&&reached.some(([u,v])=>Math.hypot(u-a,v-b)<6),'Trail '+[a,b]);
+}
+run("launchChapter();closePage();travelTo('village')");
+for(const [a,b,id] of run("chapterMaps.village.points.filter(p=>p[2].startsWith('trail'))")){
+  const [u,v]=reached.find(([u,v])=>Math.hypot(u-a,v-b)<14);
+  run('x='+u+';y='+v);
+  assert.equal(run('nearestPoint()[2]'),id);
+  const stock=()=>run('kit.stock[lootIcons.'+id+']');
+  const before=stock();
+  run('chapterAction();closePage()');
+  assert(stock()>before);
+  assert.notEqual(run('nearestPoint()?.[2]'),id);
+}
+run('launchChapter(backup)');
+assert(run("chapterMaps.village.points.filter(p=>p[2].startsWith('trail')).every(p=>chapter.flags[p[2]])"));
+console.log('PASS: six screenshots, northern trail, five unique pickups and reload');

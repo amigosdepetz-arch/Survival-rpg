@@ -21,7 +21,9 @@ const chapterMaps={
   },
   village:{
     name:'Vila do Cedro',spawn:[158,835],
-    points:[[194,896,'backTrail','Clareira'],[232,503,'bridgeNote','Porta da ponte'],[708,307,'weaver','Casa da tecelã'],[1006,294,'toShop','Botica'],[1334,262,'toChapel','Capela'],[1280,514,'painter','Casa azul'],[796,719,'baker','Casa do padeiro'],[1380,689,'barn','Celeiro'],[1592,461,'toFarm','Fazenda'],[991,440,'well','Poço',92],[803,101,'toGraves','Cemitério'],[1134,891,'south','Estrada sul']]
+    points:[[125,733,'trailHerb','Erva verde',50],[307,559,'trailAmmo','Munição de pistola',50],
+      [665,441,'trailShell','Cartucho da 12',52],[1063,303,'trailCoin','Moedas antigas',47],
+      [816,164,'trailRed','Erva vermelha',46],[194,896,'backTrail','Clareira'],[232,503,'bridgeNote','Porta da ponte'],[708,307,'weaver','Casa da tecelã'],[1006,294,'toShop','Botica'],[1334,262,'toChapel','Capela'],[1280,514,'painter','Casa azul'],[796,719,'baker','Casa do padeiro'],[1380,689,'barn','Celeiro'],[1592,461,'toFarm','Fazenda'],[991,440,'well','Poço',92],[795,60,'toGraves','Cemitério'],[1134,891,'south','Estrada sul']]
   },
   shop:{
     name:'Botica',spawn:[403,378],
