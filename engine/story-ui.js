@@ -30,10 +30,10 @@ function showTitle() {
   openPage({title:'O Último Sino',titleScreen:true,actions,detail:data?chapterMaps[data.story.map].name:''});
 }
 function ending() {
-  const n=Object.keys(writings).filter(id=>chapter.flags[id]).length;
+  const n=Object.keys(writings).filter(id=>chapter.flags[id]).length+Number(!!chapter.flags.well);
   openPage({tag:'CAPÍTULO  I    /    CONCLUÍDO',title:'Silêncio no Cedro',end:true,
     body:'A roda para. Pela primeira vez em trinta anos, a água corre livre. No rádio, Inês sussurra “obrigada”. Depois, uma segunda voz chama do outro lado da serra.',
-    reward:chapter.kills+' derrotados     •     '+n+' de '+Object.keys(writings).length+' registros     •     '+Math.floor(chapter.seconds/60)+' min',
+    reward:chapter.kills+' derrotados     •     '+n+' de '+(Object.keys(writings).length+1)+' registros     •     '+Math.floor(chapter.seconds/60)+' min',
     actions:[['Reler registros',()=>archive(0,ending)],['Combates',practiceMenu],['Menu inicial',showTitle]]});
 }
 function journal() {
@@ -49,9 +49,11 @@ function mapPage() {
   openPage({map:true,title:def.name,actions:[['Diário',journal],['Voltar',closePage]]});
 }
 function archive(i,back) {
-  const list=Object.keys(writings).filter(id=>chapter.flags[id]);
+  const list=Object.keys(writings).filter(id=>chapter.flags[id]).map(id=>writings[id]);
+  // The inscription belongs to the clapper, including in earlier saves.
+  if(chapter.flags.well)list.unshift(['Inscrição do badalo',bellClue]);
   if(!list.length)return showNote('Registros','Nenhuma pista encontrada ainda.','',back);
-  const [title,body]=writings[list[i]];
+  const [title,body]=list[i];
   openPage({tag:'REGISTRO    '+(i+1)+'  /  '+list.length,title,body,
     actions:[['Anterior',()=>archive((i+list.length-1)%list.length,back)],['Próximo',()=>archive((i+1)%list.length,back)],['Voltar',back]]});
 }
@@ -70,13 +72,13 @@ function bellPuzzle(seq,feedback='') {
     sound(['lowBell','midBell','highBell'][i]);
     const a=[...seq,i];
     if(a.length<4) return bellPuzzle(a);
-    if(a.join('')!=='1021') return bellPuzzle([],'A trava voltou ao início. Releia a inscrição.');
+    if(a.join('')!=='1021') return bellPuzzle([],'Tente de novo. O sino do meio abre e encerra a sequência.');
     mark('bells');sound('latch',.42);
     showNote('A quarta nota','Uma pequena chave desliza para fora do altar. A porta do cemitério, ao norte da praça, tem a mesma marca.','Chave do cemitério adquirida');
   }
   openPage({tag:'CAPELA    /    O BADALO',title:'Quatro toques',
-    body:'O do meio abre e encerra. Entre os dois toques, do mais grave ao mais agudo.\n\n'+[0,1,2,3].map(i=>names[seq[i]]||' — ').join('       '),
-    reward:feedback,actions:[...names.map((n,i)=>[n,()=>ring(i)]),['Voltar',closePage]]});
+    body:bellClue+'\n\n'+[0,1,2,3].map(i=>names[seq[i]]||' — ').join('       '),
+    reward:feedback||'O do meio abre e encerra. Entre eles, do mais grave ao mais agudo.',actions:[...names.map((n,i)=>[n,()=>ring(i)]),['Voltar',closePage]]});
 }
 function brakePuzzle() {
   openPage({tag:'MOINHO    /    O FREIO',title:'A última volta',brake:performance.now(),beat:0,
@@ -128,7 +130,7 @@ function drawPage(now) {
     ink('O Último Sino',50,169,58,paleInk,'left',580,true);
     shade(55,196,68,2,'#cca564');ink('VALE DO CEDRO',55,228,15,goldInk);
     if(p.detail)ink('Última parada   ·   '+p.detail,56,295,15);
-    ink('V0.0.128',748,421,12,'#c3baa6','right');
+    ink('V0.0.129',748,421,12,'#c3baa6','right');
   } else {
     const art=p.end?chapterArt.title:bg;
     if(art.naturalWidth)g.drawImage(art,0,0,800,450);

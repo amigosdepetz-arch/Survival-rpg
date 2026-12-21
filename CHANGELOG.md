@@ -278,3 +278,7 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 - Menu de treino para os quatro confrontos, inclusive no desfecho. Vida, munição e recompensas isoladas.
 - Mochila vazia em partida nova, suprimentos na estrada e na clareira. Sons sintetizados para uso e equipamento.
 - Ciclo de 64 pixels nas oito direções, dois passos por ciclo. Interações de coleta encerradas após uso.
+
+## V0.0.129 — Inscrição do badalo
+- A charada permanece no altar durante os quatro toques e nas novas tentativas.
+- Diário → Registros guarda a inscrição a partir da coleta no poço, inclusive em partidas anteriores.

@@ -1,4 +1,5 @@
 // Campaign state is separate from the isolated combat lab.
+const bellClue='“Começo e termino no meio. Desço ao fundo, subo ao céu.”';
 const saveKey='cedro.chapter1.v1';
 let chapter=null, page=null, backup=null, storyFight='', fadeAt=0, lastScore=0;
 const fieldKeys=['ammo','shotgunAmmo','weapon','precise','boost','hp','stock','slot'];
@@ -148,7 +149,7 @@ function chapterAction() {
     farmsup:['Uma caixa de munição escapou da chuva.',4,2],
     millbag:['Um estojo de primeiros socorros e um recado. “Guarde para o Vigia.”',2,1],
     rope:['A corda ainda está firme. Agora posso alcançar o fundo do poço da vila.'],
-    well:['O balde traz uma peça pesada de bronze. Há uma inscrição no metal.\n\n“Começo e termino no meio. Desço ao fundo, subo ao céu.”'],
+    well:['O balde traz uma peça pesada de bronze. Há uma inscrição no metal.\n\n'+bellClue],
     angel:['Uma manivela de ferro repousa aos pés da estátua. Ela cabe na fechadura do portão ao norte.']
   };
   const [body,slot,qty]=finds[id];
