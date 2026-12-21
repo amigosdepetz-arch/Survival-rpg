@@ -286,3 +286,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 ## V0.0.130 — Trilha da vila
 - Ajustes no acesso sul, ponte, praça, botica e saída norte. Linhas internas de junção ocultas.
 - Cinco coletas únicas. Ícones dourados e indicação do item ao aproximar.
+
+## V0.0.131 — Piso dos combates
+- Fazenda, cemitério e moinho têm projeção própria, com a mira ligada à mesma posição. Ajuste de enquadramento do protagonista nessas arenas e sombras de contato.

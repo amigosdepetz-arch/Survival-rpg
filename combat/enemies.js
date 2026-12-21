@@ -26,13 +26,22 @@ function visibleDistance(z) {
   return p.swingSeconds ? z.d - (p.attackReach - p.strikeDistance) * lunge(z) : z.d;
 }
 
+// Foot lines measured on the 800 x 450 backgrounds, below the gate or back wall.
+const battleFloor={
+  farm:{far:255,scale:.93},
+  graves:{far:273,scale:.97},
+  warden:{far:263,scale:1.16}
+};
 function enemyGeometry(z) {
   const q = Math.max(0, Math.min(1, (4 - visibleDistance(z)) / 4)),
     p = q * (1.65 - .65 * q),
-    s = .78 + 1.58 * p;
+    floor=battleFloor[z.arena],
+    start=floor?.scale ?? .78,
+    feet=floor?.far ?? 192.32,
+    s=start+(2.36-start)*p;
   return {
     x: 400 + z.lane * (80 + q * 125) * (1 - .28 * lunge(z)),
-    y: 192.32 + p * 230 - 144 * s,
+    y: feet + p * (422.32-feet) - 144 * s,
     s
   };
 }

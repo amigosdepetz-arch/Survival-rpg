@@ -28,6 +28,18 @@ function lifeBar(left,top,width,fraction,player=false){
   g.restore();
 }
 
+function contactShadow(a,z){
+  const wide=z.boss?42:z.fall||z.death?36:24;
+  g.save();
+  for(const [r,opacity] of [[1,.36],[.66,.42]]){
+    g.beginPath();
+    g.ellipse(a.x,a.y+140*a.s,wide*r*a.s,6*r*a.s,0,0,Math.PI*2);
+    g.fillStyle='rgba(10,6,4,'+opacity+')';
+    g.fill();
+  }
+  g.restore();
+}
+
 function renderBattle(c, now, approach = null) {
   const scene=c.arena?chapterArt[({farm:'field',graves:'tombs',warden:'forge'})[c.arena]]:battleBg;
   if (scene.complete && scene.naturalWidth) g.drawImage(scene, 0, 0, 800, 450);else {
@@ -37,12 +49,14 @@ function renderBattle(c, now, approach = null) {
   if (c.wave && !c.arena) drawGate(c.gate?.frame || 0);
   for (let z of [...c.enemies].sort((a, b) => visibleDistance(b) - visibleDistance(a))) {
     if (approach && z.id === approach.id) continue;
+    const a=enemyGeometry(z);
+    if(z.hp>0 || z.boss || (z.death && (!c.gate || c.gate.time<deathDuration)))contactShadow(a,z);
     if (z.hp <= 0) {
       if(z.boss){drawWarden(z,enemyGeometry(z));continue;}
       if (z.death && (!c.gate || c.gate.time < deathDuration)) drawDeath(z, enemyGeometry(z));
       continue;
     }
-    let a = enemyGeometry(z);
+
     g.save();
     if ('filter' in g && z.hit > 0) g.filter = 'brightness(1.5)';
     if(z.boss)drawWarden(z,a);else drawEnemy(z, a, (z.startDistance - z.d) / 4, z.d > enemyClasses[z.kind].attackReach && z.stun <= 0 && !c.end);
@@ -56,8 +70,12 @@ function renderBattle(c, now, approach = null) {
   if (!approach && !c.gate && !c.end) selectTarget(dx + (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), dy + (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0), now);
   const point = aimPoint(z);
   g.save();
+  // Leave the distant ground visible above the foreground silhouette.
+  if(c.arena){
+    g.translate(400,450);g.scale(.70,.70);g.translate(-400,-450);
+  }
   // Keep the middle lane visible when aiming low or watching a reaction.
-  if (!approach && ((z.lane === 0 && point.y > 195) ||
+  if (!approach && ((z.lane === 0 && point.y > (c.arena?267:195)) ||
       c.enemies.some(o => o.lane === 0 && (o.fall || o.death?.t < deathDuration)))) {
     g.globalAlpha = .32;
   }
@@ -147,5 +165,5 @@ function renderBattle(c, now, approach = null) {
   }
   if(c.arena) {msg.textContent=c.arena==='warden'?'O moinho':fightNotes[c.arena][0];return;}
   if(storyFight){msg.textContent='Cerco  •  Leva '+c.wave+'/3';return;}
-  msg.textContent = c.wave ? "V0.0.130 • Leva "+c.wave+"/3 • A tiro • B alvo" : "V0.0.130 • A disparar • B trocar alvo";
+  msg.textContent = c.wave ? "V0.0.131 • Leva "+c.wave+"/3 • A tiro • B alvo" : "V0.0.131 • A disparar • B trocar alvo";
 }

@@ -2,7 +2,7 @@
 
 ## Ponto de partida
 
-- V0.0.130 em main. Capítulo I completo. Ler [roteiro técnico](capitulo1.md) antes de alterar o fluxo. Mantida a luta da clareira com ameaça 3, 5 e 6.
+- V0.0.131 em main. Capítulo I completo. Ler [roteiro técnico](capitulo1.md) antes de alterar o fluxo. Mantida a luta da clareira com ameaça 3, 5 e 6.
 - Colisões da vila ajustadas ao piso. Verificar acessos com node tests/village.cjs e conferir a sobreposição das duas chaminés ao sair da ponte.
 - O jogo começa na estrada. A clareira dá acesso à casa e à vila. Na exploração, A interage e B abre o diário. Salvamento local automático.
 - Efeitos em engine/audio.js. Testar o primeiro toque, volume e retomada do áudio no iPhone.
@@ -32,5 +32,6 @@ Leia [mecânicas](mecanicas.md) e [balanceamento](balanceamento.md), confirme os
 - Rodar também `node tests/playtest.cjs`. O sinalizador debug em engine/collisions.js só controla a exibição. Verde indica piso, vermelho indica bloqueio, amarelo marca os pés.
 - Menu → Combates ou Combates no desfecho. O modo practice impede que o treino salve sobre o capítulo.
 - A pistola vem carregada. Os cartuchos da estrada passam pelo inventário. Saves antigos mantêm seus itens. A chave cedro.chapter1.v1 permanece igual.
-- A inscrição do badalo usa a marca well desde a V0.0.130. Conferir com `node tests/bells.cjs`.
+- A inscrição do badalo usa a marca well desde a V0.0.129. Conferir com `node tests/bells.cjs`.
 - V0.0.130 — tests/village.cjs cobre os seis pontos de referência, os dois sentidos da ponte e as cinco coletas da vila.
+- V0.0.131 — battleFloor em combat/enemies.js define a altura inicial dos pés e a escala por arena. Rodar node tests/floor.cjs após ajustar a perspectiva.

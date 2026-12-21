@@ -11,7 +11,7 @@ function storyBattle() {
   s.enemies=ids.map((kind,id)=>{
     const lane=ids.length===1?0:id-1, boss=storyFight==='warden';
     const hp=boss?380:enemyClasses[kind].hp;
-    return {...s.enemies[0],boss,id,kind,lane,phaseOffset:id*2,hp,maxHp:hp};
+    return {...s.enemies[0],arena:s.arena,boss,id,kind,lane,phaseOffset:id*2,hp,maxHp:hp};
   });
   s.threat=s.enemies.reduce((n,z)=>n+(z.boss?9:enemyClasses[z.kind].threat),0);
   s.log=storyFight==='warden'?'Mire na fenda do elmo':'A disparar   •   B trocar alvo';
