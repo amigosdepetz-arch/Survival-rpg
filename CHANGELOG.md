@@ -293,3 +293,7 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 ## V0.0.132 — Reforços
 - Seis inimigos na fazenda e nove no cemitério, em grupos de três na campanha e no treino. Vida e inventário passam de uma leva à outra.
 - Ajuste da reserva de munição e contagem de vitórias por formação.
+
+## V0.0.133 — Marcha do Cedro
+- Rota de tiro tático com 24 inimigos em quatro fases, transições a pé e retomada independente.
+- Acorrentado, Ceifador e Carrasco com golpes, tempos, vida e sprites específicos.

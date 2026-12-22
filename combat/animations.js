@@ -133,6 +133,7 @@ function drawAttack(z, a, frame) {
 }
 
 function drawEnemy(z, a, q, moving) {
+  if(extraRows[z.kind]!==undefined)return drawExtra(z,a,q,moving);
   if (fallReady(z)) return drawFall(z, a);
   if (drawAttack(z, a, attackFrame(z))) return true;
   if (z.kind === 'fork') return drawForkVillager(a, q, moving, z.phaseOffset);
@@ -195,6 +196,7 @@ const deathStarts = [0, .15, .32, .54, .70, .85];
 const deathDuration = 1.25;
 
 function drawDeath(z, a) {
+  if(extraRows[z.kind]!==undefined)return drawExtra(z,a,0,false);
   const sheet = armedReactions[z.kind];
   if (!reactionReady(sheet || deathSheet, sheet ? 1920 : 960)) return;
   const phase = deathStarts.findLastIndex(start => z.death.t >= start);

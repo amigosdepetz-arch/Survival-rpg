@@ -189,6 +189,7 @@ function beginFight(id) {
 }
 function finishFight() {
   const id=storyFight, s=battleState;
+  if(sortie)return resultRoute(s);
   if(practice) {
     const result=s.end;
     resetEncounter();storyFight='';

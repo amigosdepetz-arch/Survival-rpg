@@ -57,6 +57,7 @@ const attackOffsets = {
 };
 
 function enemyPoints(z) {
+  if(extraRows[z.kind]!==undefined)return extraPoints(z);
   if(z.boss){
     const pose=wardenPose(z);
     const marks=[[0,pose===4?54:pose===3?33:15],[-30,pose===3?30:53],[30,pose===3?32:53],[0,65],[-17,98],[17,98],[-20,132],[20,132]];

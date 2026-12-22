@@ -67,6 +67,7 @@ function resetEncounter() {
   k.style.transform = 'none';
 }
 document.querySelector('#reset').onclick = () => {
+  if(sortie)return pauseRoute();
   if(chapter)return pauseChapter();
   resetEncounter();
   enterMap(false,clearingStart);

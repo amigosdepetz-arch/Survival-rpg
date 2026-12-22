@@ -63,7 +63,7 @@ function tickGate(s,dt,now) {
     if (previous===4 && transition.frame===3) sound('close');
     if (previous===1 && !transition.frame) sound('latch');
   }
-  transition.next??=s.arena?storyBattle(s.wave+1,s.arena):createBattle(s.wave+1);
+  transition.next??=s.arena?storyBattle(s.wave+1,s.arena):tacticalFormation(createBattle(s.wave+1));
   const next=transition.next;
   if (t>=gateTiming.end) {
     for (const key of ['hp','ammo','shotgunAmmo','weapon','stock','slot','precise','boost']) next[key]=s[key];

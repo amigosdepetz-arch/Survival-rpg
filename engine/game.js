@@ -7,6 +7,7 @@ function frame(now) {
     requestAnimationFrame(frame);
     return;
   }
+  if(sortie?.walk){march(Math.max(0,dt*.016));requestAnimationFrame(frame);return;}
   if(chapter && !practice) {
     chapter.seconds+=dt*.016;
     scoreTick(now);
@@ -82,7 +83,7 @@ function frame(now) {
     keys = {};
     k.style.transform = 'none';
   }
-  msg.textContent = notice || (inVillage ? 'V0.0.132 • Vila' : 'V0.0.132 • Clareira');
+  msg.textContent = notice || (inVillage ? 'V0.0.133 • Vila' : 'V0.0.133 • Clareira');
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

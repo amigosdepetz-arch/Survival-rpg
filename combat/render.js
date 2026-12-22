@@ -163,7 +163,8 @@ function renderBattle(c, now, approach = null) {
     g.font = '16px sans-serif';
     g.fillText(storyFight?'Aguarde…':'Toque em Reiniciar', 400, 240);
   }
+  if(sortie){msg.textContent=stages[sortie.stage][1]+(c.arena==="warden"?" • Chefe":" • "+c.wave+"/"+waveCount(c));return;}
   if(c.arena) {msg.textContent=c.arena==='warden'?'O moinho':fightNotes[c.arena][0]+' · '+c.wave+'/'+waveCount(c);return;}
   if(storyFight){msg.textContent='Cerco  •  Leva '+c.wave+'/3';return;}
-  msg.textContent = c.wave ? "V0.0.132 • Leva "+c.wave+"/3 • A tiro • B alvo" : "V0.0.132 • A disparar • B trocar alvo";
+  msg.textContent = c.wave ? "V0.0.133 • Leva "+c.wave+"/3 • A tiro • B alvo" : "V0.0.133 • A disparar • B trocar alvo";
 }

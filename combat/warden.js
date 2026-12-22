@@ -6,7 +6,7 @@ const chapterGroups={
 function storyBattle(wave=1,arena=storyFight) {
   const ids=chapterGroups[arena]?.[wave-1];
   const s=createBattle(1);
-  if(!ids) return s;
+  if(!ids) return tacticalFormation(s);
   s.wave=wave;
   s.arena=arena;
   s.enemies=ids.map((kind,id)=>{
@@ -16,7 +16,7 @@ function storyBattle(wave=1,arena=storyFight) {
   });
   s.threat=s.enemies.reduce((n,z)=>n+(z.boss?9:enemyClasses[z.kind].threat),0);
   s.log=arena==='warden'?'Mire na fenda do elmo':'A disparar   •   B trocar alvo';
-  return s;
+  return tacticalFormation(s);
 }
 function wardenPose(z) {
   if(z.death) return 5;

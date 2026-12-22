@@ -35,3 +35,10 @@ const enemyClasses = {
     strikeDistance: .35
   }
 };
+
+// Extra formations belong exclusively to the four-stage route.
+Object.assign(enemyClasses,{
+  brute:{...enemyClasses.axe,hp:85,damage:20,moveSpeed: .30,attackReach:.45,strikeDistance:0,swingSeconds:.8,label:'Acorrentado'},
+  reaper:{...enemyClasses.fork,hp:75,damage:20,moveSpeed:.16,attackSeconds:1.45,label:'Ceifador'},
+  hood:{...enemyClasses.axe,hp:110,damage:38,attackSeconds:2.1,swingSeconds:1.24,label:'Carrasco'}
+});

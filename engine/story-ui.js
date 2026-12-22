@@ -27,6 +27,7 @@ function showTitle() {
   const actions=[];
   if(data) actions.push([data.story.flags.finished?'Ver desfecho':'Continuar',()=>launchChapter(data)]);
   actions.push(['Nova partida',data?()=>openPage({title:'Voltar ao começo?',tag:'NOVA PARTIDA',body:'O progresso salvo neste aparelho será substituído.',actions:[['Cancelar',showTitle],['Começar',start]]}):start]);
+  actions.push(['Tiro tático',routeMenu]);
   openPage({title:'O Último Sino',titleScreen:true,actions,detail:data?chapterMaps[data.story.map].name:''});
 }
 function ending() {
@@ -130,7 +131,9 @@ function drawPage(now) {
     ink('O Último Sino',50,169,58,paleInk,'left',580,true);
     shade(55,196,68,2,'#cca564');ink('VALE DO CEDRO',55,228,15,goldInk);
     if(p.detail)ink('Última parada   ·   '+p.detail,56,295,15);
-    ink('V0.0.132',748,421,12,'#c3baa6','right');
+    ink('V0.0.133',748,421,12,'#c3baa6','right');
+  } else if(p.route){
+    drawBriefing(p);
   } else {
     const art=p.end?chapterArt.title:bg;
     if(art.naturalWidth)g.drawImage(art,0,0,800,450);
@@ -157,10 +160,10 @@ function drawPage(now) {
     if(p.reward)ink(p.reward,91,309,15,goldInk,'left',610);
   }
   const start=p.titleScreen?54:p.map?253:90;
-  const total=p.titleScreen?379:p.map?294:620;
+  const total=p.titleScreen?530:p.map?294:620;
   const width=(total+10)/p.actions.length-10, y0=p.map?390:p.titleScreen?318:332;
   p.boxes=p.actions.map(([title,fn],i)=>{
-    const left=start+i*(width+10),active=p.titleScreen?i===0:i===p.actions.length-1;
+    const left=start+i*(width+10),active=p.titleScreen?i===p.actions.length-1:i===p.actions.length-1;
     shade(left,y0,width,48,active?'#d9b77b':'#101e22f7');lineBox(left,y0,width,48);
     ink(title,left+width/2,y0+30,17,active?'#19160e':paleInk,'center',width-12);
     return [left,y0,width,fn];
