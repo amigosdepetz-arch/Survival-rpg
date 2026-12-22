@@ -165,8 +165,8 @@ function chapterAction() {
 }
 const fightNotes={
   guard:['O cerco','Três grupos vigiam a casa. A dispara, B troca o alvo e o analógico muda a região. Quando a barra enche, o tempo desacelera.\n\nA calibre 12 interrompe ataques. Se alguém agarrar você, aperte A na faixa verde.'],
-  farm:['A emboscada','O portão do galpão range. Dois garfos bloqueiam os lados e um homem avança pelo meio. Derrube um deles com um tiro no pé para ganhar tempo.'],
-  graves:['Os coveiros','Dois machados guardam o caminho. Atrás deles, a voz da mulher chama pelo rádio.\n\nUse a mira de precisão para garantir um tiro na testa.'],
+  farm:['A emboscada','Duas levas, seis inimigos. Dois garfos bloqueiam os lados e um homem avança pelo meio. Derrube um deles com um tiro no pé para ganhar tempo.'],
+  graves:['Os coveiros','Três levas, nove inimigos. Recarregue pelo inventário. Atrás deles, a voz da mulher chama pelo rádio.\n\nUse a mira de precisão para garantir um tiro na testa.'],
   warden:['O Vigia do Sino','A armadura resiste à calibre 12. Quando o martelo subir, atire em um braço ou use a 12 para interromper o golpe. A fenda do elmo é o ponto fraco.\n\nAbaixo da metade da vida ele ataca mais rápido.']
 };
 function fightIntro(id) {
@@ -179,7 +179,7 @@ function fightIntro(id) {
 function beginFight(id) {
   closePage(); releaseMovement();
   // Guarantee a viable retry after spending everything in an earlier battle.
-  const reserve={guard:24,farm:14,graves:15,warden:20}[id];
+  const reserve={guard:24,farm:26,graves:36,warden:20}[id];
   if(kit.ammo+kit.stock[4]*6<reserve) kit.ammo=reserve-kit.stock[4]*6;
   saveChapter();
   storyFight=id;
@@ -204,7 +204,7 @@ function finishFight() {
   const held=copyKit(s);
   resetEncounter();
   kit=held;storyFight='';
-  chapter.kills+=({guard:8,farm:3,graves:3,warden:1})[id];
+  chapter.kills+=(chapterGroups[id]||waves).flat().length;
   kit.stock[7]+=2;
   mark(id);
   sound('chime');

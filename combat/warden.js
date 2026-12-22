@@ -1,20 +1,21 @@
 const chapterGroups={
-  farm:['fork','unarmed','fork'],
-  graves:['axe','fork','axe'],
-  warden:['axe']
+  farm:[['fork','unarmed','fork'],['unarmed','axe','unarmed']],
+  graves:[['axe','fork','axe'],['fork','unarmed','axe'],['axe','axe','fork']],
+  warden:[['axe']]
 };
-function storyBattle() {
-  const ids=chapterGroups[storyFight];
+function storyBattle(wave=1,arena=storyFight) {
+  const ids=chapterGroups[arena]?.[wave-1];
   const s=createBattle(1);
   if(!ids) return s;
-  s.arena=storyFight;
+  s.wave=wave;
+  s.arena=arena;
   s.enemies=ids.map((kind,id)=>{
-    const lane=ids.length===1?0:id-1, boss=storyFight==='warden';
+    const lane=ids.length===1?0:id-1, boss=arena==='warden';
     const hp=boss?380:enemyClasses[kind].hp;
     return {...s.enemies[0],arena:s.arena,boss,id,kind,lane,phaseOffset:id*2,hp,maxHp:hp};
   });
   s.threat=s.enemies.reduce((n,z)=>n+(z.boss?9:enemyClasses[z.kind].threat),0);
-  s.log=storyFight==='warden'?'Mire na fenda do elmo':'A disparar   •   B trocar alvo';
+  s.log=arena==='warden'?'Mire na fenda do elmo':'A disparar   •   B trocar alvo';
   return s;
 }
 function wardenPose(z) {

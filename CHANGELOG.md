@@ -289,3 +289,7 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.131 — Piso dos combates
 - Fazenda, cemitério e moinho têm projeção própria, com a mira ligada à mesma posição. Ajuste de enquadramento do protagonista nessas arenas e sombras de contato.
+
+## V0.0.132 — Reforços
+- Seis inimigos na fazenda e nove no cemitério, em grupos de três na campanha e no treino. Vida e inventário passam de uma leva à outra.
+- Ajuste da reserva de munição e contagem de vitórias por formação.

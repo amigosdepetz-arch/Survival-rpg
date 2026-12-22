@@ -70,3 +70,21 @@ run(`for (const group of waves.slice(1)) group.forEach((z,i)=>{
     villagerFrame(e.q,z.phaseOffset)!==villagerFrame(0,z.phaseOffset)) throw Error('handoff');
 })`);
 console.log('PASS: staggered entrances, door clearance, walking cadence and final poses');
+
+for(const [id,count] of [['farm',2],['graves',3]]){
+  run("launchChapter();closePage();practiceMenu();startPractice('"+id+"');tickBattle(900);battleState.hp=71");
+  for(let wave=1;wave<=count;wave++){
+    assert.equal(state().arena,id);
+    assert.equal(state().wave,wave);
+    assert.equal(state().hp,71);
+    assert.equal(state().enemies.length,3);
+    run('for(const z of battleState.enemies){z.hp=0;finishKill(battleState,z)}');
+    if(wave<count){
+      assert(!state().end && state().gate);
+      run('tickGate(battleState,3,3000);tickGate(battleState,4,7000)');
+    }else assert.equal(state().end,'VITÓRIA');
+  }
+  run('finishFight();leavePractice()');
+  assert.equal(run('chapter.kills'),0);
+}
+console.log('PASS: farm and cemetery practice, reinforcements, health and final victory');

@@ -6,6 +6,10 @@ const waves = [
   formation
 ];
 
+function waveCount(s){
+  return s.arena?chapterGroups[s.arena].length:waves.length;
+}
+
 function drawGate(frame) {
   if (!gateArt.naturalWidth) return;
   g.save();
@@ -37,8 +41,11 @@ function gateEntry(z, i, t) {
   const p = (u <= .75 ? u : u-2*(u-.75)**2) / .875;
   const dest = enemyGeometry({...z, d:z.startDistance});
   const scale = .35 + (dest.s-.35)*p;
-  const feet = 156 + (dest.y+144*dest.s-156)*p;
-  const pose = {x:488 + 26*z.lane + (dest.x-488-26*z.lane)*p, y:feet-144*scale, s:scale};
+  // Begin on the dirt road or just in front of the cemetery gate.
+  const fromY=({farm:220,graves:248})[z.arena]??156;
+  const feet=fromY+(dest.y+144*dest.s-fromY)*p;
+  const fromX=(z.arena?400:488)+26*z.lane;
+  const pose = {x:fromX+(dest.x-fromX)*p, y:feet-144*scale, s:scale};
   // Finish on the same foot as the first combat frame, with no phase jump.
   const cycles = 3-z.lane;
   return { pose, q:p*cycles*villagerCycleDistance/230, alpha:ease(u*7) };
@@ -49,13 +56,16 @@ function tickGate(s,dt,now) {
   const transition=s.gate;
   transition.time+=dt;
   const t=transition.time-deathDuration;
-  const previous=transition.frame || 0;
-  transition.frame=gateFrame(t);
-  if (!previous && transition.frame===1) sound('open');
-  if (previous===4 && transition.frame===3) sound('close');
-  if (previous===1 && !transition.frame) sound('latch');
+  if(!s.arena){
+    const previous=transition.frame || 0;
+    transition.frame=gateFrame(t);
+    if (!previous && transition.frame===1) sound('open');
+    if (previous===4 && transition.frame===3) sound('close');
+    if (previous===1 && !transition.frame) sound('latch');
+  }
+  transition.next??=s.arena?storyBattle(s.wave+1,s.arena):createBattle(s.wave+1);
+  const next=transition.next;
   if (t>=gateTiming.end) {
-    const next=createBattle(s.wave+1);
     for (const key of ['hp','ammo','shotgunAmmo','weapon','stock','slot','precise','boost']) next[key]=s[key];
     next.last=now;
     battleState=next;
@@ -64,10 +74,10 @@ function tickGate(s,dt,now) {
     updateWeaponButton(next);
     return renderBattle(next,now);
   }
-  if (t>=0) s.log='Leva '+(s.wave+1)+' de '+waves.length+' • Reforços';
+  if (t>=0) s.log='Leva '+(s.wave+1)+' de '+waveCount(s)+' • Reforços';
   renderBattle(s,now);
   if (t<gateTiming.first) return;
-  waves[s.wave].forEach((z,i)=>{
+  next.enemies.forEach((z,i)=>{
     const entry=gateEntry(z,i,t);
     if (!entry) return;
     const before=gateEntry(z,i,t-dt);
@@ -75,6 +85,7 @@ function tickGate(s,dt,now) {
     if (before && steps(entry.q)>steps(before.q)) sound('step',0,.45);
     g.save();
     g.globalAlpha=entry.alpha;
+    contactShadow(entry.pose,z);
     drawEnemy({...z,d:z.startDistance,hp:enemyClasses[z.kind].hp,charge:0,stun:0},
       entry.pose,entry.q,true);
     g.restore();

@@ -36,6 +36,7 @@ function fight(id,retry=false) {
   // Use the normal ATB, weapon and victory paths with deterministic pistol hits.
   math.random=()=>0;
   for(let t=0;t<4000 && run('!!storyFight');t++){
+    run('if(battleState && !battleState.ammo && battleState.stock[4])useSupply(battleState,4)');
     run('if(battleState?.charge===1&&!battleState.gate&&!battleState.end){selectedRegion=0;fireWeapon()} frame(last+50)');
     if(t%150===0)resetDraw();
   }
@@ -60,5 +61,5 @@ at('angel');tap();at('toBank');at('toMill');at('ledger');tap();
 at('lever');fight('warden');at('lever');tap(1);
 assert(!run('chapter.flags.finished'));
 run('drawPage(page.brake+2700)');tap(1);
-assert(run('chapter.flags.finished && page.end && chapter.kills===15'));
-console.log('PASS: full chapter, defeat, retry, trade, reload, puzzles, 15 enemies, ending');
+assert(run('chapter.flags.finished && page.end && chapter.kills===24'));
+console.log('PASS: full chapter, defeat, retry, trade, reload, puzzles, 24 enemies, ending');
