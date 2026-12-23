@@ -131,7 +131,7 @@ function drawPage(now) {
     ink('O Último Sino',50,169,58,paleInk,'left',580,true);
     shade(55,196,68,2,'#cca564');ink('VALE DO CEDRO',55,228,15,goldInk);
     if(p.detail)ink('Última parada   ·   '+p.detail,56,295,15);
-    ink('V0.0.134',748,421,12,'#c3baa6','right');
+    ink('V0.0.135',748,421,12,'#c3baa6','right');
   } else if(p.route){
     drawBriefing(p);
   } else {

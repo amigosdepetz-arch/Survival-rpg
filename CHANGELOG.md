@@ -301,3 +301,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 ## V0.0.134 — Mira sobre o ombro
 - Tiro tático recebe quatro poses de mira e recuo, respiração, pulso, vinheta e quatro passagens progressivas. Distância e região afetam a barra e a posição do indicador resolve o tiro.
 - Campanha preserva o disparo por toque.
+
+## V0.0.135 — Precisão em quatro níveis
+- Marcha do Cedro recebe janelas menores. Laranja, amarelo, verde e azul aplicam dano crescente. A calibre 12 tira 25%, 50%, 75% ou 100% da vida máxima de alvos comuns e mantém a interrupção ao acertar.

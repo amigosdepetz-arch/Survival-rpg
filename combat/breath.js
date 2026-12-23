@@ -6,10 +6,22 @@ function precisionZones(c,z){
   const near=Math.min(1,Math.max(0,1-visibleDistance(z)/4));
   const region=[.52,.78,.78,1,.84,.84,.68,.68][selectedRegion];
   const wide=c.weapon==='shotgun';
-  return {
-    hit:c.precise&&!wide?1:wide ? .78+.22*near:(.30+.68*near)*region,
-    perfect:(.045+.135*near)*criticalScale[c.focus?.pass??0]*(wide?1.4:region)
-  };
+  const hit=wide ? .32+.24*near : (.14+.24*near)*region;
+  const perfect=Math.max(.012,(.018+.022*near)*criticalScale[c.focus?.pass??0]*(wide?1.2:region));
+  const assisted=c.precise&&!wide;
+  // Same inside-to-outside thresholds for painting and resolving the shot.
+  const bands=[
+    {width:perfect,power:2,color:'#92eaff',label:'CRÍTICO'},
+    {width:hit*.35,power:1.5,color:'#43b985',label:'Forte'},
+    {width:assisted?1:hit*.66,power:1,color:'#fad366',label:'Normal'},
+    {width:assisted?1:hit,power:.5,color:'#de8037',label:'Raspão'},
+    {width:1,power:0,color:'#66242c',label:'Erro'}
+  ];
+  return {hit:assisted?1:hit,bands};
+}
+function shotBand(zones,pos){
+  const offset=Math.abs(2*pos-1);
+  return zones.bands.find(b=>offset<=b.width+1e-9);
 }
 function inhale(c,e){
   if(!c||page||c.focus||c.grab||c.end||c.gate||c.bagOpen||c.charge<1)return;
@@ -47,13 +59,12 @@ function breathe(c,dt){
 function releaseShot(e){
   const c=battleState,f=c?.focus;
   if(!f||f.pointer!==e.pointerId||page)return;
-  const z=c.enemies[c.target],zones=precisionZones(c,z),off=Math.abs(2*f.pos-1);
-  const power=off<=zones.perfect?2:off<=zones.hit*.8||c.precise&&c.weapon==='pistol'?1:off<=zones.hit ? .5:0;
+  const z=c.enemies[c.target],hp=z.hp;
+  const {power,label}=shotBand(precisionZones(c,z),f.pos);
   dropFocus(c);
   c.recoil={time:.17,id:c.target,region:selectedRegion,mark:enemyPoints(z)[selectedRegion]};
   fireWeapon(power);
-  if(power===2)c.log='CRÍTICO  •  '+c.log;
-  if(power===.5)c.log='Raspão  •  '+c.log;
+  if(power)c.log=label+'  •  −'+(hp-z.hp)+' PV'+(!z.hp?'  •  Abatido':'');
 }
 
 // Frame the selected landmark, keeping the lower-left corner for the shoulder.
@@ -100,7 +111,7 @@ function drawFocus(c,scene){
   const top=Math.max(122,Math.min(223,my-26))+shake;
   if(shoulder.naturalWidth)g.drawImage(shoulder,r?384:0,c.weapon==='shotgun'?384:0,384,380,-14+shake,top,344,340);
   if(f){
-    const {hit,perfect}=precisionZones(c,z),w=294,bottom=my+59;
+    const {bands}=precisionZones(c,z),w=316,bottom=my+59;
     lifeBar(mx-56,Math.max(66,ty+a.y*zoom-14),112,z.hp/z.maxHp);
     g.strokeStyle='#ffdd89';g.lineWidth=2;
     g.beginPath();g.arc(mx,my,12,0,Math.PI*2);g.stroke();
@@ -109,12 +120,12 @@ function drawFocus(c,scene){
     g.fillText(name,mx-w/2,bottom-7);
     g.textAlign='right';g.fillStyle='#b0e5ff';
     g.fillText('FÔLEGO   '+(4-f.pass)+'/4',mx+w/2,bottom-7);
-    for(const [width,color] of [[1,'#872f31'],[hit,'#e19b4a'],[c.precise&&c.weapon==='pistol'?1:hit*.8,'#47986f'],[perfect,'#8ceaff']]){
+    for(const {width,color} of bands.reverse()){
       g.fillStyle=color;g.fillRect(mx-w*width/2,bottom,w*width,15);
     }
     const ix=mx+w*((f.pass%2?1-f.pos:f.pos)-.5);
-    g.fillStyle='#15191a';g.fillRect(ix-3,bottom-4,6,23);
-    g.fillStyle='white';g.fillRect(ix-1.5,bottom-4,3,23);
+    g.fillStyle='#15191a';g.fillRect(ix-3,bottom-4,6,5);g.fillRect(ix-3,bottom+14,6,5);
+    g.fillStyle='white';g.fillRect(ix-1,bottom-4,2,23);
     g.fillStyle='#83cae7';g.fillRect(mx-w/2,bottom+25,w*(1-(f.pass+f.pos)/4),3);
     g.textAlign='center';g.font='bold 16px sans-serif';
     g.fillStyle='#06121eee';g.fillRect(260,10,280,38);

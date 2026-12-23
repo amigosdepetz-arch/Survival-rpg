@@ -2,7 +2,7 @@
 
 ## Ponto de partida
 
-- V0.0.134 em main. Capítulo I completo. Ler [roteiro técnico](capitulo1.md) antes de alterar o fluxo. Mantida a luta da clareira com ameaça 3, 5 e 6.
+- V0.0.135 em main. Capítulo I completo. Ler [roteiro técnico](capitulo1.md) antes de alterar o fluxo. Mantida a luta da clareira com ameaça 3, 5 e 6.
 - Colisões da vila ajustadas ao piso. Verificar acessos com node tests/village.cjs e conferir a sobreposição das duas chaminés ao sair da ponte.
 - O jogo começa na estrada. A clareira dá acesso à casa e à vila. Na exploração, A interage e B abre o diário. Salvamento local automático.
 - Efeitos em engine/audio.js. Testar o primeiro toque, volume e retomada do áudio no iPhone.
@@ -44,3 +44,6 @@ Leia [mecânicas](mecanicas.md) e [balanceamento](balanceamento.md), confirme os
 
 ### V0.0.134 — Fôlego
 Apenas Marcha do Cedro usa combat/breath.js e assets/characters/shoulder134.webp. O relógio de precisão usa segundos reais. O combate desacelera a 10% durante a mira. Validar em tests/breath.cjs e tests/tactical.cjs e conferir toque prolongado no Safari.
+
+### V0.0.135 — Precisão
+combat/breath.js define as quatro faixas por arma, distância e região. A mira de precisão garante ao menos dano normal na pistola. tests/precision.cjs cobre os limites e o dano das duas armas.

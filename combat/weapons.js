@@ -28,16 +28,18 @@ function switchWeapon() {
   c.log = weaponLabel(c) + ' equipada | ' + ammo(c) + ' mun.';
 }
 
-function fireShotgun(c, z) {
+function fireShotgun(c, z, power=null) {
   sound('shotgun');
   c.shotgunAmmo--;
   c.charge = 0;
   c.flash = .12;
   c.shotgunFlash = .18;
   c.shotgunDir = shotgunColumn(z);
-  z.hp = 0;
+  // A centered tactical blast kills, other bands remove a fraction of max HP.
+  z.hp = power===null ? 0 : Math.max(0,z.hp-Math.ceil(z.maxHp*power/2));
   z.hit = .22;
   let interrupted = 0;
+  if(z.hp>0)interruptAttack(z);
   for (const o of c.enemies) {
     if (o === z || o.hp <= 0) continue;
     // Reset preparations already underway, including committed but not yet landed strikes.
@@ -47,8 +49,8 @@ function fireShotgun(c, z) {
       interrupted++;
     }
   }
-  c.log = 'Cal. 12: abatido | Interrompidos: ' + interrupted;
-  finishKill(c, z);
+  c.log = (z.hp?'Cal. 12: atingido':'Cal. 12: abatido')+' | Interrompidos: ' + interrupted;
+  if(!z.hp)finishKill(c, z);
 }
 
 function fireWeapon(power=null) {
@@ -62,16 +64,12 @@ function fireWeapon(power=null) {
   let z = c.enemies[c.target];
   if (z.hp <= 0) return;
   if(z.boss)return strikeWarden(c,z,power);
-  if(c.weapon==='shotgun' && power!==null && power<1){
+  if(c.weapon==='shotgun' && power===0){
     sound('shotgun'); c.shotgunAmmo--; c.charge=0;
-    if(!power){c.log='Errou!';return;}
-    z.hp=Math.max(0,z.hp-Math.ceil(z.maxHp/2));z.hit=.22;
-    c.log='Cal. 12';
-    if(!z.hp)finishKill(c,z);
-    return;
+    c.log='Errou!';return;
   }
   if (c.weapon === 'shotgun') {
-    fireShotgun(c, z);
+    fireShotgun(c, z, power);
     return;
   }
   sound('pistol');
@@ -86,7 +84,9 @@ function fireWeapon(power=null) {
   }
   sound('impact',.09,.72);
   const base=weapons.pistol.damage[selectedRegion];
-  const damage=base==='fatal'?(power===.5?25:base):Math.round(base*(power??1));
+  const damage=base==='fatal'
+    ? (power===null || power===2 ? base : Math.round(50*power))
+    : Math.round(base*(power??1));
   const fatal = damage === 'fatal';
   z.hp = fatal ? 0 : Math.max(0, z.hp - damage);
   z.hit = .22;
