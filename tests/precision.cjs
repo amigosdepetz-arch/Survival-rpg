@@ -31,3 +31,20 @@ for(const [weapon,stage,expected] of [['pistol',1,[50,38,25,13,0]],['shotgun',1,
  }
 }
 assert.equal(run("shotBand(precisionZones({weapon:'pistol',precise:true},battleState.enemies[0]),0).power"),1);
+
+// A fresh common enemy survives every noncritical headshot, even at 60 HP.
+for(const kind of run('Object.keys(enemyClasses)')){
+  for(const power of [.5,1,1.5,2]){
+    run(`enterStage({stage:1,kit:newKit(),kills:0});frame(last+950);
+      selectedRegion=0;
+      {const z=battleState.enemies[0];z.kind='${kind}';z.hp=z.maxHp=enemyClasses[z.kind].hp;}`);
+    const z=run('battleState.enemies[0]');
+    run('fireWeapon('+power+')');
+    assert.equal(z.hp,z.maxHp-Math.ceil(z.maxHp*power/2),kind);
+    assert.equal(z.hp===0,power===2,kind);
+    if(power===1){
+      run('battleState.charge=1;fireWeapon(1)');
+      assert.equal(z.hp,0,kind);
+    }
+  }
+}

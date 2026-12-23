@@ -85,7 +85,7 @@ function fireWeapon(power=null) {
   sound('impact',.09,.72);
   const base=weapons.pistol.damage[selectedRegion];
   const damage=base==='fatal'
-    ? (power===null || power===2 ? base : Math.round(50*power))
+    ? (power===null || power===2 ? base : Math.ceil(z.maxHp*power/2))
     : Math.round(base*(power??1));
   const fatal = damage === 'fatal';
   z.hp = fatal ? 0 : Math.max(0, z.hp - damage);

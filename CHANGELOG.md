@@ -304,3 +304,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.135 — Precisão em quatro níveis
 - Marcha do Cedro recebe janelas menores. Laranja, amarelo, verde e azul aplicam dano crescente. A calibre 12 tira 25%, 50%, 75% ou 100% da vida máxima de alvos comuns e mantém a interrupção ao acertar.
+
+## V0.0.136 — Tiro tático
+- Dois tiros normais de pistola na cabeça abatem qualquer inimigo comum. Só um crítico na cabeça abate com um tiro de pistola a partir da vida cheia.
