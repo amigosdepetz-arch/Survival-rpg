@@ -7,13 +7,17 @@ function steer(key){
   const s=battleState;
   if(!sortie||!s||page||s.end||s.gate||s.grab||s.flight||s.bagOpen||s.focus||s.recoil)return;
   const z=s.enemies[s.target];
-  if(key==='left'||key==='right'){
+  // Follow the anatomical grid. A second outward press crosses to another enemy.
+  const direction={up:0,right:2,down:4,left:6}[key];
+  if(direction===undefined)return;
+  const dest=aimNeighbors[selectedRegion][direction];
+  if(dest===selectedRegion&&(key==='left'||key==='right')){
     const live=s.enemies.filter(o=>o.hp>0).sort((a,b)=>portraitPos(a).x-portraitPos(b).x);
+    if(live.length<2)return;
     s.target=live[(live.indexOf(z)+(key==='left'?-1:1)+live.length)%live.length].id;
     selectedRegion=3;
   }else{
-    const list=z.ranged?[0,1,2,3]:[0,1,2,3,4,5,6,7];
-    selectedRegion=list[Math.min(list.length-1,Math.max(0,list.indexOf(selectedRegion)+(key==='up'?-1:1)))];
+    selectedRegion=z.ranged&&dest>=4?3:dest;
   }
   sound('select',0,.3);
 }
@@ -63,7 +67,7 @@ function verticalMenu(p,now){
       ink(v[1],x+50,291,15,paleInk,'center');ink(i===3?'Chefe':[3,4,5][i]+' levas',x+50,313,14,goldInk,'center');
     });
     shade(15,347,420,170);
-    ['← →   Trocar alvo      ↑ ↓   Mudar região','Segure a bala e solte no centro azul.','Contra projéteis, segure e solte a mira.','O mercador espera entre cenários.'].forEach((v,i)=>center(v,379+i*32,16));
+    ['↑ Cabeça  •  ← → Braços  •  Repita para trocar alvo','Segure a bala e solte no centro azul.','Contra projéteis, segure e solte a mira.','O mercador espera entre cenários.'].forEach((v,i)=>center(v,379+i*32,16));
     center(p.reward,501,14,goldInk);
   }else{
     shade(16,105,418,394);

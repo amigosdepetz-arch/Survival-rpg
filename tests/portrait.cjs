@@ -9,10 +9,22 @@ run('showTitle()');
 assert.equal(canvas.height,800);
 tap(1);tap(1);run('frame(950)');
 const press=key=>elements['#'+key].onpointerdown({preventDefault(){},pointerId:1});
-press('right');assert.equal(run('battleState.target'),1);
-press('left');assert.equal(run('battleState.target'),0);
-press('up');press('up');press('up');assert.equal(run('selectedRegion'),0);
-press('down');assert.equal(run('selectedRegion'),1);
+function aim(key,region,target=0){
+  press(key);
+  assert.equal(run('selectedRegion'),region);
+  assert.equal(run('battleState.target'),target);
+}
+aim('up',0);aim('down',3);
+aim('left',1);aim('right',3);
+aim('right',2);aim('left',3);
+aim('right',2);aim('right',3,1);
+aim('left',1,1);aim('left',3);
+aim('down',5);aim('left',4);aim('right',5);aim('down',7);
+aim('left',6);aim('up',4);aim('up',3);
+run('battleState.target=2');
+aim('down',3,2);aim('up',0,2);aim('down',3,2);
+run('battleState.target=0');
+aim('left',1);
 press('a');run('frame(990);breathe(battleState,.53)');
 elements['#a'].onpointerup({pointerId:1});
 assert.equal(run('tally(battleState).crit'),1);

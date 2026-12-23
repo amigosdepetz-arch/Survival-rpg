@@ -316,3 +316,6 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 - Menu e Tiro tático em 9:16. Setas digitais, gatilho de bala ou cartucho e defesa na mesma posição. A campanha de exploração conserva o formato horizontal.
 - Clareira com 3 levas, Fazenda com 4, Cemitério com 5 e chefe no Moinho. Dano e cadência crescem por fase. A vida de inimigos comuns aumenta 15% por fase.
 - Placar por leva, moedas por desempenho, classificação final e mercador entre cenários. Suprimentos e melhorias separados.
+
+## V0.0.139 — Direcional anatômico
+- Do tronco, ↑ mira na cabeça e ← ou → seleciona o braço daquele lado da tela. Repita para fora para trocar o alvo.
