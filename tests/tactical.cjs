@@ -21,9 +21,9 @@ for(const [stage,id] of ['guard','farm','graves','warden'].entries()){
  run('frame(last+900)');
  assert.equal(run('storyFight'),id);
  for(let i=0;i<4500 && run('!!storyFight');i++){
-  if(run('battleState.charge===1 && !battleState.gate && !battleState.end')){
+  if(run('!battleState.grab && battleState.charge===1 && !battleState.gate && !battleState.end')){
    for(const z of run('battleState.enemies'))foes.add(z.kind);
-   run('selectedRegion=0;fireWeapon()');
+   run('selectedRegion=0;inhale(battleState,{pointerId:1});for(let n=0;n<19;n++)frame(last+30);releaseShot({pointerId:1})');
   }
   run('frame(last+50)');
   if(i%100===0)resetDraw();

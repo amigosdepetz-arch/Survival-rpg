@@ -21,7 +21,7 @@ function updateWeaponButton(c) {
 
 function switchWeapon() {
   const c = battleState;
-  if (!c || c.grab || c.end || c.bagOpen || c.gate) return;
+  if (!c || c.focus || c.recoil || c.grab || c.end || c.bagOpen || c.gate) return;
   c.weapon = c.weapon === 'pistol' ? 'shotgun' : 'pistol';
   sound('switch');
   updateWeaponButton(c);
@@ -51,7 +51,7 @@ function fireShotgun(c, z) {
   finishKill(c, z);
 }
 
-function fireWeapon() {
+function fireWeapon(power=null) {
   let c = battleState;
   if (!c || c.grab || c.end || c.bagOpen || c.gate || c.charge < 1) return;
   if (!ammo(c)) {
@@ -61,7 +61,15 @@ function fireWeapon() {
   }
   let z = c.enemies[c.target];
   if (z.hp <= 0) return;
-  if(z.boss)return strikeWarden(c,z);
+  if(z.boss)return strikeWarden(c,z,power);
+  if(c.weapon==='shotgun' && power!==null && power<1){
+    sound('shotgun'); c.shotgunAmmo--; c.charge=0;
+    if(!power){c.log='Errou!';return;}
+    z.hp=Math.max(0,z.hp-Math.ceil(z.maxHp/2));z.hit=.22;
+    c.log='Cal. 12';
+    if(!z.hp)finishKill(c,z);
+    return;
+  }
   if (c.weapon === 'shotgun') {
     fireShotgun(c, z);
     return;
@@ -72,22 +80,24 @@ function fireWeapon() {
   c.flash = .12;
   const chance = hitChance(z);
   c.precise = false;
-  if (Math.random() * 100 >= chance) {
+  if (power===null ? Math.random() * 100 >= chance : !power) {
     c.log = 'Errou!';
     return;
   }
   sound('impact',.09,.72);
-  const damage = weapons.pistol.damage[selectedRegion];
+  const base=weapons.pistol.damage[selectedRegion];
+  const damage=base==='fatal'?(power===.5?25:base):Math.round(base*(power??1));
   const fatal = damage === 'fatal';
   z.hp = fatal ? 0 : Math.max(0, z.hp - damage);
   z.hit = .22;
   c.log = fatal ? 'Testa • Acerto fatal' : bodyPoints[selectedRegion][0] + ' - ' + damage + ' PV';
-  if (selectedRegion !== 3) {
+  if(power===.5){if(!z.hp)finishKill(c,z);return;}
+  if (selectedRegion !== 3 || power===2) {
     if (selectedRegion < 4) z.stun = .6;
     interruptAttack(z);
   }
   if (selectedRegion >= 4) {
-    if (z.hp > 0) startFall(z, selectedRegion);
+    if (z.hp > 0) startFall(z, power===2 ? 6+selectedRegion%2 : selectedRegion);
     z.slow = .65;
     const lateral = selectedRegion === 4 || selectedRegion === 6 ? -1 : 1;
     let other = c.enemies.find(o => o.hp > 0 && o.lane === z.lane + lateral && Math.abs(o.d - z.d) < 1);

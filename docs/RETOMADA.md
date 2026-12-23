@@ -2,7 +2,7 @@
 
 ## Ponto de partida
 
-- V0.0.133 em main. Capítulo I completo. Ler [roteiro técnico](capitulo1.md) antes de alterar o fluxo. Mantida a luta da clareira com ameaça 3, 5 e 6.
+- V0.0.134 em main. Capítulo I completo. Ler [roteiro técnico](capitulo1.md) antes de alterar o fluxo. Mantida a luta da clareira com ameaça 3, 5 e 6.
 - Colisões da vila ajustadas ao piso. Verificar acessos com node tests/village.cjs e conferir a sobreposição das duas chaminés ao sair da ponte.
 - O jogo começa na estrada. A clareira dá acesso à casa e à vila. Na exploração, A interage e B abre o diário. Salvamento local automático.
 - Efeitos em engine/audio.js. Testar o primeiro toque, volume e retomada do áudio no iPhone.
@@ -41,3 +41,6 @@ Leia [mecânicas](mecanicas.md) e [balanceamento](balanceamento.md), confirme os
 - engine/tactical.js controla o modo Tiro tático. Chave cedro.tactical.v1 separada de cedro.chapter1.v1. A retomada repete a fase atual.
 - Três classes novas em data/enemies.js. Arte em assets/enemies/march133.webp e strike133.webp. A rota reutiliza o combate, o inventário e o chefe.
 - A marcha de 4,4 segundos usa a vista de costas, seguida de reposição de até 20 PV e reserva de pistola. Rodar node tests/tactical.cjs.
+
+### V0.0.134 — Fôlego
+Apenas Marcha do Cedro usa combat/breath.js e assets/characters/shoulder134.webp. O relógio de precisão usa segundos reais. O combate desacelera a 10% durante a mira. Validar em tests/breath.cjs e tests/tactical.cjs e conferir toque prolongado no Safari.

@@ -93,6 +93,7 @@ function tickGate(s,dt,now) {
 }
 
 function drawSupplies(s,dt) {
+  if(s.focus)return;
   if (!s.wave || s.end === 'DERROTA') return;
   g.save();
   g.font='bold 14px sans-serif';

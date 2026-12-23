@@ -297,3 +297,7 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 ## V0.0.133 — Marcha do Cedro
 - Rota de tiro tático com 24 inimigos em quatro fases, transições a pé e retomada independente.
 - Acorrentado, Ceifador e Carrasco com golpes, tempos, vida e sprites específicos.
+
+## V0.0.134 — Mira sobre o ombro
+- Tiro tático recebe quatro poses de mira e recuo, respiração, pulso, vinheta e quatro passagens progressivas. Distância e região afetam a barra e a posição do indicador resolve o tiro.
+- Campanha preserva o disparo por toque.

@@ -50,7 +50,7 @@ function useSupply(s, i) {
 
 bagButton.onclick = () => {
   const s = encounterAt === null ? kit : battleState;
-  if (!s || s.bagOpen || s.grab || s.end || s.gate) return;
+  if (!s || s.focus || s.recoil || s.bagOpen || s.grab || s.end || s.gate) return;
   sound('bag');
   s.bagOpen = true;
   s.feedback = '';

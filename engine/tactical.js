@@ -43,6 +43,7 @@ function leaveRoute(){
 }
 function pauseRoute(){
   if(page||battleState?.bagOpen||battleState?.grab||battleState?.gate||battleState?.end||sortie.walk)return;
+  dropFocus(battleState,true);
   openPage({tag:'TIRO TÁTICO',title:stages[sortie.stage][1],body:'Tiro tático → Continuar retoma o começo desta fase.',
     actions:[['Menu inicial',leaveRoute],['Reiniciar fase',()=>enterStage(routeSave)],['Retomar',closePage]]});
 }
@@ -186,7 +187,7 @@ function drawBriefing(p){
     lineBox(left,103,149,126,active?goldInk:'#51534a');
     ink('0'+(i+1)+'   '+name,left+74,220,15,active?goldInk:paleInk,'center',139);
   });
-  ink('A dispara   /   B troca o alvo   /   Analógico mira   /   Itens para cura e recarga',90,257,15,paleInk,'left',620);
+  ink('Segure A para mirar e solte no azul   /   B troca o alvo   /   Analógico escolhe a região',90,257,15,paleInk,'left',620);
   ink('Avanço automático a pé. Você recupera 20 PV entre as fases.',90,282,15,paleInk);
   ink(p.reward,90,311,15,goldInk);
 }

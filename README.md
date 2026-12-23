@@ -1,11 +1,13 @@
 # Survival RPG
 
-RPG de terror em 2D para celular na horizontal. A V0.0.133 traz o primeiro capítulo jogável, **O Último Sino**. Abra Nova partida ou Continuar. O primeiro toque ativa o áudio. Use o botão Som ligado para silenciar. Na exploração ou no combate, toque em Itens, escolha o ícone e toque em Usar ou Combinar. Voltar retoma o combate.
+RPG de terror em 2D para celular na horizontal. A V0.0.134 traz o primeiro capítulo jogável, **O Último Sino**. Abra Nova partida ou Continuar. O primeiro toque ativa o áudio. Use o botão Som ligado para silenciar. Na exploração ou no combate, toque em Itens, escolha o ícone e toque em Usar ou Combinar. Voltar retoma o combate.
 
 **Para retomar em outra conversa, comece pelo [guia de continuidade](docs/RETOMADA.md).** Consulte também as [mecânicas](docs/mecanicas.md), o [balanceamento](docs/balanceamento.md) e o [histórico](CHANGELOG.md).
 
 ## Jogar e testar
 **Tiro tático → Iniciar** abre Marcha do Cedro. A campanha permanece em Nova partida ou Continuar. O modo tático guarda seu próprio progresso no início de cada fase.
+No Tiro tático, escolha o alvo com B e a região pelo analógico. Segure A para prender a respiração e solte no azul para um crítico. Verde acerta, laranja raspa e vermelho erra. Após quatro passagens o jogador recupera o fôlego sem gastar munição.
+
 Na exploração, Menu → Combates abre os quatro treinos independentes. Menu → Ocultar limites desliga o desenho da colisão. Em nova partida, procure três caixas na estrada e uma mira no tronco da clareira. Use os cartuchos pelo inventário antes de disparar a 12.
 
 Com Python 3, execute `python -m http.server 8000` na raiz e abra http://localhost:8000/ no navegador. A aplicação é estática e dispensa instalação de pacotes. Comece pelo rádio na caminhonete. A examina o ponto próximo, B abre o diário com o mapa e a rota. Menu pausa o jogo. O analógico move o personagem e, em combate, seleciona a região. A dispara, B troca o alvo e o botão abaixo de A troca a arma. Reiniciar volta ao mapa.

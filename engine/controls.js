@@ -31,6 +31,7 @@ window.onkeyup = e => {
   keys[e.key] = false;
 };
 function releaseMovement() {
+  dropFocus(battleState,true);
   if (stickPointer!==null && j.hasPointerCapture?.(stickPointer)) j.releasePointerCapture(stickPointer);
   j.onpointerup();
   keys = {};
@@ -53,6 +54,7 @@ function enterMap(village, spawn) {
 }
 
 function resetEncounter() {
+  delete gamePanel.dataset.focus;
   kit = newKit();
   bagButton.hidden = false;
   delete gamePanel.dataset.scene;
@@ -97,10 +99,16 @@ actionButton.onpointerdown = e => {
   if (encounterAt !== null) {
     e.preventDefault();
     if (battleState?.grab) pressGrab(battleState);
+    else if(sortie)inhale(battleState,e);
     else fireWeapon();
   }
 };
+actionButton.onpointerup=releaseShot;
+actionButton.onpointercancel=actionButton.onlostpointercapture=e=>{
+  if(battleState?.focus && battleState.focus.pointer===e.pointerId)dropFocus(battleState,true);
+};
 targetButton.onpointerdown = e => {
+  if(battleState?.focus||battleState?.recoil)return;
   if (encounterAt !== null) {
     e.preventDefault();
     cycleTarget();

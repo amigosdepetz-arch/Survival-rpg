@@ -42,6 +42,7 @@ function contactShadow(a,z){
 
 function renderBattle(c, now, approach = null) {
   const scene=c.arena?chapterArt[({farm:'field',graves:'tombs',warden:'forge'})[c.arena]]:battleBg;
+  if(!approach && (c.focus||c.recoil))return drawFocus(c,scene);
   if (scene.complete && scene.naturalWidth) g.drawImage(scene, 0, 0, 800, 450);else {
     g.fillStyle = '#282a23';
     g.fillRect(0, 0, 800, 450);
@@ -108,7 +109,7 @@ function renderBattle(c, now, approach = null) {
     g.font='bold 17px sans-serif';
     g.fillText(c.weapon==='shotgun'?'Alvo':point.name,27,73,125);
     g.textAlign='right';
-    g.fillText(Math.round(hitChance(z))+'%',205,73,56);
+    g.fillText(Math.round(sortie?100*precisionZones(c,z).hit:hitChance(z))+'%',205,73,56);
     g.restore();
   }
   if (c.hurt > 0) {
@@ -133,11 +134,12 @@ function renderBattle(c, now, approach = null) {
   g.fillRect(279,31,242,5);
   g.fillStyle=c.charge>=1?'#93d9bc':'#eac476';
   g.fillRect(279,31,242*c.charge,5);
-  g.fillText((c.gate ? 'Intervalo' : c.charge >= 1 ? 'TÁTICO ×0,1' : 'Recuperando') + ' | Ameaça ' + c.threat, 400, 51);
+  g.fillText((c.gate ? 'Intervalo' : c.charge >= 1 ? (sortie?'Fôlego pronto':'TÁTICO ×0,1') : 'Recuperando') + ' | Ameaça ' + c.threat, 400, 51);
   g.fillStyle = '#10130ddd';
   g.fillRect(225, 405, 350, 35);
   g.fillStyle = '#fff';
   let status = z.boss && wardenPose(z)===3?'Martelo erguido • Mire no braço!':c.log;
+  if(sortie && c.charge===1 && !c.end && ammo(c) && !z.boss)status='Segure A para mirar  •  B troca o alvo';
   if (z.fall && z.hp > 0) {
     const frame = fallFrame(z.fall);
     const left = fallTiming.descent + fallTiming.down - z.fall.t;
@@ -166,5 +168,5 @@ function renderBattle(c, now, approach = null) {
   if(sortie){msg.textContent=stages[sortie.stage][1]+(c.arena==="warden"?" • Chefe":" • "+c.wave+"/"+waveCount(c));return;}
   if(c.arena) {msg.textContent=c.arena==='warden'?'O moinho':fightNotes[c.arena][0]+' · '+c.wave+'/'+waveCount(c);return;}
   if(storyFight){msg.textContent='Cerco  •  Leva '+c.wave+'/3';return;}
-  msg.textContent = c.wave ? "V0.0.133 • Leva "+c.wave+"/3 • A tiro • B alvo" : "V0.0.133 • A disparar • B trocar alvo";
+  msg.textContent = c.wave ? "V0.0.134 • Leva "+c.wave+"/3 • A tiro • B alvo" : "V0.0.134 • A disparar • B trocar alvo";
 }

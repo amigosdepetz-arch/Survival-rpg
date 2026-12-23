@@ -76,6 +76,8 @@ function interruptAttack(z) {
 }
 
 function hitLeon(c, p) {
+  dropFocus(c,true);
+  delete c.recoil;
   if (!c.hurt) sound('hurt');
   c.hp = Math.max(0, c.hp - p.damage);
   c.log = 'Leon sofreu ' + p.damage + ' de dano';

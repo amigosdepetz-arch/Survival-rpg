@@ -29,16 +29,16 @@ function drawWarden(z,a) {
   const img=chapterArt.warden, frame=wardenPose(z),size=150*a.s;
   if(img.naturalWidth)g.drawImage(img,(frame%3)*256,Math.floor(frame/3)*256,256,256,a.x-size/2,a.y-5*a.s,size,size);
 }
-function strikeWarden(s,z) {
+function strikeWarden(s,z,power=null) {
   const shotgun=s.weapon==='shotgun';
-  const hit=shotgun || Math.random()*100<hitChance(z);
+  const hit=power===null ? shotgun || Math.random()*100<hitChance(z) : power>0;
   if(shotgun){s.shotgunAmmo--;s.shotgunFlash=.18;s.shotgunDir=1;}
   else {s.ammo--;s.precise=false;}
   sound(s.weapon);s.flash=.12;s.charge=0;
   if(!hit){s.log='Errou!';return;}
-  const damage=shotgun?64:[85,22,22,30,18,18,14,14][selectedRegion];
+  const damage=Math.round((shotgun?64:[85,22,22,30,18,18,14,14][selectedRegion])*(power??1));
   z.hp=Math.max(0,z.hp-damage);z.hit=.15;
-  const interrupt=shotgun || [1,2].includes(selectedRegion);
+  const interrupt=power===2 || (power!==.5 && (shotgun || [1,2].includes(selectedRegion)));
   if(interrupt){interruptAttack(z);z.stun=.55;}
   if(!shotgun && selectedRegion>=4) z.slow=.68;
   sound('impact',.08);s.log=interrupt?'Golpe interrompido':'Acerto';

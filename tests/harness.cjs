@@ -32,6 +32,7 @@ const sizes = {
   'villager_fork_attack_v105.webp': [816, 152],
   'villager_axe_attack_v105.webp': [672, 152],
   'shotgun_combat_forward_v107.webp': [864, 400],
+  'shoulder134.webp': [768,768],
   'aim64.webp': [1344, 935],
   'battle_v058.webp': [1672, 941]
 };

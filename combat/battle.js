@@ -47,7 +47,7 @@ function movementPreview(now) {
       moving = elapsed > 0 && z.d > 0;
     drawEnemy(z, a, q, moving);
   }
-  msg.textContent = 'V0.0.133 • Teste de caminhada: três inimigos';
+  msg.textContent = 'V0.0.134 • Teste de caminhada: três inimigos';
 }
 
 const tacticalSpeed = 0.1;
@@ -58,12 +58,13 @@ function advanceCombat(c, dt) {
   const recovery = c.boost ? recoverySeconds * .5 : recoverySeconds;
   const remaining = (1 - c.charge) * recovery;
   const normal = remaining + 1e-9 >= dt ? dt : remaining;
-  const enemyDt = normal + (dt - normal) * tacticalSpeed;
+  if(sortie)breathe(c,dt);
+  const enemyDt = sortie ? dt*(c.focus?tacticalSpeed:1) : normal + (dt - normal) * tacticalSpeed;
   c.charge = remaining <= dt + 1e-9 ? 1 : c.charge + dt / recovery;
   if (remaining > 0 && c.charge === 1 && c.boost) c.boost--;
   for (const z of c.enemies) {
-    updateEnemy(c, z, z.fall ? dt : enemyDt);
-    if (c.end || c.grab) break;
+    updateEnemy(c, z, z.fall && !sortie ? dt : enemyDt);
+    if (c.end || c.grab) {dropFocus(c);delete c.recoil;break;}
   }
 }
 
@@ -82,6 +83,7 @@ function tickBattle(now) {
   let c = battleState,
     dt = Math.min(.05, Math.max(0, (now - (c.last || now)) / 1000));
   c.last = now;
+  if(c.recoil && (c.recoil.time-=dt)<=0)delete c.recoil;
   bagButton.hidden = !c.wave || !!(c.end || c.grab || c.gate);
   if (c.bagOpen) return drawInventory(c);
   if (c.grab) {
