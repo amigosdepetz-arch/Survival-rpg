@@ -6,7 +6,7 @@ const chapterGroups={
 function storyBattle(wave=1,arena=storyFight) {
   const ids=chapterGroups[arena]?.[wave-1];
   const s=createBattle(1);
-  if(!ids) return tacticalFormation(s);
+  if(!ids) return tacticalFormation(wave===1?s:createBattle(wave));
   s.wave=wave;
   s.arena=arena;
   s.enemies=ids.map((kind,id)=>{
@@ -36,7 +36,7 @@ function strikeWarden(s,z,power=null) {
   else {s.ammo--;s.precise=false;}
   sound(s.weapon);s.flash=.12;s.charge=0;
   if(!hit){s.log='Errou!';return;}
-  const damage=Math.round((shotgun?64:[85,22,22,30,18,18,14,14][selectedRegion])*(power??1));
+  const damage=Math.round((shotgun?64:[85,22,22,30,18,18,14,14][selectedRegion])*(power??1)*(1+.15*gear(shotgun?2:1)));
   z.hp=Math.max(0,z.hp-damage);z.hit=.15;
   const interrupt=power===2 || (power!==.5 && (shotgun || [1,2].includes(selectedRegion)));
   if(interrupt){interruptAttack(z);z.stun=.55;}

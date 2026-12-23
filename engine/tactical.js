@@ -21,17 +21,17 @@ function routeMenu(){
     enterStage({stage:0,kit:start,kills:0});
   }]);
   openPage({route:true,tag:'TIRO TÁTICO',title:'Marcha do Cedro',
-    reward:routeSave?'Retomar na fase '+(routeSave.stage+1)+'  •  '+stages[routeSave.stage][1]:'Quatro fases   •   24 inimigos   •   retomada por fase',actions});
+    reward:routeSave?'Retomar na fase '+(routeSave.stage+1)+'  •  '+stages[routeSave.stage][1]:'Quatro fases   •   34 inimigos   •   retomada por leva',actions});
 }
 function enterStage(checkpoint){
   resetEncounter();
   chapter=null;practice=null;
   gamePanel.dataset.campaign='1';
   document.querySelector('#reset').textContent='Menu';
-  sortie={stage:checkpoint.stage,kills:checkpoint.kills};
+  sortie={stage:checkpoint.stage,kills:checkpoint.kills,levels:[...(checkpoint.levels||[0,0,0])],wave:checkpoint.wave||1};
   kit=copyKit(checkpoint.kit);
   const [id,name]=stages[sortie.stage];
-  kit.ammo=Math.max(kit.ammo,[24,24,32,22][sortie.stage]);
+  if(sortie.wave===1)kit.ammo=Math.max(kit.ammo,[24,24,32,22][sortie.stage]);
   routeSave={...sortie,kit:copyKit(kit)};
   try{localStorage.setItem(routeKey,JSON.stringify(routeSave))}catch{}
   msg.textContent=name;
@@ -42,25 +42,25 @@ function leaveRoute(){
   sortie=null;storyFight='';resetEncounter();showTitle();
 }
 function pauseRoute(){
-  if(page||battleState?.bagOpen||battleState?.grab||battleState?.gate||battleState?.end||sortie.walk)return;
+  if(page||battleState?.flight||battleState?.bagOpen||battleState?.grab||battleState?.gate||battleState?.end||sortie.walk)return;
   dropFocus(battleState,true);
-  openPage({tag:'TIRO TÁTICO',title:stages[sortie.stage][1],body:'Tiro tático → Continuar retoma o começo desta fase.',
-    actions:[['Menu inicial',leaveRoute],['Reiniciar fase',()=>enterStage(routeSave)],['Retomar',closePage]]});
+  openPage({tag:'TIRO TÁTICO',title:stages[sortie.stage][1],body:'Continuar retoma o começo desta leva.',
+    actions:[['Menu inicial',leaveRoute],['Reiniciar leva',()=>enterStage(routeSave)],['Retomar',closePage]]});
 }
 function resultRoute(s){
   const lost=s.end==='DERROTA';
   const held=copyKit(s);
   storyFight='';resetEncounter();
   if(lost)return openPage({tag:'TIRO TÁTICO   /   DERROTA',title:stages[sortie.stage][1],
-    body:'Tente novamente com os recursos do início desta fase.',
+    body:'Tente novamente com os recursos do início desta leva.',
     actions:[['Menu inicial',leaveRoute],['Tentar de novo',()=>enterStage(routeSave)]]});
-  sortie.kills+=(chapterGroups[stages[sortie.stage][0]]||waves).flat().length;
+  if(!s.paid)sortie.kills+=s.enemies.length;
   sortie.walk={seconds:0,kit:held};
   releaseMovement();gamePanel.dataset.scene='story';
   sound('chime');
 }
 function drawArena(id,zoom=1){
-  const art=id==='guard'?battleBg:chapterArt[({farm:'field',graves:'tombs',warden:'forge'})[id]];
+  const art=sortie&&id!=='warden'?routeArt[sortie.stage]:id==='guard'?battleBg:chapterArt[({farm:'field',graves:'tombs',warden:'forge'})[id]];
   if(art.naturalWidth)g.drawImage(art,400*(1-zoom),215*(1-zoom),800*zoom,450*zoom);
   else shade(0,0,800,450);
 }
@@ -80,13 +80,13 @@ function march(dt){
   shade(0,0,800,65,'#070e10e8');
   ink('0'+(stage+1)+'   /   '+name.toUpperCase()+'   •   ÁREA LIVRE',26,29,17,goldInk);
   ink(next?'Seguindo para '+next[1]:'O último sino silenciou',26,51,14);
-  ink(kills+' / 24',770,39,21,paleInk,'right');
+  ink(kills+' / 34',770,39,21,paleInk,'right');
   for(let i=0;i<4;i++)shade(26+i*189,61,181,3,i<=stage?goldInk:'#405050');
   shade(0,0,800,450,'rgba(3,7,9,'+Math.max(0,1-t*4,ease((t-3.85)/.55))+')');
   if(t<4.4)return;
   if(next){
-    walk.kit.hp=Math.min(100,walk.kit.hp+20);
-    return enterStage({stage:stage+1,kit:walk.kit,kills});
+    walk.kit.hp=Math.min(maxLife(),walk.kit.hp+20);
+    return enterStage({stage:stage+1,kit:walk.kit,kills,levels:sortie.levels});
   }
   routeSave=null;sortie=null;
   try{localStorage.removeItem(routeKey)}catch{}
@@ -105,8 +105,10 @@ function tacticalFormation(s){
   if(!sortie || s.arena==='warden')return s;
   const kinds=tacticalWaves[s.arena||'guard'][s.wave-1];
   s.threat=0;
+  const mix=rollWave(s,kinds);
   s.enemies.forEach((z,i)=>{
-    z.kind=kinds[i];
+    if(z.ranged)return;
+    z.kind=mix[i];
     const stats=enemyClasses[z.kind];
     z.hp=z.maxHp=stats.hp;
     s.threat+=stats.threat;
@@ -174,7 +176,7 @@ function drawBriefing(p){
   ink('TIRO TÁTICO    /    SOBREVIVÊNCIA',90,39,13,goldInk);
   ink(p.title,88,83,38,paleInk,'left',600,true);
   stages.forEach(([id,name],i)=>{
-    const left=90+i*157,art=[battleBg,chapterArt.field,chapterArt.tombs,chapterArt.forge][i];
+    const left=90+i*157,art=[...routeArt.slice(0,3),chapterArt.forge][i];
     if(art.naturalWidth){
       const w=art.naturalWidth*.54;
       g.drawImage(art,(art.naturalWidth-w)/2,0,w,art.naturalHeight,left,103,149,126);
@@ -188,6 +190,6 @@ function drawBriefing(p){
     ink('0'+(i+1)+'   '+name,left+74,220,15,active?goldInk:paleInk,'center',139);
   });
   ink('Segure A para mirar e solte no azul   /   B troca o alvo   /   Analógico escolhe a região',90,257,15,paleInk,'left',620);
-  ink('Avanço automático a pé. Você recupera 20 PV entre as fases.',90,282,15,paleInk);
+  ink('Projétil no ar? Segure Reagir e solte no centro. Mercador entre levas.',90,282,15,paleInk);
   ink(p.reward,90,311,15,goldInk);
 }

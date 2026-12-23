@@ -133,6 +133,7 @@ function drawAttack(z, a, frame) {
 }
 
 function drawEnemy(z, a, q, moving) {
+  if(z.ranged)return drawThrower(z,a);
   if(extraRows[z.kind]!==undefined)return drawExtra(z,a,q,moving);
   if (fallReady(z)) return drawFall(z, a);
   if (drawAttack(z, a, attackFrame(z))) return true;
@@ -196,6 +197,7 @@ const deathStarts = [0, .15, .32, .54, .70, .85];
 const deathDuration = 1.25;
 
 function drawDeath(z, a) {
+  if(z.ranged)return drawThrower(z,a);
   if(extraRows[z.kind]!==undefined)return drawExtra(z,a,0,false);
   const sheet = armedReactions[z.kind];
   if (!reactionReady(sheet || deathSheet, sheet ? 1920 : 960)) return;

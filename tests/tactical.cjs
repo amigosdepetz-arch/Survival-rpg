@@ -21,6 +21,8 @@ for(const [stage,id] of ['guard','farm','graves','warden'].entries()){
  run('frame(last+900)');
  assert.equal(run('storyFight'),id);
  for(let i=0;i<4500 && run('!!storyFight');i++){
+  if(run("page?.market")){run("leaveMarket(battleState)");continue;}
+  if(run("battleState.flight")){run("if(!battleState.flight.done){battleState.flight.held=true;battleState.flight.hold=.5;resolveFlight(battleState,true)};frame(last+50)");continue;}
   if(run('!battleState.grab && battleState.charge===1 && !battleState.gate && !battleState.end')){
    for(const z of run('battleState.enemies'))foes.add(z.kind);
    run('selectedRegion=0;inhale(battleState,{pointerId:1});for(let n=0;n<19;n++)frame(last+30);releaseShot({pointerId:1})');
@@ -33,10 +35,10 @@ for(const [stage,id] of ['guard','farm','graves','warden'].entries()){
  assert.equal(storage.get('cedro.chapter1.v1'),campaign);
 }
 assert.equal(foes.size,6);
-assert(run('!routeSave && !sortie && page.body.includes("24 inimigos")'));
+assert(run('!routeSave && !sortie && page.body.includes("34 inimigos")'));
 tap('Menu inicial');tap('Continuar');
 assert.equal(run('kit.hp'),61);
-console.log('PASS: tactical route, six classes, defeat, resume, 24 enemies, 4 marches, campaign save');
+console.log('PASS: tactical route, six classes, defeat, resume, 34 enemies, 4 marches, campaign save');
 for(const kind of ['brute','reaper','hood']){
   run(`globalThis.foe={...createBattle(1).enemies[0],kind:'${kind}',d:enemyClasses.${kind}.attackReach,charge:.8};
        globalThis.roundTest=createBattle(1);roundTest.hp=100`);

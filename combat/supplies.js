@@ -21,7 +21,7 @@ let kit = newKit();
 
 function collectDrop(s, z) {
   const table = [[0,5],[4,6,7],[1,3,2]];
-  if(z.boss)return;
+  if(z.boss||z.ranged)return;
   const slot = s.arena ? [4,0,5][z.id] : table[s.wave-1][z.id];
   s.stock[slot]++;
   sound('pickup',.31);
@@ -31,10 +31,10 @@ function collectDrop(s, z) {
 function useSupply(s, i) {
   if (!s.stock[i]) return 'Sem estoque';
   if (i < 3) {
-    if (s.hp >= 100) return 'Vida cheia';
+    if (s.hp >= maxLife()) return 'Vida cheia';
     if (i === 1 && !s.stock[0]) return 'Falta a erva verde';
     if (i === 1) s.stock[0]--;
-    s.hp = Math.min(100, s.hp + [25,60,100][i]);
+    s.hp = Math.min(maxLife(), s.hp + [25,60,maxLife()][i]);
   } else if (i === 3) {
     if (s.boost) return 'Estimulante ativo';
     s.boost = 3;
@@ -50,7 +50,7 @@ function useSupply(s, i) {
 
 bagButton.onclick = () => {
   const s = encounterAt === null ? kit : battleState;
-  if (!s || s.focus || s.recoil || s.bagOpen || s.grab || s.end || s.gate) return;
+  if (!s || s.flight || s.focus || s.recoil || s.bagOpen || s.grab || s.end || s.gate) return;
   sound('bag');
   s.bagOpen = true;
   s.feedback = '';
@@ -104,7 +104,7 @@ function drawInventory(s) {
   }
   label('INVENTÁRIO',113,36,19);
   label(s.hp+' PV     •     Pistola '+s.ammo+'     •     Cal. 12  '+s.shotgunAmmo,301,35,16);
-  lifeBar(293,41,100,s.hp/100,true);
+  lifeBar(293,41,100,s.hp/maxLife(),true);
   label('VOLTAR',732,36,17,gold,'center');
   const i=s.slot;
   for (let n=0;n<8;n++) {
@@ -122,7 +122,7 @@ function drawInventory(s) {
   drawItem(i,658,185,186);
   label(s.feedback || 'Estoque  ×'+s.stock[i],658,312,17,gold,'center');
   label(supplies[i][0],26,391,21,gold);
-  label(supplies[i][1],26,420,17);
+  label(sortie&&i===7?'Use no mercador entre levas.':supplies[i][1],26,420,17);
   g.fillStyle='#162d40';
   g.fillRect(594,370,186,62);
   g.strokeStyle=gold;

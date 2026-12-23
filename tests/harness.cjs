@@ -2,6 +2,7 @@ const vm = require('node:vm'),
   fs = require('node:fs'),
   assert = require('node:assert/strict');
 const sizes = {
+  "throw137.webp":[800,800],"shop137.webp":[480,480],...Object.fromEntries([0,1,2,3].map(i=>["route137-"+i+".webp",[800,450]])),
   "strike133.webp":[864,648],"march133.webp":[768,768],
   "life128.webp":[1254,1254],
   ...Object.fromEntries("road cabin shop farm chapel graves bank mill title field tombs forge".split(" ").map(id=>[id+".webp",[800,450]])),

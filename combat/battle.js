@@ -47,7 +47,7 @@ function movementPreview(now) {
       moving = elapsed > 0 && z.d > 0;
     drawEnemy(z, a, q, moving);
   }
-  msg.textContent = 'V0.0.136 • Teste de caminhada: três inimigos';
+  msg.textContent = 'V0.0.137 • Teste de caminhada: três inimigos';
 }
 
 const tacticalSpeed = 0.1;
@@ -62,8 +62,10 @@ function advanceCombat(c, dt) {
   const enemyDt = sortie ? dt*(c.focus?tacticalSpeed:1) : normal + (dt - normal) * tacticalSpeed;
   c.charge = remaining <= dt + 1e-9 ? 1 : c.charge + dt / recovery;
   if (remaining > 0 && c.charge === 1 && c.boost) c.boost--;
+  c.cooldown=Math.max(0,(c.cooldown||0)-enemyDt);
   for (const z of c.enemies) {
     updateEnemy(c, z, z.fall && !sortie ? dt : enemyDt);
+    if(c.flight)break;
     if (c.end || c.grab) {dropFocus(c);delete c.recoil;break;}
   }
 }
@@ -79,10 +81,15 @@ function tickBattle(now) {
     g.fillRect(0, 0, 800, 450);
     return;
   }
-  if (!battleState) battleState = Object.assign(storyFight?storyBattle():createBattle(1),copyKit(kit));
+  if (!battleState) battleState = Object.assign(storyFight?storyBattle(sortie?.wave||1):createBattle(1),copyKit(kit));
   let c = battleState,
     dt = Math.min(.05, Math.max(0, (now - (c.last || now)) / 1000));
   c.last = now;
+  if(c.flight)return drawFlight(c,dt);
+  if(sortie&&!c.paid&&!c.enemies[0].boss&&(c.gate||c.end==='VITÓRIA')){
+    c.rewardTimer=(c.rewardTimer||0)+dt;
+    if(c.rewardTimer>=.95)return openMarket(c);
+  }
   if(c.recoil && (c.recoil.time-=dt)<=0)delete c.recoil;
   bagButton.hidden = !c.wave || !!(c.end || c.grab || c.gate);
   if (c.bagOpen) return drawInventory(c);
@@ -99,6 +106,7 @@ function tickBattle(now) {
   c.hurt = c.hurt <= dt + 1e-9 ? 0 : c.hurt - dt;
   if (!c.end && !c.gate) {
     advanceCombat(c, dt);
+    if(c.flight)return drawFlight(c,0);
     if (c.grab) return drawGrab(c);
     if (!ammo(c) && !c.end && c.charge >= 1) c.log = 'Sem munição para ' + weaponLabel(c) + '!';
   }

@@ -42,7 +42,7 @@ function gateEntry(z, i, t) {
   const dest = enemyGeometry({...z, d:z.startDistance});
   const scale = .35 + (dest.s-.35)*p;
   // Begin on the dirt road or just in front of the cemetery gate.
-  const fromY=({farm:220,graves:248})[z.arena]??156;
+  const fromY=sortie?222:({farm:220,graves:248})[z.arena]??156;
   const feet=fromY+(dest.y+144*dest.s-fromY)*p;
   const fromX=(z.arena?400:488)+26*z.lane;
   const pose = {x:fromX+(dest.x-fromX)*p, y:feet-144*scale, s:scale};
@@ -78,6 +78,7 @@ function tickGate(s,dt,now) {
   renderBattle(s,now);
   if (t<gateTiming.first) return;
   next.enemies.forEach((z,i)=>{
+    if(z.ranged){if(t>3)drawThrower(z,enemyGeometry(z));return;}
     const entry=gateEntry(z,i,t);
     if (!entry) return;
     const before=gateEntry(z,i,t-dt);

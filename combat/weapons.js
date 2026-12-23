@@ -21,7 +21,7 @@ function updateWeaponButton(c) {
 
 function switchWeapon() {
   const c = battleState;
-  if (!c || c.focus || c.recoil || c.grab || c.end || c.bagOpen || c.gate) return;
+  if (!c || c.flight || c.focus || c.recoil || c.grab || c.end || c.bagOpen || c.gate) return;
   c.weapon = c.weapon === 'pistol' ? 'shotgun' : 'pistol';
   sound('switch');
   updateWeaponButton(c);
@@ -62,7 +62,7 @@ function fireWeapon(power=null) {
     return;
   }
   let z = c.enemies[c.target];
-  if (z.hp <= 0) return;
+  if (z.hp <= 0 || covered(z)) return;
   if(z.boss)return strikeWarden(c,z,power);
   if(c.weapon==='shotgun' && power===0){
     sound('shotgun'); c.shotgunAmmo--; c.charge=0;
@@ -86,17 +86,17 @@ function fireWeapon(power=null) {
   const base=weapons.pistol.damage[selectedRegion];
   const damage=base==='fatal'
     ? (power===null || power===2 ? base : Math.ceil(z.maxHp*power/2))
-    : Math.round(base*(power??1));
+    : Math.round(base*(power??1)*(1+.15*gear(1)));
   const fatal = damage === 'fatal';
   z.hp = fatal ? 0 : Math.max(0, z.hp - damage);
   z.hit = .22;
   c.log = fatal ? 'Testa • Acerto fatal' : bodyPoints[selectedRegion][0] + ' - ' + damage + ' PV';
   if(power===.5){if(!z.hp)finishKill(c,z);return;}
-  if (selectedRegion !== 3 || power===2) {
+  if (z.ranged || selectedRegion !== 3 || power===2) {
     if (selectedRegion < 4) z.stun = .6;
     interruptAttack(z);
   }
-  if (selectedRegion >= 4) {
+  if (selectedRegion >= 4 && !z.ranged) {
     if (z.hp > 0) startFall(z, power===2 ? 6+selectedRegion%2 : selectedRegion);
     z.slow = .65;
     const lateral = selectedRegion === 4 || selectedRegion === 6 ? -1 : 1;

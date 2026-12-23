@@ -33,6 +33,12 @@ const battleFloor={
   warden:{far:263,scale:1.16}
 };
 function enemyGeometry(z) {
+  if(z.ranged)return {x:z.lane<0?169:618,y:146,s:.91};
+  if(sortie&&!z.boss){
+    const q=Math.max(0,Math.min(1,(4-visibleDistance(z))/4)),p=q*(1.65-.65*q);
+    const s=.93+1.43*p,far=[253,238,254][sortie.stage];
+    return {x:400+z.lane*(91+114*q)*(1-.28*lunge(z)),y:far+p*(422-far)-144*s,s};
+  }
   const q = Math.max(0, Math.min(1, (4 - visibleDistance(z)) / 4)),
     p = q * (1.65 - .65 * q),
     floor=battleFloor[z.arena],
@@ -88,6 +94,7 @@ function hitLeon(c, p) {
 
 function updateEnemy(c, z, dt) {
   if (z.hp <= 0) return;
+  if(z.ranged)return windup(c,z,dt);
   z.hit = Math.max(0, z.hit - dt);
   if (z.fall) return updateFall(z, dt);
   const p = enemyClasses[z.kind],

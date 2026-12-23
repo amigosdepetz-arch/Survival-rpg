@@ -104,6 +104,7 @@ function pauseChapter() {
 function drawPage(now) {
   const p=page;
   if(!p)return;
+  if(p.market)return drawMarket(p);
   g.save();g.globalAlpha=1;g.textBaseline='alphabetic';
   shade(0,0,800,450,'#080f13');
   if(p.map) {
@@ -131,7 +132,7 @@ function drawPage(now) {
     ink('O Último Sino',50,169,58,paleInk,'left',580,true);
     shade(55,196,68,2,'#cca564');ink('VALE DO CEDRO',55,228,15,goldInk);
     if(p.detail)ink('Última parada   ·   '+p.detail,56,295,15);
-    ink('V0.0.136',748,421,12,'#c3baa6','right');
+    ink('V0.0.137',748,421,12,'#c3baa6','right');
   } else if(p.route){
     drawBriefing(p);
   } else {
@@ -178,7 +179,7 @@ c.onclick=e=>{
     return;
   }
   const r=c.getBoundingClientRect(),a=(e.clientX-r.left)*800/r.width,b=(e.clientY-r.top)*450/r.height;
-  const hit=page.boxes.find(([l,t,w])=>a>=l&&a<l+w&&b>=t&&b<t+48);
+  const hit=page.boxes.find(([l,t,w,fn,h=48])=>a>=l&&a<l+w&&b>=t&&b<t+h);
   if(hit){sound('select',0,.4);hit[3]();}
 };
 // Deferred last scripts execute before the first playable frame.

@@ -14,7 +14,7 @@ function frame(now) {
   }
   if (encounterAt !== null) {
     tickBattle(now);
-    if(storyFight && battleState?.end && !battleState.grab) {
+    if(storyFight && battleState?.end && !battleState.grab && !battleState.flight && !page) {
       battleState.finishedAt??=now;
       if(now-battleState.finishedAt>1650)finishFight();
     }
@@ -83,7 +83,7 @@ function frame(now) {
     keys = {};
     k.style.transform = 'none';
   }
-  msg.textContent = notice || (inVillage ? 'V0.0.136 • Vila' : 'V0.0.136 • Clareira');
+  msg.textContent = notice || (inVillage ? 'V0.0.137 • Vila' : 'V0.0.137 • Clareira');
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

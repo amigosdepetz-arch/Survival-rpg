@@ -2,7 +2,7 @@
 
 ## Ponto de partida
 
-- V0.0.136 em main. Capítulo I completo. Ler [roteiro técnico](capitulo1.md) antes de alterar o fluxo. Mantida a luta da clareira com ameaça 3, 5 e 6.
+- V0.0.137 em main. Capítulo I completo. Ler [roteiro técnico](capitulo1.md) antes de alterar o fluxo. Mantida a luta da clareira com ameaça 3, 5 e 6.
 - Colisões da vila ajustadas ao piso. Verificar acessos com node tests/village.cjs e conferir a sobreposição das duas chaminés ao sair da ponte.
 - O jogo começa na estrada. A clareira dá acesso à casa e à vila. Na exploração, A interage e B abre o diário. Salvamento local automático.
 - Efeitos em engine/audio.js. Testar o primeiro toque, volume e retomada do áudio no iPhone.
@@ -50,3 +50,9 @@ combat/breath.js define as quatro faixas por arma, distância e região. A mira 
 
 ### V0.0.136 — Tiros na cabeça
 No Tiro tático, a pistola tira 25%, 50%, 75% ou 100% dos PV máximos de um inimigo comum na cabeça, com arredondamento para cima. A fenda do elmo mantém o dano próprio do chefe.
+
+### V0.0.137 — Mercador e arremessadores
+- Tiro tático tem 34 oponentes, incluindo 10 arremessadores. combat/ranged.js embaralha as posições e troca uma classe dentro do orçamento de ameaça. Dinamite e foice aparecem em ordem na clareira. A última leva da fazenda e a do cemitério têm dois atiradores.
+- Segurar Reagir acompanha o projétil. Soltar tenta interceptar. Acertar a dinamite no azul atinge a retaguarda e a linha de frente, verde atinge a frente. A foice tem defesa total, parcial e erro.
+- engine/market.js usa stock[7] para moedas e sortie.levels para vitalidade, cano e coronha. Salvar na saída da loja ou na entrada da próxima fase. O chefe encerra a jornada sem loja.
+- Testar com node tests/market.cjs e node tests/tactical.cjs. No aparelho, conferir captura e cancelamento do toque e leitura dos preços na horizontal.

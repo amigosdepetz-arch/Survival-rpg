@@ -41,13 +41,13 @@ function contactShadow(a,z){
 }
 
 function renderBattle(c, now, approach = null) {
-  const scene=c.arena?chapterArt[({farm:'field',graves:'tombs',warden:'forge'})[c.arena]]:battleBg;
+  const scene=sortie&&sortie.stage<3?routeArt[sortie.stage]:c.arena?chapterArt[({farm:'field',graves:'tombs',warden:'forge'})[c.arena]]:battleBg;
   if(!approach && (c.focus||c.recoil))return drawFocus(c,scene);
   if (scene.complete && scene.naturalWidth) g.drawImage(scene, 0, 0, 800, 450);else {
     g.fillStyle = '#282a23';
     g.fillRect(0, 0, 800, 450);
   }
-  if (c.wave && !c.arena) drawGate(c.gate?.frame || 0);
+  if (!sortie && c.wave && !c.arena) drawGate(c.gate?.frame || 0);
   for (let z of [...c.enemies].sort((a, b) => visibleDistance(b) - visibleDistance(a))) {
     if (approach && z.id === approach.id) continue;
     const a=enemyGeometry(z);
@@ -68,15 +68,16 @@ function renderBattle(c, now, approach = null) {
   }
   if (approach) drawGrabAttacker(c.enemies[approach.id], approach.time + grabTiming.intro);
   const z = c.enemies[c.target];
-  if (!approach && !c.gate && !c.end) selectTarget(dx + (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), dy + (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0), now);
+  if (!c.flight && !approach && !c.gate && !c.end) selectTarget(dx + (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), dy + (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0), now);
+  if(z.ranged&&selectedRegion>=4)selectedRegion=3;
   const point = aimPoint(z);
   g.save();
   // Leave the distant ground visible above the foreground silhouette.
-  if(c.arena){
+  if(c.arena||sortie){
     g.translate(400,450);g.scale(.70,.70);g.translate(-400,-450);
   }
   // Keep the middle lane visible when aiming low or watching a reaction.
-  if (!approach && ((z.lane === 0 && point.y > (c.arena?267:195)) ||
+  if (!approach && ((z.lane === 0 && point.y > (c.arena||sortie?267:195)) ||
       c.enemies.some(o => o.lane === 0 && (o.fall || o.death?.t < deathDuration)))) {
     g.globalAlpha = .32;
   }
@@ -109,7 +110,7 @@ function renderBattle(c, now, approach = null) {
     g.font='bold 17px sans-serif';
     g.fillText(c.weapon==='shotgun'?'Alvo':point.name,27,73,125);
     g.textAlign='right';
-    g.fillText(Math.round(sortie?100*precisionZones(c,z).hit:hitChance(z))+'%',205,73,56);
+    g.fillText(covered(z)?'Abrigo':Math.round(sortie?100*precisionZones(c,z).hit:hitChance(z))+'%',205,73,56);
     g.restore();
   }
   if (c.hurt > 0) {
@@ -127,7 +128,7 @@ function renderBattle(c, now, approach = null) {
   g.font = 'bold 14px sans-serif';
   g.textAlign = 'center';
   g.fillStyle = '#fff';
-  lifeBar(278,12,128,c.hp/100,true);
+  lifeBar(278,12,128,c.hp/maxLife(),true);
   g.fillStyle='#fff5df';
   g.fillText(weaponLabel(c)+'  '+ammo(c),465,24,110);
   g.fillStyle='#3c3629';
@@ -140,6 +141,7 @@ function renderBattle(c, now, approach = null) {
   g.fillStyle = '#fff';
   let status = z.boss && wardenPose(z)===3?'Martelo erguido • Mire no braço!':c.log;
   if(sortie && c.charge===1 && !c.end && ammo(c) && !z.boss)status='Segure A para mirar  •  B troca o alvo';
+  if(covered(z)&&z.hp>0)status='Protegido • Espere ou troque com B';
   if (z.fall && z.hp > 0) {
     const frame = fallFrame(z.fall);
     const left = fallTiming.descent + fallTiming.down - z.fall.t;
@@ -168,5 +170,5 @@ function renderBattle(c, now, approach = null) {
   if(sortie){msg.textContent=stages[sortie.stage][1]+(c.arena==="warden"?" • Chefe":" • "+c.wave+"/"+waveCount(c));return;}
   if(c.arena) {msg.textContent=c.arena==='warden'?'O moinho':fightNotes[c.arena][0]+' · '+c.wave+'/'+waveCount(c);return;}
   if(storyFight){msg.textContent='Cerco  •  Leva '+c.wave+'/3';return;}
-  msg.textContent = c.wave ? "V0.0.136 • Leva "+c.wave+"/3 • A tiro • B alvo" : "V0.0.136 • A disparar • B trocar alvo";
+  msg.textContent = c.wave ? "V0.0.137 • Leva "+c.wave+"/3 • A tiro • B alvo" : "V0.0.137 • A disparar • B trocar alvo";
 }

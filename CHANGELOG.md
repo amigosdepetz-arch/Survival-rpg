@@ -307,3 +307,7 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 
 ## V0.0.136 — Tiro tático
 - Dois tiros normais de pistola na cabeça abatem qualquer inimigo comum. Só um crítico na cabeça abate com um tiro de pistola a partir da vida cheia.
+
+## V0.0.137 — Entre levas
+- Novos fundos da clareira, fazenda e cemitério, dois inimigos com cobertura e defesa por tempo. Formações variáveis e até cinco inimigos.
+- Loja com oito opções, moedas, melhorias em três níveis e retomada por leva no Tiro tático.

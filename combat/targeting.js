@@ -57,6 +57,7 @@ const attackOffsets = {
 };
 
 function enemyPoints(z) {
+  if(z.ranged)return bodyPoints.map(([name],i)=>[name,...[[55,22],[19,52],[83,52],[55,60],[32,98],[70,98],[27,130],[82,130]][i]]);
   if(extraRows[z.kind]!==undefined)return extraPoints(z);
   if(z.boss){
     const pose=wardenPose(z);
@@ -80,7 +81,7 @@ function hitChance(z) {
 
 function cycleTarget() {
   let c = battleState;
-  if (!c || c.grab || c.end || c.bagOpen || c.gate) return;
+  if (!c || c.flight&&!c.flight.done || c.grab || c.end || c.bagOpen || c.gate) return;
   for (let i = 1; i < c.enemies.length; i++) {
     const id = (c.target + i) % c.enemies.length;
     if (c.enemies[id].hp > 0) {

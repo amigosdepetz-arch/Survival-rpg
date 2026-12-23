@@ -1,12 +1,13 @@
 # Survival RPG
 
-RPG de terror em 2D para celular na horizontal. A V0.0.136 traz o primeiro capítulo jogável, **O Último Sino**. Abra Nova partida ou Continuar. O primeiro toque ativa o áudio. Use o botão Som ligado para silenciar. Na exploração ou no combate, toque em Itens, escolha o ícone e toque em Usar ou Combinar. Voltar retoma o combate.
+RPG de terror em 2D para celular na horizontal. A V0.0.137 traz o primeiro capítulo jogável, **O Último Sino**. Abra Nova partida ou Continuar. O primeiro toque ativa o áudio. Use o botão Som ligado para silenciar. Na exploração ou no combate, toque em Itens, escolha o ícone e toque em Usar ou Combinar. Voltar retoma o combate.
 
 **Para retomar em outra conversa, comece pelo [guia de continuidade](docs/RETOMADA.md).** Consulte também as [mecânicas](docs/mecanicas.md), o [balanceamento](docs/balanceamento.md) e o [histórico](CHANGELOG.md).
 
 ## Jogar e testar
-**Tiro tático → Iniciar** abre Marcha do Cedro. A campanha permanece em Nova partida ou Continuar. O modo tático guarda seu próprio progresso no início de cada fase.
+**Tiro tático → Iniciar** abre Marcha do Cedro. A campanha permanece em Nova partida ou Continuar. O modo tático guarda seu próprio progresso no início de cada leva.
 No Tiro tático, escolha o alvo com B e a região pelo analógico. Segure A para prender a respiração e solte no azul para um crítico. Verde dá dano forte, amarelo normal, laranja de raspão e vermelho erra. Após quatro passagens o jogador recupera o fôlego sem gastar munição.
+Quando um projétil aparecer, segure **Reagir** e solte no centro. A defesa usa uma passagem e independe de munição e recarga. Os arremessadores ficam vulneráveis ao levantar o braço. Entre levas, selecione um item, toque em Comprar e depois em Seguir para confirmar a etapa. As melhorias duram até o fim da jornada.
 
 Na exploração, Menu → Combates abre os quatro treinos independentes. Menu → Ocultar limites desliga o desenho da colisão. Em nova partida, procure três caixas na estrada e uma mira no tronco da clareira. Use os cartuchos pelo inventário antes de disparar a 12.
 

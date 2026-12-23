@@ -6,7 +6,7 @@ function precisionZones(c,z){
   const near=Math.min(1,Math.max(0,1-visibleDistance(z)/4));
   const region=[.52,.78,.78,1,.84,.84,.68,.68][selectedRegion];
   const wide=c.weapon==='shotgun';
-  const hit=wide ? .32+.24*near : (.14+.24*near)*region;
+  const hit=wide ? (.32+.24*near)*(1+.15*gear(2)) : (.14+.24*near)*region;
   const perfect=Math.max(.012,(.018+.022*near)*criticalScale[c.focus?.pass??0]*(wide?1.2:region));
   const assisted=c.precise&&!wide;
   // Same inside-to-outside thresholds for painting and resolving the shot.
@@ -24,7 +24,8 @@ function shotBand(zones,pos){
   return zones.bands.find(b=>offset<=b.width+1e-9);
 }
 function inhale(c,e){
-  if(!c||page||c.focus||c.grab||c.end||c.gate||c.bagOpen||c.charge<1)return;
+  if(!c||page||c.flight||c.focus||c.grab||c.end||c.gate||c.bagOpen||c.charge<1)return;
+  if(covered(c.enemies[c.target])){c.log='Protegido • Espere o arremesso';return;}
   if(!ammo(c))return fireWeapon();
   actionButton.setPointerCapture?.(e.pointerId);
   gamePanel.dataset.focus='1';
@@ -84,7 +85,7 @@ function drawFocus(c,scene){
   if(f && 'filter' in g)g.filter='saturate(40%) brightness(82%)';
   if(scene.naturalWidth)g.drawImage(scene,0,0,800,450);
   else {g.fillStyle='#202728';g.fillRect(0,0,800,450);}
-  if(!c.arena)drawGate(0);
+  if(!sortie&&!c.arena)drawGate(0);
   g.restore();
   g.fillStyle=f?'#10253c55':'#ffbc5522';
   g.fillRect(0,0,800,450);

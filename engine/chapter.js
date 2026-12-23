@@ -180,7 +180,7 @@ function beginFight(id) {
   closePage(); releaseMovement();
   // Guarantee a viable retry after spending everything in an earlier battle.
   const reserve={guard:24,farm:26,graves:36,warden:20}[id];
-  if(kit.ammo+kit.stock[4]*6<reserve) kit.ammo=reserve-kit.stock[4]*6;
+  if(!sortie&&kit.ammo+kit.stock[4]*6<reserve) kit.ammo=reserve-kit.stock[4]*6;
   saveChapter();
   storyFight=id;
   bagButton.hidden=true;
