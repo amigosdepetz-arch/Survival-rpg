@@ -42,7 +42,7 @@ function windup(s,z,dt){
   z.cast=Math.max(0,(z.cast||0)-dt);
   if(z.delay>0){z.delay-=dt;return}
   if(z.stun>0){z.stun-=dt;return}
-  z.charge=Math.min(1,z.charge+dt/(z.type?5:6.4));
+  z.charge=Math.min(1,z.charge+dt*(z.tempo||1)/(z.type?5:6.4));
   if(z.charge<1||s.cooldown>0||s.recoil)return;
   dropFocus(s);
   z.charge=0;z.cast=.42;
@@ -77,22 +77,27 @@ function resolveFlight(s,fired){
   f.done=true;f.after=0;f.fired=fired;
   if(fired)sound(s.weapon);
   const loss=damage[result]??damage.at(-1);
+  const stats=tally(s);
+  if(fired)stats.shots++;
+  if(!loss)stats.blocks++;
   if(loss)hitLeon(s,{damage:loss});
   else if(!z.type&&result<2){
     f.blast=result===0?z:s.enemies.find(o=>!o.ranged&&o.hp>0)||z;
+    const before=stats.blast;
     for(const o of s.enemies){
       if(!o.hp||result===1&&o.ranged&&o!==f.blast)continue;
       o.hp=Math.max(0,o.hp-(o===z?80:result===0?45:55));o.hit=.22;
       interruptAttack(o);
-      if(!o.hp)finishKill(s,o);
+      if(!o.hp){stats.blast++;finishKill(s,o);}
     }
+    stats.chain=Math.max(stats.chain,stats.blast-before);
     s.log=result===0?'Crítico • Explosão na cobertura':'Explosão na linha de frente';
   }else s.log='Projétil neutralizado';
   if(!z.type)sound('shotgun',.08,.65);
   f.label=s.log;
 }
 function drawFlight(s,dt){
-  const f=s.flight,z=f.source,a=enemyGeometry(z);
+  const f=s.flight,z=f.source;
   if(!f.done){
     f.time+=dt*(f.held ? .12 : 1);
     if(f.held)f.hold=Math.min(1,f.hold+dt/1.12);
@@ -100,37 +105,11 @@ function drawFlight(s,dt){
   }else f.after+=dt;
   const focused=f.held&&(!f.done||f.after<.16);
   const p=Math.min(1,f.time/1.02);
-  const x=focused?425+36*p:a.x+(400-a.x)*p;
-  const y=focused?138+76*p:a.y+35+160*p-93*Math.sin(Math.PI*p);
   const size=focused?78+36*p:28+82*p;
   z.cast=Math.max(0,z.cast-dt);
   reactButton.textContent=f.held?'Soltar':'Reagir';
   reactButton.disabled=f.done;
-  g.save();
-  if(focused){
-    drawArena(stages[sortie.stage][0],1.4);
-    shade(0,0,800,450,'#041d32aa');
-    if(shoulder.naturalWidth)g.drawImage(shoulder,f.done&&f.fired?384:0,s.weapon==='shotgun'?384:0,384,380,-15,128,340,340);
-  }else renderBattle(s,performance.now());
-  if(!f.done||focused){
-    g.save();g.translate(x,y);g.rotate(f.time*(z.type?14:6));tile137(10+z.type,-size/2,-size/2,size);g.restore();
-    if(focused){
-      g.strokeStyle='#ffe69c';g.lineWidth=2;g.beginPath();g.arc(x,y,19,0,Math.PI*2);g.stroke();
-      if(!f.done){
-        shade(x-161,y+65,322,56);
-        ink('Solte no centro',x,y+85,16,paleInk,'center');
-        for(const [w,color] of defenseBands(z.type).reverse())shade(x-w*150,y+94,w*300,16,color);
-        shade(x-152+300*f.hold,y+90,4,24,'white');
-      }
-    }
-  }else if(!z.type){
-    const b=f.blast?enemyGeometry(f.blast):{x:400,y:185};
-    tile137(12+Math.min(3,Math.floor(f.after*6)),b.x-98,b.y-48,196);
-  }
-  shade(225,10,350,45);
-  ink(f.done?f.label:(z.type?'FOICE':'DINAMITE')+(focused?'  •  Intercepte':'  •  Segure Reagir'),400,39,17,goldInk,'center',330);
-  if(!f.done&&!focused)shade(225,53,350*(1-f.time/.85),4,'#ed9951');
-  g.restore();
+  verticalFlight(s,f,z,focused,p,size);
   if(f.done&&f.after>.72){
     delete s.flight;delete gamePanel.dataset.scene;s.cooldown=2.1;reactButton.disabled=false;
   }

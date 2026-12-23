@@ -47,7 +47,7 @@ function movementPreview(now) {
       moving = elapsed > 0 && z.d > 0;
     drawEnemy(z, a, q, moving);
   }
-  msg.textContent = 'V0.0.137 • Teste de caminhada: três inimigos';
+  msg.textContent = 'V0.0.138 • Teste de caminhada: três inimigos';
 }
 
 const tacticalSpeed = 0.1;
@@ -77,6 +77,7 @@ function tickBattle(now) {
   }
   let elapsed = now - encounterAt;
   if (elapsed < 850) {
+    if(sortie){paper(arena());return;}
     g.fillStyle = 'rgba(0,0,0,' + Math.min(1, elapsed / 850) + ')';
     g.fillRect(0, 0, 800, 450);
     return;
@@ -86,9 +87,9 @@ function tickBattle(now) {
     dt = Math.min(.05, Math.max(0, (now - (c.last || now)) / 1000));
   c.last = now;
   if(c.flight)return drawFlight(c,dt);
-  if(sortie&&!c.paid&&!c.enemies[0].boss&&(c.gate||c.end==='VITÓRIA')){
+  if(sortie&&!c.paid&&(c.gate||c.end==='VITÓRIA')){
     c.rewardTimer=(c.rewardTimer||0)+dt;
-    if(c.rewardTimer>=.95)return openMarket(c);
+    if(c.rewardTimer>=.95)return scoreWave(c);
   }
   if(c.recoil && (c.recoil.time-=dt)<=0)delete c.recoil;
   bagButton.hidden = !c.wave || !!(c.end || c.grab || c.gate);

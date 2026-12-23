@@ -2,8 +2,8 @@
 let sortie=null;
 const stages=[
   ['guard','Clareira','Três levas na estrada'],
-  ['farm','Fazenda','Duas levas no terreiro'],
-  ['graves','Cemitério','Três levas junto ao portão'],
+  ['farm','Fazenda','Quatro levas no terreiro'],
+  ['graves','Cemitério','Cinco levas junto ao portão'],
   ['warden','Moinho','Vigia do Sino']
 ];
 const routeKey='cedro.tactical.v1';
@@ -13,6 +13,7 @@ try{
   if(Number.isInteger(saved?.stage)&&stages[saved.stage]&&saved.kit?.stock?.length===8)routeSave=saved;
 }catch{}
 function routeMenu(){
+  tall(true);
   const actions=[['Voltar',showTitle]];
   if(routeSave)actions.push(['Continuar',()=>enterStage(routeSave)]);
   actions.push(['Iniciar',()=>{
@@ -21,22 +22,23 @@ function routeMenu(){
     enterStage({stage:0,kit:start,kills:0});
   }]);
   openPage({route:true,tag:'TIRO TÁTICO',title:'Marcha do Cedro',
-    reward:routeSave?'Retomar na fase '+(routeSave.stage+1)+'  •  '+stages[routeSave.stage][1]:'Quatro fases   •   34 inimigos   •   retomada por leva',actions});
+    reward:routeSave?'Retomar na fase '+(routeSave.stage+1)+'  •  '+stages[routeSave.stage][1]:'Quatro fases   •   12 levas e chefe   •   retomada por leva',actions});
 }
 function enterStage(checkpoint){
+  tall(true);
   resetEncounter();
   chapter=null;practice=null;
   gamePanel.dataset.campaign='1';
   document.querySelector('#reset').textContent='Menu';
-  sortie={stage:checkpoint.stage,kills:checkpoint.kills,levels:[...(checkpoint.levels||[0,0,0])],wave:checkpoint.wave||1};
+  sortie={stage:checkpoint.stage,score:checkpoint.score||0,kills:checkpoint.kills,levels:[...(checkpoint.levels||[0,0,0])],wave:checkpoint.wave||1};
   kit=copyKit(checkpoint.kit);
   const [id,name]=stages[sortie.stage];
   if(sortie.wave===1)kit.ammo=Math.max(kit.ammo,[24,24,32,22][sortie.stage]);
-  routeSave={...sortie,kit:copyKit(kit)};
+  routeSave={...sortie,levels:[...sortie.levels],kit:copyKit(kit)};
   try{localStorage.setItem(routeKey,JSON.stringify(routeSave))}catch{}
   msg.textContent=name;
   beginFight(id);
-  drawArena(id);
+  paper(arena());
 }
 function leaveRoute(){
   sortie=null;storyFight='';resetEncounter();showTitle();
@@ -59,47 +61,33 @@ function resultRoute(s){
   releaseMovement();gamePanel.dataset.scene='story';
   sound('chime');
 }
-function drawArena(id,zoom=1){
-  const art=sortie&&id!=='warden'?routeArt[sortie.stage]:id==='guard'?battleBg:chapterArt[({farm:'field',graves:'tombs',warden:'forge'})[id]];
-  if(art.naturalWidth)g.drawImage(art,400*(1-zoom),215*(1-zoom),800*zoom,450*zoom);
-  else shade(0,0,800,450);
-}
 function march(dt){
   const {stage,walk,kills}=sortie;
   const [id,name]=stages[stage],next=stages[stage+1];
   const t=walk.seconds+=dt, p=Math.min(1,t/4.4);
-  drawArena(id,1+.16*p);
-  const foot=439-(439-[211,253,278,251][stage])*p;
-  const h=213-(stage===0?128:108)*p;
-  const cx=400+(stage===0?74:0)*p;
   const step=Math.floor(t*3.4);
   if(step!==walk.step){walk.step=step;sound('step',0,.8)}
-  g.fillStyle='#09060499';g.beginPath();g.ellipse(cx,foot,h*.19,h*.048,0,0,7);g.fill();
-  const s=h/124;
-  if(northSheet.naturalWidth)g.drawImage(northSheet,Math.floor(t*6.8)%4*96,0,96,144,cx-48*s,foot-136*s,96*s,144*s);
-  shade(0,0,800,65,'#070e10e8');
-  ink('0'+(stage+1)+'   /   '+name.toUpperCase()+'   •   ÁREA LIVRE',26,29,17,goldInk);
-  ink(next?'Seguindo para '+next[1]:'O último sino silenciou',26,51,14);
-  ink(kills+' / 34',770,39,21,paleInk,'right');
-  for(let i=0;i<4;i++)shade(26+i*189,61,181,3,i<=stage?goldInk:'#405050');
-  shade(0,0,800,450,'rgba(3,7,9,'+Math.max(0,1-t*4,ease((t-3.85)/.55))+')');
+  verticalMarch(stage,p,Math.floor(t*6.8)%4);
   if(t<4.4)return;
   if(next){
     walk.kit.hp=Math.min(maxLife(),walk.kit.hp+20);
-    return enterStage({stage:stage+1,kit:walk.kit,kills,levels:sortie.levels});
+    walk.kit.ammo=Math.max(walk.kit.ammo,[24,24,32,22][stage+1]);
+    delete sortie.walk;
+    return openMarket(walk.kit);
   }
+  const points=sortie.score;
   routeSave=null;sortie=null;
   try{localStorage.removeItem(routeKey)}catch{}
   openPage({tag:'TIRO TÁTICO    /    04 DE 04',title:'O vale está livre',
-    body:'Da clareira ao moinho, o caminho ficou em silêncio.\n\n'+kills+' inimigos derrotados   •   '+walk.kit.hp+' PV restantes',
+    body:'Classificação geral  '+grade(points/(kills*100))+'    •    '+points+' pontos\n\n'+kills+' inimigos derrotados   •   '+walk.kit.hp+' PV restantes',
     actions:[['Menu inicial',leaveRoute],['Jogar novamente',routeMenu]]});
 }
 
 const extraRows={brute:0,reaper:1,hood:2};
 const tacticalWaves={
   guard:[['unarmed','brute'],['brute','fork','unarmed'],['unarmed','fork','axe']],
-  farm:[['reaper','brute','fork'],['brute','axe','reaper']],
-  graves:[['hood','fork','axe'],['reaper','unarmed','hood'],['hood','brute','reaper']]
+  farm:[['reaper','brute','fork'],['brute','axe','reaper'],['hood','fork','unarmed'],['brute','hood','axe']],
+  graves:[['hood','fork','axe'],['reaper','unarmed','hood'],['hood','brute','reaper'],['axe','fork','brute'],['hood','brute','hood']]
 };
 function tacticalFormation(s){
   if(!sortie || s.arena==='warden')return s;
@@ -113,6 +101,7 @@ function tacticalFormation(s){
     z.hp=z.maxHp=stats.hp;
     s.threat+=stats.threat;
   });
+  configureFoes(s);
   return s;
 }
 
@@ -171,25 +160,3 @@ function extraPoints(z){
   return bodyPoints.map(([name],i)=>[name,48+marks[i][0],marks[i][1]]);
 }
 
-function drawBriefing(p){
-  shade(0,0,800,450,'#090f12');
-  ink('TIRO TÁTICO    /    SOBREVIVÊNCIA',90,39,13,goldInk);
-  ink(p.title,88,83,38,paleInk,'left',600,true);
-  stages.forEach(([id,name],i)=>{
-    const left=90+i*157,art=[...routeArt.slice(0,3),chapterArt.forge][i];
-    if(art.naturalWidth){
-      const w=art.naturalWidth*.54;
-      g.drawImage(art,(art.naturalWidth-w)/2,0,w,art.naturalHeight,left,103,149,126);
-    }
-    shade(left,103,149,126,'#070a0d45');
-    if(i===3)drawWarden({d:1,charge:0},{x:left+74,y:108,s:.74});
-    else drawExtra({kind:['brute','reaper','hood'][i],phaseOffset:0,d:0,charge:.7},{x:left+74,y:103,s:.8},0,false);
-    shade(left,200,149,29,'#090d11de');
-    const active=(routeSave?.stage||0)===i;
-    lineBox(left,103,149,126,active?goldInk:'#51534a');
-    ink('0'+(i+1)+'   '+name,left+74,220,15,active?goldInk:paleInk,'center',139);
-  });
-  ink('Segure A para mirar e solte no azul   /   B troca o alvo   /   Analógico escolhe a região',90,257,15,paleInk,'left',620);
-  ink('Projétil no ar? Segure Reagir e solte no centro. Mercador entre levas.',90,282,15,paleInk);
-  ink(p.reward,90,311,15,goldInk);
-}

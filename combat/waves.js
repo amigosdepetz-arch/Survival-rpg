@@ -7,6 +7,7 @@ const waves = [
 ];
 
 function waveCount(s){
+  if(sortie)return tacticalWaves[s.arena||"guard"]?.length||1;
   return s.arena?chapterGroups[s.arena].length:waves.length;
 }
 
@@ -78,6 +79,15 @@ function tickGate(s,dt,now) {
   renderBattle(s,now);
   if (t<gateTiming.first) return;
   next.enemies.forEach((z,i)=>{
+    if(sortie){
+      const k=ease((t-1.16-.35*i)/1.8),a=portraitPos(z);
+      if(k>0){
+        g.save();g.globalAlpha=k;
+        const pose={x:225+(a.x-225)*k,y:a.y+44*(1-k),s:a.s*(.4+.6*k)};
+        drawEnemy(z,pose,k*1.25,true);g.restore();
+      }
+      return;
+    }
     if(z.ranged){if(t>3)drawThrower(z,enemyGeometry(z));return;}
     const entry=gateEntry(z,i,t);
     if (!entry) return;
@@ -94,6 +104,14 @@ function tickGate(s,dt,now) {
 }
 
 function drawSupplies(s,dt) {
+  if(sortie){
+    if(s.drop){
+      s.drop.time-=dt;
+      if(!s.focus&&!s.gate){shade(99,94,252,31);center('+1 '+supplies[s.drop.slot][0],116,14,goldInk)}
+      if(s.drop.time<=0)s.drop=null;
+    }
+    return;
+  }
   if(s.focus)return;
   if (!s.wave || s.end === 'DERROTA') return;
   g.save();

@@ -2,7 +2,7 @@
 
 ## Ponto de partida
 
-- V0.0.137 em main. Capítulo I completo. Ler [roteiro técnico](capitulo1.md) antes de alterar o fluxo. Mantida a luta da clareira com ameaça 3, 5 e 6.
+- V0.0.138 em main. Capítulo I completo. Ler [roteiro técnico](capitulo1.md) antes de alterar o fluxo. Mantida a luta da clareira com ameaça 3, 5 e 6.
 - Colisões da vila ajustadas ao piso. Verificar acessos com node tests/village.cjs e conferir a sobreposição das duas chaminés ao sair da ponte.
 - O jogo começa na estrada. A clareira dá acesso à casa e à vila. Na exploração, A interage e B abre o diário. Salvamento local automático.
 - Efeitos em engine/audio.js. Testar o primeiro toque, volume e retomada do áudio no iPhone.
@@ -56,3 +56,9 @@ No Tiro tático, a pistola tira 25%, 50%, 75% ou 100% dos PV máximos de um inim
 - Segurar Reagir acompanha o projétil. Soltar tenta interceptar. Acertar a dinamite no azul atinge a retaguarda e a linha de frente, verde atinge a frente. A foice tem defesa total, parcial e erro.
 - engine/market.js usa stock[7] para moedas e sortie.levels para vitalidade, cano e coronha. Salvar na saída da loja ou na entrada da próxima fase. O chefe encerra a jornada sem loja.
 - Testar com node tests/market.cjs e node tests/tactical.cjs. No aparelho, conferir captura e cancelamento do toque e leitura dos preços na horizontal.
+
+### V0.0.138 — Orientação e progressão
+- engine/portrait.js desenha a interface vertical em 450 × 800. launchChapter restaura 800 × 450. Conferir setas, segurar e soltar, captura do ponteiro e menus no celular.
+- Os grupos do capítulo continuam separados de tacticalWaves. O modo tático tem 50 oponentes em 12 levas mais chefe. Dano cresce 25 pontos percentuais por fase e 3 por leva adicional, cadência 5% por fase. Sem ajuste por perfil do jogador.
+- engine/results.js pontua a leva uma vez e acumula o total no checkpoint. Depois de uma fase, marcha e loja antes de salvar a próxima fase. Na loja, consumíveis usam o estoque original, equipamentos usam os três níveis de sortie.levels.
+- Testes principais em tests/portrait.cjs, tests/market.cjs, tests/tactical.cjs e tests/chapter.cjs.

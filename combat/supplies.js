@@ -52,6 +52,7 @@ bagButton.onclick = () => {
   const s = encounterAt === null ? kit : battleState;
   if (!s || s.flight || s.focus || s.recoil || s.bagOpen || s.grab || s.end || s.gate) return;
   sound('bag');
+  if(sortie)return openPage({bag:true,s,selected:s.slot||0,feedback:'',actions:[]});
   s.bagOpen = true;
   s.feedback = '';
   gamePanel.dataset.scene = 'bag';

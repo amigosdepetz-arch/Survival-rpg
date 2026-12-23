@@ -160,3 +160,33 @@ button {
 #react {display:none;position:absolute;right:5%;bottom:23%;width:17%;height:20%;border-radius:15px;border:2px solid #ffcb71;background:#5b2414ed;color:#fff0c1;font-size:clamp(14px,3vw,24px);touch-action:none;user-select:none;-webkit-touch-callout:none}
 #game[data-scene="flight"] button {display:none}
 #game[data-scene="flight"] #react:enabled {display:block}
+
+#pad,#game[data-tall] :is(#joy,#b,#msg){display:none}
+body:has(#game[data-tall]) #hint{display:none}
+#game[data-tall]{
+  width:min(100vw,56.25dvh);height:min(177.7778vw,100dvh);
+  container-type:inline-size;user-select:none;-webkit-user-select:none;
+  -webkit-touch-callout:none;
+}
+#game[data-tall] button{font:700 3.45cqw system-ui;touch-action:none;color:#ffe7b3;border:1px solid #987c52;background:linear-gradient(#283136,#0a1014);padding:0}
+#game[data-tall] button:active{background:#66472e}
+#game[data-tall]:not([data-scene]):not([data-focus]) #pad{display:block}
+#pad{position:absolute;left:4%;bottom:2%;width:39%;aspect-ratio:1}
+#game[data-tall] #pad button{position:absolute;width:34%;height:34%;border-radius:23%;font-size:5cqw}
+#up{top:0;left:33%}#down{bottom:0;left:33%}#left{top:33%;left:0}#right{top:33%;right:0}
+#game[data-tall] :is(#a,#react),#game[data-tall][data-scene=hold] #a {
+  position:absolute;top:auto;bottom:5.8%;right:5%;width:26%;height:auto;aspect-ratio:1;border-radius:50%;
+  font-size:0;border:2px solid #caa66a;box-shadow:inset 0 0 0 4px #101519,inset 0 0 0 5px #745b3d;
+  background:radial-gradient(#4d3923,#0a1116 73%);
+}
+#game[data-tall] #a:before{content:'';position:absolute;inset:17% 38%;background:linear-gradient(90deg,#77421c,#ffd479 30%,#fff4bc 43%,#ae661e 78%,#6b370e);clip-path:polygon(45% 0,55% 0,74% 8%,86% 26%,86% 34%,98% 34%,98% 88%,85% 88%,85% 93%,100% 93%,100% 100%,0 100%,0 93%,15% 93%,15% 88%,2% 88%,2% 34%,14% 34%,14% 26%,26% 8%);mask-image:linear-gradient(to top,black var(--load,100%),#0003 var(--load,100%))}
+#game[data-tall][data-shell] #a:before{inset:20% 35%;clip-path:none;background:linear-gradient(to top,#e6ae56 17%,transparent 17%),linear-gradient(90deg,#6f1012,#ef5240,#a51e1c,#551416)}
+#game[data-tall][data-empty] #a{border-color:#f45e47;background:#751914}
+#game[data-tall][data-focus] #a,#game[data-tall] #react{border-color:#91eaff;box-shadow:0 0 20px #59dfff66;background:#10354b}
+#game[data-tall] #react:before{content:'⌖';font:20cqw/1 serif}
+#game[data-tall][data-scene=hold] #a:before{content:'ESCAPAR';inset:0;clip-path:none;mask:none;background:none;display:grid;place-items:center;font:bold 3.6cqw system-ui}
+#game[data-tall] :is(#weaponSwitch,#bag){width:21%;height:7%;left:45%;right:auto;top:auto;bottom:5%;border-radius:8px}
+#game[data-tall] #bag{bottom:13%}
+#game[data-tall] :is(#reset,#sound){top:1.2%;right:3%;height:5%;width:17%;min-height:0}
+#game[data-tall] #sound{right:22%;width:24%;font-size:3cqw}
+#game[data-tall][data-scene] #reset,#game[data-tall][data-scene=flight] #a{display:none}

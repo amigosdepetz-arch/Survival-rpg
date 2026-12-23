@@ -1,7 +1,7 @@
 const {run,elements,assert,resetDraw,math}=require('./harness.cjs');
 const storage=new Map();
 run('globalThis').localStorage={getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)};
-elements.canvas.getBoundingClientRect=()=>({left:0,top:0,width:800,height:450});
+elements.canvas.getBoundingClientRect=()=>({left:0,top:0,width:elements.canvas.width,height:elements.canvas.height});
 function tap(i=0){
   const box=run('page.boxes['+i+']');
   assert(box,run('page.title'));

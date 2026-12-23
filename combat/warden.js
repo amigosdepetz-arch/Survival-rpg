@@ -4,7 +4,7 @@ const chapterGroups={
   warden:[['axe']]
 };
 function storyBattle(wave=1,arena=storyFight) {
-  const ids=chapterGroups[arena]?.[wave-1];
+  const ids=(sortie?tacticalWaves[arena]:null)?.[wave-1]||chapterGroups[arena]?.[wave-1];
   const s=createBattle(1);
   if(!ids) return tacticalFormation(wave===1?s:createBattle(wave));
   s.wave=wave;
@@ -16,6 +16,7 @@ function storyBattle(wave=1,arena=storyFight) {
   });
   s.threat=s.enemies.reduce((n,z)=>n+(z.boss?9:enemyClasses[z.kind].threat),0);
   s.log=arena==='warden'?'Mire na fenda do elmo':'A disparar   •   B trocar alvo';
+  if(sortie&&arena==="warden")configureFoes(s);
   return tacticalFormation(s);
 }
 function wardenPose(z) {

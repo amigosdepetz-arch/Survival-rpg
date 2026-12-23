@@ -25,6 +25,7 @@ j.onpointerup = j.onpointercancel = j.onlostpointercapture = () => {
   k.style.transform = 'none';
 };
 window.onkeydown = e => {
+  if(sortie&&e.key.startsWith('Arrow')){steer(e.key.slice(5).toLowerCase());return}
   keys[e.key] = true;
 };
 window.onkeyup = e => {

@@ -41,6 +41,7 @@ function contactShadow(a,z){
 }
 
 function renderBattle(c, now, approach = null) {
+  if(sortie)return verticalBattle(c);
   const scene=sortie&&sortie.stage<3?routeArt[sortie.stage]:c.arena?chapterArt[({farm:'field',graves:'tombs',warden:'forge'})[c.arena]]:battleBg;
   if(!approach && (c.focus||c.recoil))return drawFocus(c,scene);
   if (scene.complete && scene.naturalWidth) g.drawImage(scene, 0, 0, 800, 450);else {
@@ -170,5 +171,5 @@ function renderBattle(c, now, approach = null) {
   if(sortie){msg.textContent=stages[sortie.stage][1]+(c.arena==="warden"?" • Chefe":" • "+c.wave+"/"+waveCount(c));return;}
   if(c.arena) {msg.textContent=c.arena==='warden'?'O moinho':fightNotes[c.arena][0]+' · '+c.wave+'/'+waveCount(c);return;}
   if(storyFight){msg.textContent='Cerco  •  Leva '+c.wave+'/3';return;}
-  msg.textContent = c.wave ? "V0.0.137 • Leva "+c.wave+"/3 • A tiro • B alvo" : "V0.0.137 • A disparar • B trocar alvo";
+  msg.textContent = c.wave ? "V0.0.138 • Leva "+c.wave+"/3 • A tiro • B alvo" : "V0.0.138 • A disparar • B trocar alvo";
 }

@@ -34,6 +34,7 @@ function travelTo(map,px,py,dir) {
   saveChapter();
 }
 function launchChapter(data) {
+  tall(false);
   practice=null;
   resetEncounter();
   storyFight='';

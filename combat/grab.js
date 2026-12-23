@@ -59,6 +59,7 @@ function advanceGrab(c, dt) {
 }
 
 function drawGrab(c) {
+  if(sortie)return verticalGrab(c);
   const q = c.grab;
   if (q.time < 0) return drawGrabApproach(c, q);
   const scene = q.result || 'hold', art = grabArt[scene];

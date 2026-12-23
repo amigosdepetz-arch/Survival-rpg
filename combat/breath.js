@@ -64,7 +64,13 @@ function releaseShot(e){
   const {power,label}=shotBand(precisionZones(c,z),f.pos);
   dropFocus(c);
   c.recoil={time:.17,id:c.target,region:selectedRegion,mark:enemyPoints(z)[selectedRegion]};
+  const stats=tally(c),pending=c.enemies.filter(o=>o.hp>0&&o.charge>0);
+  stats.shots++;
+  if(!power)stats.miss++;
+  if(power===2)stats.crit++;
+  if(power&&selectedRegion===0)stats.head++;
   fireWeapon(power);
+  stats.stops+=pending.filter(o=>o.hp>0&&!o.charge).length;
   if(power)c.log=label+'  •  −'+(hp-z.hp)+' PV'+(!z.hp?'  •  Abatido':'');
 }
 

@@ -22,6 +22,7 @@ function showNote(title,body,reward='',back=closePage) {
   openPage({title,body,reward,tag:'VALE DO CEDRO    /    '+chapterMaps[chapter.map].name.toUpperCase(),actions:[['Continuar',back]]});
 }
 function showTitle() {
+  tall(true);
   const data=backup||readSave();
   const start=()=>launchChapter();
   const actions=[];
@@ -104,7 +105,7 @@ function pauseChapter() {
 function drawPage(now) {
   const p=page;
   if(!p)return;
-  if(p.market)return drawMarket(p);
+  if(gamePanel.dataset.tall)return verticalMenu(p,now);
   g.save();g.globalAlpha=1;g.textBaseline='alphabetic';
   shade(0,0,800,450,'#080f13');
   if(p.map) {
@@ -132,9 +133,8 @@ function drawPage(now) {
     ink('O Último Sino',50,169,58,paleInk,'left',580,true);
     shade(55,196,68,2,'#cca564');ink('VALE DO CEDRO',55,228,15,goldInk);
     if(p.detail)ink('Última parada   ·   '+p.detail,56,295,15);
-    ink('V0.0.137',748,421,12,'#c3baa6','right');
-  } else if(p.route){
-    drawBriefing(p);
+    ink('V0.0.138',748,421,12,'#c3baa6','right');
+
   } else {
     const art=p.end?chapterArt.title:bg;
     if(art.naturalWidth)g.drawImage(art,0,0,800,450);
@@ -178,7 +178,7 @@ c.onclick=e=>{
     if(chapter && encounterAt===null && !kit.bagOpen)saveChapter();
     return;
   }
-  const r=c.getBoundingClientRect(),a=(e.clientX-r.left)*800/r.width,b=(e.clientY-r.top)*450/r.height;
+  const r=c.getBoundingClientRect(),a=(e.clientX-r.left)*c.width/r.width,b=(e.clientY-r.top)*c.height/r.height;
   const hit=page.boxes.find(([l,t,w,fn,h=48])=>a>=l&&a<l+w&&b>=t&&b<t+h);
   if(hit){sound('select',0,.4);hit[3]();}
 };

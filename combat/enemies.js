@@ -85,6 +85,7 @@ function hitLeon(c, p) {
   dropFocus(c,true);
   delete c.recoil;
   if (!c.hurt) sound('hurt');
+  if(sortie){p={...p,damage:Math.round(p.damage*difficulty(c))};tally(c).hurt++}
   c.hp = Math.max(0, c.hp - p.damage);
   c.log = 'Leon sofreu ' + p.damage + ' de dano';
   // Damage stacks, but overlapping hits share one visual reaction.
@@ -132,7 +133,7 @@ function updateEnemy(c, z, dt) {
     }
   }
   if (z.d <= p.attackReach) {
-    z.charge = Math.min(1, z.charge + atbDt / (z.boss ? (z.hp<=z.maxHp/2?1.25:2.3) : p.attackSeconds));
+    z.charge = Math.min(1, z.charge + atbDt*(z.tempo||1) / (z.boss ? (z.hp<=z.maxHp/2?1.25:2.3) : p.attackSeconds));
     if (z.charge >= 1) {
       if (p.swingSeconds) sound('swing');
       if (p.swingSeconds) z.attack = {

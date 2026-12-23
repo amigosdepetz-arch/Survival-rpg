@@ -311,3 +311,8 @@ Registrar cada versão posterior à V0.0.54, suas alterações, validações e p
 ## V0.0.137 — Entre levas
 - Novos fundos da clareira, fazenda e cemitério, dois inimigos com cobertura e defesa por tempo. Formações variáveis e até cinco inimigos.
 - Loja com oito opções, moedas, melhorias em três níveis e retomada por leva no Tiro tático.
+
+## V0.0.138 — Marcha do Cedro em pé
+- Menu e Tiro tático em 9:16. Setas digitais, gatilho de bala ou cartucho e defesa na mesma posição. A campanha de exploração conserva o formato horizontal.
+- Clareira com 3 levas, Fazenda com 4, Cemitério com 5 e chefe no Moinho. Dano e cadência crescem por fase. A vida de inimigos comuns aumenta 15% por fase.
+- Placar por leva, moedas por desempenho, classificação final e mercador entre cenários. Suprimentos e melhorias separados.
